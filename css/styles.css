@@ -115,8 +115,34 @@ a {
   color: var(--color-texto-inverso);
 }
 
-.seccion--oscura h2 {
+.seccion--crema {
+  background-color: var(--color-superficie-alt);
+}
+
+.seccion--oscura h2,
+.seccion--oscura h3 {
   color: var(--color-texto-inverso);
+}
+
+.contenedor--estrecho {
+  max-width: var(--ancho-estrecho);
+}
+
+/* Encabezado de sección: eyebrow + título + entradilla, centrado */
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: var(--ancho-texto);
+  margin: 0 auto var(--space-8);
+  text-align: center;
+}
+
+.grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }
 
 /* ---------- 4. COMPONENTES ---------- */
@@ -179,6 +205,186 @@ a {
   color: var(--color-texto);
 }
 
+.boton--primario:hover { background-color: var(--color-primario-hover); }
+
+/* Enlace "saltar al contenido": visible solo al recibir el foco */
+.saltar {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-primario);
+  color: var(--color-texto-inverso);
+  transform: translateY(-200%);
+}
+
+.saltar:focus {
+  transform: none;
+}
+
+/* Logo en texto (antes un <div> con <p> en el MCP) */
+.logo {
+  color: var(--color-texto);
+  font-family: var(--font-titulo);
+  font-size: var(--text-2xl);
+  font-weight: var(--peso-semibold);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--color-acento-texto);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.logo--inverso { color: var(--color-texto-inverso); }
+.logo--inverso span { color: var(--color-acento-texto-inverso); }
+
+/* Cabecera y navegación: Flexbox (una dimensión) */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-fondo);
+  border-bottom: 1px solid var(--color-borde-suave);
+}
+
+.cabecera__interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--alto-cabecera);
+}
+
+.cabecera__menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--area-tactil);
+  height: var(--area-tactil);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hamburguesa,
+.hamburguesa::before,
+.hamburguesa::after {
+  display: block;
+  width: var(--space-5);
+  height: 2px;
+  background-color: var(--color-texto);
+}
+
+.hamburguesa { position: relative; }
+
+.hamburguesa::before,
+.hamburguesa::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.hamburguesa::before { top: calc(var(--space-2) * -1); }
+.hamburguesa::after  { top: var(--space-2); }
+
+.nav-principal {
+  flex-basis: 100%;
+}
+
+.nav-principal__lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-principal__enlace {
+  display: flex;
+  align-items: center;
+  min-height: var(--area-tactil);
+  color: var(--color-texto);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-medium);
+  text-decoration: none;
+}
+
+.nav-principal__enlace[aria-current="page"] {
+  color: var(--color-acento-texto);
+}
+
+/* Maqueta de teléfono: marco oscuro + captura real de la invitación */
+.movil {
+  width: var(--movil-ancho);
+  flex-shrink: 0;
+  padding: var(--movil-marco);
+  border-radius: var(--movil-radio);
+  background-color: var(--color-fondo-oscuro);
+  box-shadow: var(--sombra-elevada);
+}
+
+.movil img {
+  width: 100%;
+  aspect-ratio: 780 / 1688;
+  border-radius: calc(var(--movil-radio) - var(--movil-marco));
+  object-fit: cover;
+}
+
+/* Tres móviles en abanico: Flexbox + solape con margen negativo */
+.abanico {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: var(--space-6);
+}
+
+.abanico .movil:nth-child(1) { transform: rotate(calc(var(--movil-giro) * -1)); margin-right: calc(var(--space-7) * -1); }
+.abanico .movil:nth-child(2) { position: relative; z-index: 1; }
+.abanico .movil:nth-child(3) { transform: rotate(var(--movil-giro)); margin-left: calc(var(--space-7) * -1); }
+
+/* Lista con check dorado */
+.lista-check {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.lista-check li {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.lista-check li::before {
+  content: "✓";
+  color: var(--color-acento-texto);
+  font-weight: var(--peso-semibold);
+}
+
+.seccion--oscura .lista-check li::before,
+.plan--destacado .lista-check li::before {
+  color: var(--color-acento-texto-inverso);
+}
+
+/* Campos de formulario: Flexbox en columna (etiqueta + control + error) */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.campo .form-label { margin: 0; }
+
+.seccion--oscura .form-label { color: var(--color-texto-inverso); }
+
 /* ---------- 5. BOOTSTRAP: componentes que no leen las variables ---------- */
 /* Bootstrap compila algunos colores dentro de cada componente
    (botones, foco de campos, casillas). Cambiar --bs-primary no basta:
@@ -225,4 +431,493 @@ a {
   color: var(--color-texto);
   font-size: var(--text-sm);
   font-weight: var(--peso-medium);
+}
+
+/* =========================================================
+   6. PÁGINAS — mobile-first. La versión de escritorio va
+      dentro de @media (min-width: 64em) al final del archivo.
+   ========================================================= */
+
+/* ---------- HOME · Hero (Grid con áreas) ---------- */
+.hero {
+  padding-block: var(--space-8);
+  background-color: var(--color-fondo-alt);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-areas:
+    "intro"
+    "moviles"
+    "garantias";
+  gap: var(--space-7);
+}
+
+.hero__intro     { grid-area: intro; display: flex; flex-direction: column; gap: var(--space-5); }
+.hero__moviles   { grid-area: moviles; }
+.hero__garantias { grid-area: garantias; }
+
+.hero__texto {
+  max-width: var(--ancho-texto);
+  font-size: var(--text-base);
+}
+
+.garantias {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.garantias strong {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-texto);
+  font-family: var(--font-titulo);
+  font-size: var(--text-base);
+  font-weight: var(--peso-semibold);
+}
+
+/* ---------- HOME · Ventajas ---------- */
+.ventajas {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ventaja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-7) var(--space-6);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-suave);
+}
+
+.ventaja__num {
+  color: var(--color-acento-texto);
+  font-family: var(--font-titulo);
+  font-style: italic;
+  font-size: var(--text-sm);
+}
+
+.ventaja__cifra {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+}
+
+.ventaja__etiqueta {
+  color: var(--color-texto-suave);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-medium);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.ventaja__titulo {
+  margin-top: var(--space-4);
+  color: var(--color-texto);
+  font-family: var(--font-titulo);
+  font-size: var(--text-lg);
+  font-weight: var(--peso-semibold);
+  line-height: var(--leading-snug);
+}
+
+.llamada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+/* ---------- HOME · Galería de colecciones: auto-fit + minmax ---------- */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coleccion-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-suave);
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.coleccion-card img {
+  margin-bottom: var(--space-3);
+  border-radius: var(--radio-md);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+}
+
+.coleccion-card__num {
+  color: var(--color-acento-texto);
+  font-family: var(--font-titulo);
+  font-style: italic;
+  font-size: var(--text-sm);
+}
+
+.coleccion-card__nombre {
+  font-family: var(--font-titulo);
+  font-size: var(--text-xl);
+  font-weight: var(--peso-semibold);
+}
+
+.coleccion-card__lema {
+  color: var(--color-texto-suave);
+  font-size: var(--text-sm);
+}
+
+/* ---------- HOME · Test de estilo ---------- */
+.test {
+  display: grid;
+  gap: var(--space-7);
+  padding: var(--space-8) var(--space-6);
+  border-radius: var(--radio-xl);
+  background: var(--degradado-test);
+  color: var(--color-texto-inverso);
+}
+
+.test h2,
+.test h3 { color: var(--color-texto-inverso); }
+
+.test .eyebrow,
+.test .destacado { color: var(--color-acento-texto-inverso); }
+
+.test__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.test__intro .destacado { display: block; }
+
+.test__pregunta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opcion {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--area-tactil);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: var(--radio-md);
+  background-color: rgb(255 255 255 / 0.08);
+  color: var(--color-texto-inverso);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.opcion strong {
+  font-family: var(--font-titulo);
+  font-size: var(--text-lg);
+  font-weight: var(--peso-semibold);
+}
+
+/* ---------- HOME · Precios ---------- */
+.planes {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-7) var(--space-6);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+}
+
+.plan .boton { margin-top: auto; }
+
+.plan__precio {
+  color: var(--color-texto);
+  font-family: var(--font-titulo);
+  font-size: var(--text-3xl);
+  font-weight: var(--peso-semibold);
+  line-height: var(--leading-tight);
+}
+
+.plan__precio small {
+  display: block;
+  color: var(--color-texto-suave);
+  font-family: var(--font-cuerpo);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-light);
+}
+
+.plan--destacado {
+  background-color: var(--color-fondo-oscuro);
+  color: var(--color-texto-inverso);
+  box-shadow: var(--sombra-elevada);
+}
+
+.plan--destacado h3,
+.plan--destacado .plan__precio { color: var(--color-texto-inverso); }
+.plan--destacado .plan__precio small { color: var(--color-texto-inverso); }
+
+.plan__sello {
+  color: var(--color-acento-texto-inverso);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-medium);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.plan__sello::before { content: "★ "; }
+
+/* ---------- HOME · Testimonios ---------- */
+.testimonios {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.testimonio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-7) var(--space-6);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-fondo-alt);
+}
+
+.testimonio blockquote {
+  margin: 0;
+  color: var(--color-texto-titulos);
+  font-family: var(--font-titulo);
+  font-style: italic;
+  font-size: var(--text-lg);
+}
+
+.testimonio figcaption {
+  color: var(--color-acento-texto);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-medium);
+}
+
+/* ---------- HOME · Preguntas (details / summary) ---------- */
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.faq details {
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--area-tactil);
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-texto);
+  font-family: var(--font-titulo);
+  font-size: var(--text-base);
+  font-weight: var(--peso-semibold);
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: "+";
+  color: var(--color-acento-texto);
+  font-family: var(--font-cuerpo);
+  font-size: var(--text-xl);
+}
+
+.faq details[open] summary::after { content: "−"; }
+
+.faq details p {
+  padding: 0 var(--space-5) var(--space-5);
+  font-size: var(--text-sm);
+}
+
+/* ---------- HOME · Contacto (Grid con áreas) ---------- */
+.contacto {
+  display: grid;
+  grid-template-areas:
+    "intro"
+    "form"
+    "directo";
+  gap: var(--space-7);
+}
+
+.contacto__intro   { grid-area: intro; display: flex; flex-direction: column; gap: var(--space-4); }
+.contacto__form    { grid-area: form; }
+.contacto__directo { grid-area: directo; display: flex; flex-direction: column; gap: var(--space-4); }
+
+.formulario {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.contacto__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacto__lista span {
+  display: block;
+  font-size: var(--text-xs);
+}
+
+.contacto__lista a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--area-tactil);
+  color: var(--color-acento-texto-inverso);
+}
+
+/* ---------- PIE (todas las páginas) ---------- */
+.pie {
+  padding-block: var(--space-8);
+  background-color: var(--color-fondo-oscuro);
+  color: var(--color-texto-inverso);
+}
+
+.pie__interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-7);
+}
+
+.pie__lema {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.pie__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie__enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--area-tactil);
+  color: var(--color-texto-inverso);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.pie__copy {
+  font-size: var(--text-xs);
+}
+
+/* =========================================================
+   7. ESCRITORIO (min-width: 64em = 1024 px)
+   A partir de aquí cabe la navegación completa en una línea
+   y el hero puede repartirse en dos columnas.
+   ========================================================= */
+@media (min-width: 64em) {
+  :root { --movil-ancho: 11rem; }
+
+  h1 { font-size: var(--text-4xl); }
+  h2 { font-size: var(--text-3xl); }
+
+  .seccion { padding-block: var(--space-10); }
+
+  /* Cabecera: el menú siempre visible, sin botón */
+  .cabecera__menu { display: none; }
+
+  .nav-principal,
+  .nav-principal.collapse:not(.show) {
+    display: flex;
+    flex-basis: auto;
+    align-items: center;
+    gap: var(--space-7);
+  }
+
+  .nav-principal__lista {
+    flex-direction: row;
+    gap: var(--space-6);
+  }
+
+  /* Hero: texto a la izquierda, móviles a la derecha ocupando las dos filas */
+  .hero__grid {
+    grid-template-columns: 1.1fr 1fr;
+    grid-template-areas:
+      "intro     moviles"
+      "garantias moviles";
+    align-items: center;
+    column-gap: var(--space-9);
+  }
+
+  .garantias { grid-template-columns: repeat(3, 1fr); }
+
+  .ventajas { grid-template-columns: repeat(3, 1fr); }
+
+  .test {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: var(--space-9);
+  }
+
+  .planes { grid-template-columns: repeat(3, 1fr); }
+  .plan--destacado { transform: translateY(calc(var(--space-4) * -1)); }
+
+  .testimonios { grid-template-columns: repeat(2, 1fr); }
+
+  /* Contacto: intro y formulario a la izquierda, contacto directo a la derecha */
+  .contacto {
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+      "intro directo"
+      "form  directo";
+    column-gap: var(--space-9);
+  }
+
+  .formulario { grid-template-columns: 1fr 1fr; }
+  .campo--ancho { grid-column: 1 / -1; }
+
+  .pie__copy { margin-left: auto; }
 }

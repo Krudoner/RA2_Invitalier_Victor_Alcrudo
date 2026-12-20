@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invitalier — Invitaciones de boda digitales</title>
+  <meta name="description" content="Invitaciones de boda digitales personalizadas, listas para compartir con enlace y código QR.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__interior contenedor">
+      <a class="logo" href="index.html" aria-label="Invitalier, inicio">Invit<span>alier</span></a>
+
+      <button class="cabecera__menu" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+              aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="hamburguesa" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav-principal collapse" id="menu-principal" aria-label="Principal">
+        <ul class="nav-principal__lista">
+          <li><a class="nav-principal__enlace" href="colecciones.html">Colecciones</a></li>
+          <li><a class="nav-principal__enlace" href="index.html#ventajas">Ventajas</a></li>
+          <li><a class="nav-principal__enlace" href="index.html#precios">Precios</a></li>
+          <li><a class="nav-principal__enlace" href="index.html#preguntas">Preguntas</a></li>
+          <li><a class="nav-principal__enlace" href="index.html#contacto">Contacto</a></li>
+        </ul>
+        <a class="boton boton--primario" href="configurador.html">Crear mi invitación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ===== HERO: grid 2D (texto · móviles · garantías) ===== -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero__grid contenedor">
+        <div class="hero__intro">
+          <p class="eyebrow">Invitaciones 2027</p>
+          <h1 id="hero-titulo">Invitaciones de boda digitales <span class="destacado">que se viven, no solo se leen</span></h1>
+          <p class="hero__texto">Diseñamos vuestra invitación de boda digital personalizada y os la entregamos lista para compartir, con su enlace y su código QR.</p>
+          <div class="grupo-botones">
+            <a class="boton boton--primario" href="colecciones.html">Ver colección 2027 <span aria-hidden="true">→</span></a>
+            <a class="boton boton--secundario" href="#contacto">¿Hablamos?</a>
+          </div>
+        </div>
+
+        <div class="hero__moviles abanico">
+          <div class="movil"><img src="img/marfil.webp" alt="Invitación de la colección Editorial, paleta Marfil" width="780" height="1688"></div>
+          <div class="movil"><img src="img/borgona.webp" alt="Invitación de la colección Nocturna, paleta Borgoña" width="780" height="1688"></div>
+          <div class="movil"><img src="img/atardecer.webp" alt="Invitación de la colección Mediterránea, paleta Atardecer" width="780" height="1688"></div>
+        </div>
+
+        <ul class="hero__garantias garantias">
+          <li><strong>Garantía de propuesta</strong> Si la primera no os enamora, la rehacemos. Y si tampoco, os devolvemos el dinero.</li>
+          <li><strong>Sin apps ni registros</strong> Vuestros invitados la abren con un enlace o el QR, en cualquier móvil.</li>
+          <li><strong>Trato directo</strong> Habláis siempre con quien la diseña, y os responde en menos de 24 h.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== VENTAJAS ===== -->
+    <section class="seccion seccion--alt" id="ventajas" aria-labelledby="ventajas-titulo">
+      <div class="contenedor">
+        <header class="encabezado">
+          <p class="eyebrow">Por qué elegirnos</p>
+          <h2 id="ventajas-titulo">Menos tareas para vosotros, más emoción para ellos</h2>
+          <p>Nos encargamos de la parte pesada de las invitaciones para que vosotros solo tengáis que elegir cómo queréis que se vea.</p>
+        </header>
+
+        <div class="ventajas">
+          <article class="ventaja">
+            <p class="ventaja__num">01</p>
+            <h3 class="ventaja__cifra">Al instante</h3>
+            <p class="ventaja__etiqueta">cada confirmación, directa a vuestro email</p>
+            <p class="ventaja__titulo">Ni una llamada para saber quién viene</p>
+            <p>Cada invitado confirma desde su móvil con acompañantes, niños, alergias, menú y la canción que no puede faltar.</p>
+          </article>
+          <article class="ventaja">
+            <p class="ventaja__num">02</p>
+            <h3 class="ventaja__cifra">desde 119 €</h3>
+            <p class="ventaja__etiqueta">para toda vuestra lista de invitados</p>
+            <p class="ventaja__titulo">Mucho menos que imprimir y enviar</p>
+            <p>Un solo precio para todos vuestros invitados, seáis 60 o 300. Sin imprenta, sin sobres, sin sellos.</p>
+          </article>
+          <article class="ventaja">
+            <p class="ventaja__num">03</p>
+            <h3 class="ventaja__cifra">3 días</h3>
+            <p class="ventaja__etiqueta">laborables, de vuestras fotos a la primera propuesta</p>
+            <p class="ventaja__titulo">Lista en pocos días, y cambiable hasta el final</p>
+            <p>Nos enviáis textos y fotos, y en 3 días laborables tenéis vuestra primera propuesta.</p>
+          </article>
+        </div>
+
+        <p class="llamada">¿Queréis verlo antes de decidir? <a class="boton boton--primario" href="colecciones.html">Ver los diseños</a></p>
+      </div>
+    </section>
+
+    <!-- ===== COLECCIONES (galería auto-fit) ===== -->
+    <section class="seccion seccion--crema" id="colecciones" aria-labelledby="colecciones-titulo">
+      <div class="contenedor">
+        <header class="encabezado">
+          <p class="eyebrow">Colecciones 2027</p>
+          <h2 id="colecciones-titulo">Elegid el estilo de vuestra historia</h2>
+          <p>Colecciones con personalidad propia, cada una en varias paletas. Elegid la vuestra y descubridla a fondo.</p>
+        </header>
+
+        <ul class="galeria">
+          <li>
+            <a class="coleccion-card" href="colecciones.html#clasica">
+              <img src="img/champagne.webp" alt="" width="780" height="1688" loading="lazy">
+              <span class="coleccion-card__num">01</span>
+              <span class="coleccion-card__nombre">Clásica</span>
+              <span class="coleccion-card__lema">Filigrana en oro</span>
+            </a>
+          </li>
+          <li>
+            <a class="coleccion-card" href="colecciones.html#editorial">
+              <img src="img/blanco-negro.webp" alt="" width="780" height="1688" loading="lazy">
+              <span class="coleccion-card__num">02</span>
+              <span class="coleccion-card__nombre">Editorial</span>
+              <span class="coleccion-card__lema">Lujo silencioso</span>
+            </a>
+          </li>
+          <li>
+            <a class="coleccion-card" href="colecciones.html#moderna">
+              <img src="img/cobalto.webp" alt="" width="780" height="1688" loading="lazy">
+              <span class="coleccion-card__num">03</span>
+              <span class="coleccion-card__nombre">Moderna</span>
+              <span class="coleccion-card__lema">Block color</span>
+            </a>
+          </li>
+          <li>
+            <a class="coleccion-card" href="colecciones.html#mediterranea">
+              <img src="img/olivo.webp" alt="" width="780" height="1688" loading="lazy">
+              <span class="coleccion-card__num">04</span>
+              <span class="coleccion-card__nombre">Mediterránea</span>
+              <span class="coleccion-card__lema">Luz, mar y olivos</span>
+            </a>
+          </li>
+          <li>
+            <a class="coleccion-card" href="colecciones.html#nocturna">
+              <img src="img/obsidiana.webp" alt="" width="780" height="1688" loading="lazy">
+              <span class="coleccion-card__num">05</span>
+              <span class="coleccion-card__nombre">Nocturna</span>
+              <span class="coleccion-card__lema">Art déco</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== TEST DE ESTILO ===== -->
+    <section class="seccion" id="test" aria-labelledby="test-titulo">
+      <div class="contenedor">
+        <div class="test">
+          <div class="test__intro">
+            <p class="eyebrow">Test de estilo</p>
+            <h2 id="test-titulo">¿No sabéis cuál elegir? <span class="destacado">Os lo decimos en un minuto.</span></h2>
+            <p>Decidnos a qué hora os casáis y os recomendamos la colección que mejor encaja.</p>
+          </div>
+          <div class="test__pregunta">
+            <h3>¿A qué hora os casáis?</h3>
+            <ul class="opciones">
+              <li><a class="opcion" href="colecciones.html#mediterranea"><strong>De día</strong> Ceremonia por la mañana</a></li>
+              <li><a class="opcion" href="colecciones.html#clasica"><strong>Al atardecer</strong> Con la luz dorada</a></li>
+              <li><a class="opcion" href="colecciones.html#nocturna"><strong>De noche</strong> Cena de gala</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRECIOS ===== -->
+    <section class="seccion seccion--alt" id="precios" aria-labelledby="precios-titulo">
+      <div class="contenedor">
+        <header class="encabezado">
+          <p class="eyebrow">Pago único</p>
+          <h2 id="precios-titulo">Precios claros, sin sorpresas</h2>
+        </header>
+
+        <div class="planes">
+          <article class="plan">
+            <h3>Promesa</h3>
+            <p>La invitación que anuncia vuestro gran día.</p>
+            <p class="plan__precio">119 € <small>IVA incluido</small></p>
+            <ul class="lista-check">
+              <li>Colección adaptada</li>
+              <li>5 secciones</li>
+              <li>2 idiomas</li>
+              <li>2 revisiones</li>
+              <li>Confirmaciones por email</li>
+            </ul>
+            <a class="boton boton--secundario" href="configurador.html#paso-pack">Configurar Promesa</a>
+          </article>
+          <article class="plan plan--destacado">
+            <p class="plan__sello">Recomendado</p>
+            <h3>Brindis</h3>
+            <p>La invitación completa para toda la boda.</p>
+            <p class="plan__precio">199 € <small>IVA incluido</small></p>
+            <ul class="lista-check">
+              <li>Colección rediseñada</li>
+              <li>Secciones ilimitadas</li>
+              <li>Idiomas ilimitados</li>
+              <li>3 revisiones</li>
+              <li>Email + Google Sheets</li>
+            </ul>
+            <a class="boton boton--dorado" href="configurador.html#paso-pack">Configurar Brindis</a>
+          </article>
+          <article class="plan">
+            <h3>Gala</h3>
+            <p>Diseño desde cero, servicio exclusivo.</p>
+            <p class="plan__precio">379 € <small>IVA incluido</small></p>
+            <ul class="lista-check">
+              <li>Diseño desde cero</li>
+              <li>Secciones ilimitadas</li>
+              <li>Idiomas ilimitados</li>
+              <li>5 revisiones</li>
+              <li>Email + Google Sheets</li>
+            </ul>
+            <a class="boton boton--secundario" href="configurador.html#paso-pack">Configurar Gala</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIOS ===== -->
+    <section class="seccion" id="testimonios" aria-labelledby="testimonios-titulo">
+      <div class="contenedor">
+        <header class="encabezado">
+          <p class="eyebrow">Parejas que ya la han vivido</p>
+          <h2 id="testimonios-titulo">Lo que nos cuentan después de la boda</h2>
+        </header>
+        <div class="testimonios">
+          <figure class="testimonio">
+            <blockquote>
+              <p>«Nos hizo la web de nuestra boda y quedó espectacular. Los invitados confirmaban solos y nosotros lo teníamos todo controlado.»</p>
+            </blockquote>
+            <figcaption>Anna &amp; Pau, boda 2026</figcaption>
+          </figure>
+          <figure class="testimonio">
+            <blockquote>
+              <p>«Teníamos muchas dudas con lo digital y nos lo puso todo facilísimo. La invitación era preciosa y los invitados, encantados.»</p>
+            </blockquote>
+            <figcaption>Milagros &amp; David, boda 2026</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PREGUNTAS (details/summary: sin JS) ===== -->
+    <section class="seccion seccion--alt" id="preguntas" aria-labelledby="preguntas-titulo">
+      <div class="contenedor contenedor--estrecho">
+        <header class="encabezado">
+          <p class="eyebrow">Resolvemos vuestras dudas</p>
+          <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary>¿Cuánto tarda en estar lista?</summary>
+            <p>Desde que nos enviáis vuestros textos, datos y fotografías, en un máximo de 3 días laborables recibiréis vuestra primera propuesta para revisarla juntos.</p>
+          </details>
+          <details>
+            <summary>¿Los invitados tienen que descargar alguna app?</summary>
+            <p>No. La invitación funciona como una web privada: vuestros invitados solo tienen que pulsar el enlace que les enviéis o escanear el código QR.</p>
+          </details>
+          <details>
+            <summary>¿Funciona en todos los teléfonos?</summary>
+            <p>Sí. La diseñamos pensando primero en el móvil, con letra grande y lectura cómoda para invitados de todas las edades.</p>
+          </details>
+          <details>
+            <summary>¿Qué puede incluir la invitación?</summary>
+            <p>Cuenta atrás, vuestra historia, ubicación con enlace a Google Maps, programa del día, código de vestimenta, alojamiento, lista de bodas, música y formulario de confirmación.</p>
+          </details>
+          <details>
+            <summary>¿Cómo recibimos las confirmaciones?</summary>
+            <p>Cada vez que un invitado confirma, recibís un email con todos sus datos. En los packs Brindis y Gala también se guardan en una hoja de Google Sheets.</p>
+          </details>
+          <details>
+            <summary>¿Podemos hacer cambios de última hora?</summary>
+            <p>Sí. Si cambia la hora del autobús o un detalle del menú, lo actualizamos al momento sin cambiar vuestro enlace.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACTO: grid 2D (intro · formulario · contacto directo) ===== -->
+    <section class="seccion seccion--oscura" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contacto contenedor">
+        <header class="contacto__intro">
+          <p class="eyebrow">Hablemos</p>
+          <h2 id="contacto-titulo">¿Tenéis alguna duda?</h2>
+          <p>Sobre los packs, las colecciones o cómo funciona la invitación. Escribidnos y os respondemos en menos de 24 h.</p>
+        </header>
+
+        <form class="contacto__form formulario" action="#" method="post" novalidate>
+          <div class="campo">
+            <label class="form-label" for="contacto-nombre">Nombre <span aria-hidden="true">*</span></label>
+            <input class="form-control" id="contacto-nombre" name="nombre" type="text" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label class="form-label" for="contacto-email">Email <span aria-hidden="true">*</span></label>
+            <input class="form-control" id="contacto-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="campo campo--ancho">
+            <label class="form-label" for="contacto-consulta">Vuestra consulta <span aria-hidden="true">*</span></label>
+            <textarea class="form-control" id="contacto-consulta" name="consulta" rows="4" required></textarea>
+          </div>
+          <button class="boton boton--dorado campo--ancho" type="submit">Enviar consulta <span aria-hidden="true">→</span></button>
+        </form>
+
+        <aside class="contacto__directo" aria-labelledby="directo-titulo">
+          <h3 id="directo-titulo" class="eyebrow">Contacto directo</h3>
+          <ul class="contacto__lista">
+            <li><span>Email</span> <a href="mailto:info@invitalier.com">info@invitalier.com</a></li>
+            <li><span>WhatsApp</span> <a href="https://wa.me/34600000000">+34 600 000 000</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="pie__interior contenedor">
+      <a class="logo logo--inverso" href="index.html" aria-label="Invitalier, inicio">Invit<span>alier</span></a>
+      <p class="pie__lema">Atelier de invitaciones</p>
+      <nav aria-label="Pie de página">
+        <ul class="pie__enlaces">
+          <li><a href="colecciones.html">Colecciones</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="configurador.html">Configurador</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <p class="pie__copy">© 2027 Invitalier</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

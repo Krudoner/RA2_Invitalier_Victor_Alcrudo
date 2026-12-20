@@ -113,7 +113,21 @@
 
   --ancho-max:     75rem; /* 1200 px */
   --ancho-texto:   40rem; /* línea de lectura cómoda */
+  --ancho-estrecho: 50rem; /* FAQ */
   --area-tactil:   2.75rem; /* 44 px */
+  --alto-cabecera: 4.5rem;  /* 72 px */
+  --ancho-pedido:  23.75rem; /* 380 px · columna "Vuestro pedido" del configurador */
+
+  /* Maqueta de móvil (las capturas son 780×1688, proporción 9:19.5) */
+  --movil-ancho:   7.5rem;  /* 120 px en móvil; crece en los breakpoints */
+  --movil-marco:   0.3rem;
+  --movil-radio:   1.25rem;
+  --movil-giro:    8deg;
+
+  /* Degradado de la sección "Test de estilo" (Figma: marrón → azul noche) */
+  --paleta-tostado: #4a3f2e;
+  --paleta-azul-noche: #2b3352;
+  --degradado-test: linear-gradient(120deg, var(--paleta-tostado), var(--paleta-negro-carbon) 55%, var(--paleta-azul-noche));
 
   /* ---------- MOVIMIENTO ---------- */
   --duracion-rapida: 150ms;
