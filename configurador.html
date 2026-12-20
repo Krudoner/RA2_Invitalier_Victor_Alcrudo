@@ -67,7 +67,7 @@
         <legend><span class="paso__num">Paso 1 de 7 · Pack</span> Elegid vuestro pack</legend>
         <p class="paso__ayuda">Cada pack incluye un nivel de personalización diferente. Siempre podéis añadir extras después.</p>
         <div class="packs">
-            <label class="opcion-pack" for="pack-promesa">
+            <label class="opcion-pack">
               <input class="opcion-pack__radio" type="radio" name="pack" id="pack-promesa" value="promesa" checked>
               <span class="opcion-pack__num" aria-hidden="true">I</span>
               <span class="opcion-pack__nombre">Promesa</span>
@@ -75,7 +75,7 @@
               <span class="opcion-pack__lista"><span>Colección adaptada</span><span>5 secciones incluidas</span><span>2 idiomas</span><span>2 rondas de revisión</span></span>
               <span class="opcion-pack__nota"><strong>Cómo funciona</strong> Elegís una paleta de nuestra colección y la adaptamos a vuestras fotos y textos.</span>
             </label>
-            <label class="opcion-pack" for="pack-brindis">
+            <label class="opcion-pack">
               <input class="opcion-pack__radio" type="radio" name="pack" id="pack-brindis" value="brindis">
               <span class="opcion-pack__num" aria-hidden="true">II</span>
               <span class="opcion-pack__nombre">Brindis</span>
@@ -83,7 +83,7 @@
               <span class="opcion-pack__lista"><span>Colección rediseñada</span><span>Secciones ilimitadas</span><span>Idiomas ilimitados</span><span>3 rondas de revisión</span></span>
               <span class="opcion-pack__nota"><strong>Cómo funciona</strong> Partimos de una paleta y la rediseñamos con tipografías, colores y detalles a vuestra medida.</span>
             </label>
-            <label class="opcion-pack" for="pack-gala">
+            <label class="opcion-pack">
               <input class="opcion-pack__radio" type="radio" name="pack" id="pack-gala" value="gala">
               <span class="opcion-pack__num" aria-hidden="true">III</span>
               <span class="opcion-pack__nombre">Gala</span>
@@ -178,40 +178,40 @@
         <div class="secciones">
           <h2 class="grupo__titulo">Antes de la boda</h2>
           <div class="check">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-programa" value="programa" checked>
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones[]" id="secciones-programa" value="programa" checked>
                 <label class="cursor-pointer" for="secciones-programa">Programa</label>
               </div>
           <div class="check">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-ceremonia" value="ceremonia" checked>
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones[]" id="secciones-ceremonia" value="ceremonia" checked>
                 <label class="cursor-pointer" for="secciones-ceremonia">Ceremonia</label>
               </div>
           <div class="check">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-dress-code" value="dress-code" checked>
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones[]" id="secciones-dress-code" value="dress-code" checked>
                 <label class="cursor-pointer" for="secciones-dress-code">Dress code</label>
               </div>
           <div class="check">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-alojamiento" value="alojamiento">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones[]" id="secciones-alojamiento" value="alojamiento">
                 <label class="cursor-pointer" for="secciones-alojamiento">Alojamiento</label>
               </div>
           <div class="check">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-mesa-de-regalos" value="mesa-de-regalos">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones[]" id="secciones-mesa-de-regalos" value="mesa-de-regalos">
                 <label class="cursor-pointer" for="secciones-mesa-de-regalos">Mesa de regalos</label>
               </div>
           <h2 class="grupo__titulo">Durante la boda</h2>
           <div class="check">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-canciones" value="canciones">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones[]" id="secciones-canciones" value="canciones">
                 <label class="cursor-pointer" for="secciones-canciones">Canciones</label>
               </div>
           <div class="check">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-in-memoriam" value="in-memoriam">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones[]" id="secciones-in-memoriam" value="in-memoriam">
                 <label class="cursor-pointer" for="secciones-in-memoriam">In memoriam</label>
               </div>
           <div class="check">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-menu" value="menu">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones[]" id="secciones-menu" value="menu">
                 <label class="cursor-pointer" for="secciones-menu">Menú</label>
               </div>
           <div class="check">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-fotos" value="fotos">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones[]" id="secciones-fotos" value="fotos">
                 <label class="cursor-pointer" for="secciones-fotos">Fotos</label>
               </div>
         </div>
@@ -226,27 +226,27 @@
         <p class="paso__ayuda">Con el pack Promesa tenéis 2 idiomas incluidos y los adicionales cuestan 19 € cada uno. Con Brindis y Gala son ilimitados.</p>
         <div class="chips idiomas">
               <div class="check chip">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas" id="idiomas-es" value="es" checked>
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas[]" id="idiomas-es" value="es" checked>
                 <label class="cursor-pointer" for="idiomas-es">Español</label>
               </div>
               <div class="check chip">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas" id="idiomas-ca" value="ca">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas[]" id="idiomas-ca" value="ca">
                 <label class="cursor-pointer" for="idiomas-ca">Català</label>
               </div>
               <div class="check chip">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas" id="idiomas-en" value="en">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas[]" id="idiomas-en" value="en">
                 <label class="cursor-pointer" for="idiomas-en">English</label>
               </div>
               <div class="check chip">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas" id="idiomas-fr" value="fr">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas[]" id="idiomas-fr" value="fr">
                 <label class="cursor-pointer" for="idiomas-fr">Français</label>
               </div>
               <div class="check chip">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas" id="idiomas-it" value="it">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas[]" id="idiomas-it" value="it">
                 <label class="cursor-pointer" for="idiomas-it">Italiano</label>
               </div>
               <div class="check chip">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas" id="idiomas-de" value="de">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas[]" id="idiomas-de" value="de">
                 <label class="cursor-pointer" for="idiomas-de">Deutsch</label>
               </div>
         </div>
@@ -261,27 +261,27 @@
         <p class="paso__ayuda">Cada extra suma 19 € al precio del pack. Podéis añadirlos o quitarlos cuando queráis.</p>
         <div class="grupo__opciones">
               <div class="check check--interruptor">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras" id="extras-musica" value="musica">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras[]" id="extras-musica" value="musica">
                 <label class="cursor-pointer" for="extras-musica">Música de fondo</label>
               </div>
               <div class="check check--interruptor">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras" id="extras-sobre" value="sobre">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras[]" id="extras-sobre" value="sobre">
                 <label class="cursor-pointer" for="extras-sobre">Sobre virtual animado</label>
               </div>
               <div class="check check--interruptor">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras" id="extras-video" value="video">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras[]" id="extras-video" value="video">
                 <label class="cursor-pointer" for="extras-video">Vídeo de presentación</label>
               </div>
               <div class="check check--interruptor">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras" id="extras-firmas" value="firmas">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras[]" id="extras-firmas" value="firmas">
                 <label class="cursor-pointer" for="extras-firmas">Libro de firmas</label>
               </div>
               <div class="check check--interruptor">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras" id="extras-album" value="album">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras[]" id="extras-album" value="album">
                 <label class="cursor-pointer" for="extras-album">Álbum colaborativo</label>
               </div>
               <div class="check check--interruptor">
-                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras" id="extras-quiz" value="quiz">
+                <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="extras[]" id="extras-quiz" value="quiz">
                 <label class="cursor-pointer" for="extras-quiz">Quiz de la pareja</label>
               </div>
         </div>

@@ -9,37 +9,37 @@
 /* ---------- 1. FUENTES (locales, en /fonts) ---------- */
 @font-face {
   font-family: 'Montserrat';
-  src: url('../fonts/Montserrat-Light.woff2') format('woff2');
+  src: url('../fonts/montserrat-light.woff2') format('woff2');
   font-weight: 300; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Montserrat';
-  src: url('../fonts/Montserrat-Medium.woff2') format('woff2');
+  src: url('../fonts/montserrat-medium.woff2') format('woff2');
   font-weight: 500; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Montserrat';
-  src: url('../fonts/Montserrat-SemiBold.woff2') format('woff2');
+  src: url('../fonts/montserrat-semibold.woff2') format('woff2');
   font-weight: 600; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Montserrat';
-  src: url('../fonts/Montserrat-Italic.woff2') format('woff2');
+  src: url('../fonts/montserrat-italic.woff2') format('woff2');
   font-weight: 400; font-style: italic; font-display: swap;
 }
 @font-face {
   font-family: 'Playfair Display';
-  src: url('../fonts/PlayfairDisplay-SemiBold.woff2') format('woff2');
+  src: url('../fonts/playfairdisplay-semibold.woff2') format('woff2');
   font-weight: 600; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Playfair Display';
-  src: url('../fonts/PlayfairDisplay-Bold.woff2') format('woff2');
+  src: url('../fonts/playfairdisplay-bold.woff2') format('woff2');
   font-weight: 700; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Playfair Display';
-  src: url('../fonts/PlayfairDisplay-Italic.woff2') format('woff2');
+  src: url('../fonts/playfairdisplay-italic.woff2') format('woff2');
   font-weight: 400; font-style: italic; font-display: swap;
 }
 
