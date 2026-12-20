@@ -6,7 +6,7 @@
 **Exportación original del MCP:** [`/mcp-export`](mcp-export/), sin modificar desde el primer commit.
 
 ### Cómo verlo en local
-No hace falta instalar nada ni compilar. Basta con abrir `index.html` en el navegador o usar la extensión *Live Server* de VS Code. Bootstrap se carga desde su CDN.
+No hace falta instalar nada ni compilar. Basta con abrir `index.html` en el navegador o usar la extensión *Live Server* de VS Code. Tailwind se carga desde su CDN y su configuración está en `js/tailwind.config.js`.
 
 ### Estructura del repositorio
 ```
@@ -15,7 +15,8 @@ colecciones.html      Catálogo de colecciones
 configurador.html     Formulario para configurar la invitación
 css/tokens.css        Solo custom properties (sistema de diseño)
 css/styles.css        Fuentes, base, componentes y layout
-js/                   Solo el menú móvil, si hace falta
+js/menu.js            Menú móvil (único JavaScript propio)
+js/tailwind.config.js Tema de Tailwind apuntando a mis tokens
 img/  fonts/          Recursos locales
 mcp-export/           Salida original del Figma MCP (no se toca)
 docs/captures/        Imágenes de esta memoria
@@ -33,15 +34,20 @@ _(Revisar y completar.)_ Invitalier vende invitaciones de boda digitales. Los us
 ---
 
 ## 2. Uso de herramientas de IA
-| Paso | Herramienta | Qué hizo | Qué se aprovechó |
-|---|---|---|---|
-| 1 | **Claude + Figma MCP** | Leyó los frames de Figma y generó componentes **React + Tailwind** (`.jsx`), uno por frame y tamaño. | Guardado sin tocar en `/mcp-export`. Es la base del informe de revisión. |
-| 2 | **Gemini** | Convirtió esos `.jsx` en dos páginas HTML, todavía con Tailwind por CDN. | Guardadas en `docs/referencia-ia/` como referencia de contenido y estructura. **No forman parte de la web final.** |
-| 3 | **Claude** | Apoyo para extraer los valores reales del diseño (tamaños, espaciados, colores), comprobar el contraste y revisar el código. | Los tokens y las correcciones se documentan en esta memoria. |
 
-La web final está escrita a mano en HTML y CSS sin Tailwind, porque la práctica pide no usar frameworks ni procesos de compilación.
+### Qué pasó, en orden
+1. **Exportación con Claude + Figma MCP.** Conecté el Figma MCP y le pedí a Claude que generara el código de cada frame. Me lo devolvió en **React con Tailwind**: 20 archivos `.jsx`, uno por frame y tamaño. Es lo que está guardado sin tocar en `/mcp-export`.
+2. **De React a HTML con Gemini.** Una web en React no se puede publicar tal cual en GitHub Pages sin compilar, así que le pasé esos `.jsx` a **Gemini**. Me los devolvió como páginas **HTML con Tailwind**. Están en `docs/referencia-ia/` como referencia: no forman parte de la web final.
+3. **El problema de Tailwind.** El profesor nos dejó usar Tailwind en lugar de Bootstrap. Pero instalarlo con npm obliga a compilar el CSS, y la práctica pide una web estática sin ningún proceso de compilación. Además, el código generado tenía los colores y espaciados escritos a mano en cada clase (`text-[#2d2d2d]`, `px-[20px]`), y eso incumple el requisito de no tener valores fuera de los tokens. Tenía dos opciones:
+   - Cargar Tailwind por CDN y dejar el código generado tal cual.
+   - Pasar el layout y los componentes a **CSS propio con tokens**, y dejar Tailwind (por CDN, sin compilar) solo para lo que haría Bootstrap: los campos de formulario.
+4. **Elegí la segunda**, y la hice con ayuda de **Claude**. Con él saqué del Figma los valores reales (tamaños de letra, espaciados, colores), comprobé el contraste y reescribí las páginas en HTML semántico con CSS propio. Revisé cada parte para poder explicar y modificar el código.
 
----
+| Herramienta | Para qué | Dónde se nota |
+|---|---|---|
+| Claude + Figma MCP | Primera exportación del diseño a código | `/mcp-export` |
+| Gemini | Convertir los `.jsx` a HTML | `docs/referencia-ia/` (solo referencia) |
+| Claude | Extraer los valores del Figma, comprobar el contraste, reescribir a HTML semántico + CSS con tokens, y redactar la memoria conmigo | Todo el código final y este README |
 
 ## 3. Informe de revisión del código del MCP
 Comparación entre `/mcp-export` y el código final.
@@ -128,15 +134,15 @@ Interlineados: `--leading-tight` 1.1 (titulares), `--leading-snug` 1.25 (h2/h3),
 | `--space-10` | 5 | 80 |
 | `--space-11` | 6 | 96 |
 
-### Bootstrap tematizado
-Bootstrap 5.3 se enlaza desde CDN **antes** de `tokens.css`. Así, las variables `--bs-*` que redefinimos ganan por orden de carga. Se redefinen el color primario, el texto, el fondo, la tipografía, los radios y los colores de validación.
+### Tailwind tematizado
+Tailwind se carga por CDN (sin compilar) y se configura en `js/tailwind.config.js`. La configuración **sustituye** el tema por defecto en lugar de ampliarlo:
+- Los únicos colores que existen son mis roles: `bg-superficie`, `text-texto`, `border-borde-campo`… No existe `bg-blue-500`.
+- El espaciado de Tailwind apunta a mis `--space-*`: `px-4` = `var(--space-4)`.
+- Los radios, las sombras de foco y la altura táctil mínima (`min-h-tactil`) también salen de los tokens.
 
-Algunos componentes no cambian solo con `--bs-primary`, porque Bootstrap compila su color dentro del propio componente:
-- `.btn-primary` usa sus propias variables `--bs-btn-*`.
-- El foco de `.form-control` lleva un `box-shadow` azul fijo.
-- `.form-check-input:checked` lleva el fondo azul compilado.
+Así es imposible saltarse el sistema de diseño desde una clase de Tailwind.
 
-Estos tres se reescriben en `styles.css`, en el apartado 5.
+Tiene el **preflight desactivado** (su reset CSS). Tailwind por CDN inyecta sus estilos al final del `<head>`, después de `styles.css`, y su reset pondría todos los títulos al tamaño del texto normal.
 
 ---
 
@@ -178,19 +184,19 @@ Criterios que he seguido:
 
 ### Organización de los archivos
 - `css/tokens.css`: solo custom properties.
-- `css/styles.css`, por bloques numerados: 1. fuentes · 2. base · 3. utilidades de layout · 4. componentes · 5. ajustes de Bootstrap · 6. Home · 7. escritorio de la Home · 8. Colecciones · 9. Configurador. Cada página lleva su `@media` al final de su bloque, para tener juntas las reglas de un mismo componente.
+- `css/styles.css`, por bloques numerados: 1. fuentes · 2. base · 3. utilidades de layout · 4. componentes · 5. formularios · 6. Home · 7. escritorio de la Home · 8. Colecciones · 9. Configurador. Cada página lleva su `@media` al final de su bloque, para tener juntas las reglas de un mismo componente.
 
 ### Convención de nombres
 Uso un BEM sencillo en castellano: bloque (`.plan`), elemento (`.plan__precio`) y modificador (`.plan--destacado`). Los nombres describen qué es la pieza, no cómo se ve: `.boton--primario`, no `.boton-negro`.
 
-### Uso de Bootstrap
-| Qué uso | Por qué |
+### Uso de Tailwind y JavaScript
+| Qué | Por qué |
 |---|---|
-| `collapse` + `bootstrap.bundle.js` | Abrir y cerrar el menú móvil, con `aria-expanded` gestionado automáticamente. Así no escribo JavaScript propio |
-| `form-control`, `form-select`, `form-label` | Estilo base coherente de los campos en todos los navegadores (`date`, `select`…) |
-| `form-check`, `form-switch` | Checkboxes, radios e interruptores accesibles, con el foco y el estado ya resueltos |
+| Utilidades de Tailwind **solo en los campos de formulario** (inputs, select, textarea, casillas) | Es el mismo papel que la práctica deja a Bootstrap. Las utilidades están tematizadas con mis tokens |
+| Interruptores del configurador en CSS propio | Tailwind no tiene un componente de switch. Es una casilla con `appearance: none` y un `::after` |
+| `js/menu.js` (unas 30 líneas) | Abre y cierra el menú móvil, actualiza `aria-expanded` y `aria-label`, cierra con Escape y devuelve el foco al botón. Si JavaScript falla, el menú se queda visible (clase `.js` en `<html>`) |
 
-**No uso** su rejilla (`row`/`col`), ni `.container`, ni `.btn`, ni `.card`. El layout y los componentes son míos, como pide la práctica. Bootstrap está tematizado con mis tokens (ver el apartado 4).
+**No uso** Tailwind para el layout ni para los componentes: secciones, cards, navbar, botones y grid son CSS propio en `styles.css`, como pide la práctica.
 
 ## 6. Decisiones de layout
 
@@ -229,4 +235,4 @@ _(Fase 4)_
 - **Placeholders con datos de ejemplo eliminados** en el configurador ("Lucía y Martín"). Parecían campos ya rellenados.
 
 ## 11. Autocrítica
-_(Al final)_
+_(Al final.)_ Una de las mejoras ya identificadas: Tailwind avisa de que su CDN es para desarrollo, no para producción, porque genera el CSS en el navegador de cada visitante. En un proyecto real lo compilaría una vez y serviría un `.css` estático, o lo quitaría del todo, ya que solo estila los campos del formulario.
