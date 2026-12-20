@@ -1134,3 +1134,367 @@ a {
 
   .lista-check--columnas { grid-template-columns: 1fr 1fr; }
 }
+
+/* =========================================================
+   9. CONFIGURADOR
+   ========================================================= */
+
+/* Layout de la página: Grid con áreas.
+   En móvil todo en una columna; el pedido va al final. */
+.configurador {
+  display: grid;
+  grid-template-areas:
+    "cabecera"
+    "pasos"
+    "form"
+    "pedido";
+}
+
+.configurador__cabecera {
+  grid-area: cabecera;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-5) var(--space-6);
+}
+
+.pasos {
+  grid-area: pasos;
+  position: sticky;
+  top: var(--alto-cabecera);
+  z-index: 5;
+  border-block: 1px solid var(--color-borde-suave);
+  background-color: var(--color-fondo-alt);
+  overflow-x: auto;
+}
+
+.pasos__lista {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-5);
+  list-style: none;
+}
+
+.pasos__lista a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--area-tactil);
+  padding-inline: var(--space-2);
+  color: var(--color-texto-cuerpo);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pasos__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border: 1px solid var(--color-borde);
+  border-radius: 50%;
+  font-size: var(--text-xs);
+}
+
+.configurador__form {
+  grid-area: form;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-7) var(--space-5) var(--space-8);
+}
+
+/* Cada paso es un fieldset (antes eran <div> sueltos) */
+.paso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  scroll-margin-top: calc(var(--alto-cabecera) + var(--space-10));
+}
+
+.paso legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  color: var(--color-texto);
+  font-family: var(--font-titulo);
+  font-size: var(--text-2xl);
+  font-weight: var(--peso-semibold);
+  line-height: var(--leading-snug);
+}
+
+.paso__num {
+  color: var(--color-acento-texto);
+  font-family: var(--font-cuerpo);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-medium);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.paso__ayuda { font-size: var(--text-sm); }
+
+.opcional {
+  color: var(--color-texto-suave);
+  font-weight: var(--peso-light);
+}
+
+/* Tarjetas de pack: el <label> entero es clicable.
+   :has(:checked) marca la tarjeta elegida sin JavaScript. */
+.packs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.opcion-pack {
+  display: grid;
+  grid-template-areas:
+    "num"
+    "nombre"
+    "precio"
+    "lista"
+    "nota";
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  cursor: pointer;
+}
+
+.opcion-pack:has(:checked) {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 1px var(--color-acento), var(--sombra-suave);
+}
+
+.opcion-pack__radio {
+  grid-area: num;
+  justify-self: end;
+  width: var(--space-5);
+  height: var(--space-5);
+  accent-color: var(--color-primario);
+}
+
+.opcion-pack__num    { grid-area: num; color: var(--color-acento-texto); font-family: var(--font-titulo); font-style: italic; }
+.opcion-pack__nombre { grid-area: nombre; color: var(--color-texto); font-family: var(--font-titulo); font-size: var(--text-2xl); font-weight: var(--peso-semibold); }
+.opcion-pack__precio { grid-area: precio; color: var(--color-acento-texto); font-weight: var(--peso-medium); }
+
+.opcion-pack__lista {
+  grid-area: lista;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.opcion-pack__lista span::before {
+  content: "✓ ";
+  color: var(--color-acento-texto);
+}
+
+.opcion-pack__nota {
+  grid-area: nota;
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radio-md);
+  background-color: var(--color-fondo-alt);
+  font-size: var(--text-sm);
+}
+
+.opcion-pack__nota strong {
+  display: block;
+  color: var(--color-acento-texto);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-medium);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+/* Chips: casillas/radios de Bootstrap con aspecto de píldora */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--area-tactil);
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio-pill);
+  background-color: var(--color-superficie);
+}
+
+.chip .form-check-input { float: none; margin: 0; }
+
+.chip:has(:checked) {
+  border-color: var(--color-primario);
+  background-color: var(--color-superficie-alt);
+}
+
+.grupos {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.grupo__titulo {
+  color: var(--color-texto-suave);
+  font-family: var(--font-cuerpo);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-medium);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.grupo__opciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.grupo__opciones .form-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--area-tactil);
+  margin: 0;
+}
+
+.grupo__opciones .form-check-input { margin-top: 0; }
+
+.configurador__enviar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Resumen del pedido */
+.pedido {
+  grid-area: pedido;
+  padding: var(--space-7) var(--space-5);
+  background-color: var(--color-fondo-oscuro);
+  color: var(--color-texto-inverso);
+}
+
+.pedido__interior {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.pedido .eyebrow { color: var(--color-acento-texto-inverso); }
+.pedido .eyebrow::before { display: none; }
+
+.pedido__lineas { margin: 0; }
+
+.pedido__lineas div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  font-size: var(--text-sm);
+}
+
+.pedido__lineas dd { margin: 0; }
+
+.pedido__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.pedido__total strong {
+  color: var(--color-acento-texto-inverso);
+  font-family: var(--font-titulo);
+  font-size: var(--text-3xl);
+  font-weight: var(--peso-semibold);
+}
+
+.pedido__nota { font-size: var(--text-xs); }
+
+.pedido__garantias {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-5) 0 0;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.pedido__garantias li::before {
+  content: "• ";
+  color: var(--color-acento);
+}
+
+/* El pack elegido se refleja en el pedido con :has() */
+[data-pack] { display: none; }
+
+.configurador:has(#pack-promesa:checked) [data-pack="promesa"],
+.configurador:has(#pack-brindis:checked) [data-pack="brindis"],
+.configurador:has(#pack-gala:checked) [data-pack="gala"] {
+  display: inline;
+}
+
+@media (min-width: 64em) {
+  /* Dos columnas: contenido a la izquierda, pedido fijo a la derecha
+     ocupando todas las filas (como la columna oscura de Figma) */
+  .configurador {
+    grid-template-columns: 1fr var(--ancho-pedido);
+    grid-template-areas:
+      "cabecera pedido"
+      "pasos    pedido"
+      "form     pedido";
+    align-items: start;
+  }
+
+  .configurador__cabecera,
+  .configurador__form { padding-inline: var(--space-9); }
+
+  .pasos__lista { padding-inline: var(--space-8); }
+
+  /* La columna oscura ocupa todo el alto; su contenido se queda fijo al hacer scroll */
+  .pedido {
+    align-self: stretch;
+    padding: var(--space-8) var(--space-7);
+  }
+
+  .pedido__interior {
+    position: sticky;
+    top: calc(var(--alto-cabecera) + var(--space-8));
+  }
+
+  .opcion-pack {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "num    nota"
+      "nombre nota"
+      "precio nota"
+      "lista  nota";
+    column-gap: var(--space-7);
+  }
+
+  .opcion-pack__nota { align-self: start; margin-top: 0; }
+  .opcion-pack__radio { grid-area: num; }
+
+  .grupos { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configurador — Invitalier</title>
+  <meta name="description" content="Configurad vuestra invitación de boda digital paso a paso.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__interior contenedor">
+      <a class="logo" href="index.html" aria-label="Invitalier, inicio">Invit<span>alier</span></a>
+
+      <button class="cabecera__menu" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal"
+              aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="hamburguesa" aria-hidden="true"></span>
+      </button>
+
+      <nav class="nav-principal collapse" id="menu-principal" aria-label="Principal">
+        <ul class="nav-principal__lista">
+          <li><a class="nav-principal__enlace" href="colecciones.html">Colecciones</a></li>
+          <li><a class="nav-principal__enlace" href="index.html#ventajas">Ventajas</a></li>
+          <li><a class="nav-principal__enlace" href="index.html#precios">Precios</a></li>
+          <li><a class="nav-principal__enlace" href="index.html#preguntas">Preguntas</a></li>
+          <li><a class="nav-principal__enlace" href="index.html#contacto">Contacto</a></li>
+        </ul>
+        <a class="boton boton--primario" href="configurador.html" aria-current="page">Crear mi invitación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="configurador">
+
+    <header class="configurador__cabecera">
+      <p class="eyebrow">Configurador</p>
+      <h1>Diseñad vuestra invitación</h1>
+      <p>Siete pasos y menos de cinco minutos. Lo podéis cambiar todo más adelante.</p>
+    </header>
+
+    <!-- Pasos: enlaces a cada bloque del formulario -->
+    <nav class="pasos" aria-label="Pasos del configurador">
+      <ol class="pasos__lista">
+          <li><a href="#paso-pack"><span class="pasos__num">1</span> Pack</a></li>
+          <li><a href="#paso-estetica"><span class="pasos__num">2</span> Estética</a></li>
+          <li><a href="#paso-idea"><span class="pasos__num">3</span> Idea</a></li>
+          <li><a href="#paso-secciones"><span class="pasos__num">4</span> Secciones</a></li>
+          <li><a href="#paso-idiomas"><span class="pasos__num">5</span> Idiomas</a></li>
+          <li><a href="#paso-extras"><span class="pasos__num">6</span> Extras</a></li>
+          <li><a href="#paso-vosotros"><span class="pasos__num">7</span> Vosotros</a></li>
+      </ol>
+    </nav>
+
+    <form class="configurador__form" id="form-configurador" action="#" method="post" novalidate>
+
+      <fieldset class="paso" id="paso-pack">
+        <legend><span class="paso__num">Paso 1</span> Elegid vuestro pack</legend>
+        <p class="paso__ayuda">Cada pack incluye un nivel de personalización diferente. Siempre podéis añadir extras después.</p>
+        <div class="packs">
+            <label class="opcion-pack" for="pack-promesa">
+              <input class="opcion-pack__radio" type="radio" name="pack" id="pack-promesa" value="promesa" checked>
+              <span class="opcion-pack__num" aria-hidden="true">I</span>
+              <span class="opcion-pack__nombre">Promesa</span>
+              <span class="opcion-pack__precio">desde 119 €</span>
+              <span class="opcion-pack__lista"><span>Colección adaptada</span><span>5 secciones incluidas</span><span>2 idiomas</span><span>2 rondas de revisión</span></span>
+              <span class="opcion-pack__nota"><strong>Cómo funciona</strong> Elegís una paleta de nuestra colección y la adaptamos a vuestras fotos y textos.</span>
+            </label>
+            <label class="opcion-pack" for="pack-brindis">
+              <input class="opcion-pack__radio" type="radio" name="pack" id="pack-brindis" value="brindis">
+              <span class="opcion-pack__num" aria-hidden="true">II</span>
+              <span class="opcion-pack__nombre">Brindis</span>
+              <span class="opcion-pack__precio">desde 199 €</span>
+              <span class="opcion-pack__lista"><span>Colección rediseñada</span><span>Secciones ilimitadas</span><span>Idiomas ilimitados</span><span>3 rondas de revisión</span></span>
+              <span class="opcion-pack__nota"><strong>Cómo funciona</strong> Partimos de una paleta y la rediseñamos con tipografías, colores y detalles a vuestra medida.</span>
+            </label>
+            <label class="opcion-pack" for="pack-gala">
+              <input class="opcion-pack__radio" type="radio" name="pack" id="pack-gala" value="gala">
+              <span class="opcion-pack__num" aria-hidden="true">III</span>
+              <span class="opcion-pack__nombre">Gala</span>
+              <span class="opcion-pack__precio">desde 379 €</span>
+              <span class="opcion-pack__lista"><span>Diseño desde cero</span><span>Secciones ilimitadas</span><span>Idiomas ilimitados</span><span>5 rondas de revisión</span></span>
+              <span class="opcion-pack__nota"><strong>Cómo funciona</strong> Diseñamos vuestra invitación desde una página en blanco, con un estilo completamente vuestro.</span>
+            </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="paso" id="paso-estetica">
+        <legend><span class="paso__num">Paso 2</span> Elegid vuestra estética</legend>
+        <p class="paso__ayuda">Primero la colección y después la paleta. <a href="colecciones.html">Ver todas las colecciones</a></p>
+        <div class="chips" role="radiogroup" aria-label="Colección">
+              <div class="form-check chip">
+                <input class="form-check-input" type="radio" name="coleccion" id="coleccion-clasica" value="clasica" checked>
+                <label class="form-check-label" for="coleccion-clasica">Clásica</label>
+              </div>
+              <div class="form-check chip">
+                <input class="form-check-input" type="radio" name="coleccion" id="coleccion-editorial" value="editorial">
+                <label class="form-check-label" for="coleccion-editorial">Editorial</label>
+              </div>
+              <div class="form-check chip">
+                <input class="form-check-input" type="radio" name="coleccion" id="coleccion-moderna" value="moderna">
+                <label class="form-check-label" for="coleccion-moderna">Moderna</label>
+              </div>
+              <div class="form-check chip">
+                <input class="form-check-input" type="radio" name="coleccion" id="coleccion-mediterranea" value="mediterranea">
+                <label class="form-check-label" for="coleccion-mediterranea">Mediterránea</label>
+              </div>
+              <div class="form-check chip">
+                <input class="form-check-input" type="radio" name="coleccion" id="coleccion-nocturna" value="nocturna">
+                <label class="form-check-label" for="coleccion-nocturna">Nocturna</label>
+              </div>
+        </div>
+        <div class="campo">
+          <label class="form-label" for="paleta">Paleta de color</label>
+          <select class="form-select" id="paleta" name="paleta">
+                <optgroup label="Clásica">
+                  <option>Champagne</option>
+                  <option>Burdeos</option>
+                  <option>Azul medianoche</option>
+                </optgroup>
+                <optgroup label="Editorial">
+                  <option>Marfil</option>
+                  <option>Blanco y negro</option>
+                  <option>Oliva</option>
+                </optgroup>
+                <optgroup label="Moderna">
+                  <option>Barro</option>
+                  <option>Cobalto</option>
+                  <option>Tierra pop</option>
+                </optgroup>
+                <optgroup label="Mediterránea">
+                  <option>Atardecer</option>
+                  <option>Limón</option>
+                  <option>Olivo</option>
+                </optgroup>
+                <optgroup label="Nocturna">
+                  <option>Borgoña</option>
+                  <option>Obsidiana</option>
+                  <option>Zafiro</option>
+                </optgroup>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="paso" id="paso-idea">
+        <legend><span class="paso__num">Paso 3</span> ¿Tenéis algo en mente?</legend>
+        <p class="paso__ayuda">Si tenéis una idea, una referencia o un detalle que queráis que incluyamos, contádnoslo. Si no, empezamos desde vuestra estética.</p>
+        <div class="campo">
+          <label class="form-label" for="idea">Vuestra idea <span class="opcional">(opcional)</span></label>
+          <textarea class="form-control" id="idea" name="idea" rows="4" placeholder="Un estilo, unos colores, una referencia de otra boda…"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset class="paso" id="paso-secciones">
+        <legend><span class="paso__num">Paso 4</span> ¿Qué secciones queréis?</legend>
+        <p class="paso__ayuda">Con el pack Promesa tenéis 5 secciones incluidas. Las adicionales cuestan 9 € cada una.</p>
+        <div class="grupos">
+          <div class="grupo">
+            <h2 class="grupo__titulo" id="antes">Antes de la boda</h2>
+            <div class="grupo__opciones" role="group" aria-labelledby="antes">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="secciones" id="secciones-programa" value="programa" checked>
+                <label class="form-check-label" for="secciones-programa">Programa</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="secciones" id="secciones-ceremonia" value="ceremonia" checked>
+                <label class="form-check-label" for="secciones-ceremonia">Ceremonia</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="secciones" id="secciones-dress-code" value="dress-code" checked>
+                <label class="form-check-label" for="secciones-dress-code">Dress code</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="secciones" id="secciones-alojamiento" value="alojamiento">
+                <label class="form-check-label" for="secciones-alojamiento">Alojamiento</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="secciones" id="secciones-mesa-de-regalos" value="mesa-de-regalos">
+                <label class="form-check-label" for="secciones-mesa-de-regalos">Mesa de regalos</label>
+              </div>
+            </div>
+          </div>
+          <div class="grupo">
+            <h2 class="grupo__titulo" id="durante">Durante la boda</h2>
+            <div class="grupo__opciones" role="group" aria-labelledby="durante">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="secciones" id="secciones-canciones" value="canciones">
+                <label class="form-check-label" for="secciones-canciones">Canciones</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="secciones" id="secciones-in-memoriam" value="in-memoriam">
+                <label class="form-check-label" for="secciones-in-memoriam">In memoriam</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="secciones" id="secciones-menu" value="menu">
+                <label class="form-check-label" for="secciones-menu">Menú</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="secciones" id="secciones-fotos" value="fotos">
+                <label class="form-check-label" for="secciones-fotos">Fotos</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="paso" id="paso-idiomas">
+        <legend><span class="paso__num">Paso 5</span> ¿En qué idiomas la queréis?</legend>
+        <p class="paso__ayuda">Tenéis 2 idiomas incluidos. Los adicionales cuestan 19 € cada uno.</p>
+        <div class="chips">
+              <div class="form-check chip">
+                <input class="form-check-input" type="checkbox" name="idiomas" id="idiomas-es" value="es" checked>
+                <label class="form-check-label" for="idiomas-es">Español</label>
+              </div>
+              <div class="form-check chip">
+                <input class="form-check-input" type="checkbox" name="idiomas" id="idiomas-ca" value="ca">
+                <label class="form-check-label" for="idiomas-ca">Català</label>
+              </div>
+              <div class="form-check chip">
+                <input class="form-check-input" type="checkbox" name="idiomas" id="idiomas-en" value="en">
+                <label class="form-check-label" for="idiomas-en">English</label>
+              </div>
+              <div class="form-check chip">
+                <input class="form-check-input" type="checkbox" name="idiomas" id="idiomas-fr" value="fr">
+                <label class="form-check-label" for="idiomas-fr">Français</label>
+              </div>
+              <div class="form-check chip">
+                <input class="form-check-input" type="checkbox" name="idiomas" id="idiomas-it" value="it">
+                <label class="form-check-label" for="idiomas-it">Italiano</label>
+              </div>
+              <div class="form-check chip">
+                <input class="form-check-input" type="checkbox" name="idiomas" id="idiomas-de" value="de">
+                <label class="form-check-label" for="idiomas-de">Deutsch</label>
+              </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="paso" id="paso-extras">
+        <legend><span class="paso__num">Paso 6</span> ¿Queréis añadir algo más?</legend>
+        <p class="paso__ayuda">Cada extra suma 19 € al precio del pack. Podéis añadirlos o quitarlos cuando queráis.</p>
+        <div class="grupo__opciones">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" name="extras" id="extras-musica" value="musica">
+                <label class="form-check-label" for="extras-musica">Música de fondo</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" name="extras" id="extras-sobre" value="sobre">
+                <label class="form-check-label" for="extras-sobre">Sobre virtual animado</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" name="extras" id="extras-video" value="video">
+                <label class="form-check-label" for="extras-video">Vídeo de presentación</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" name="extras" id="extras-firmas" value="firmas">
+                <label class="form-check-label" for="extras-firmas">Libro de firmas</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" name="extras" id="extras-album" value="album">
+                <label class="form-check-label" for="extras-album">Álbum colaborativo</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" name="extras" id="extras-quiz" value="quiz">
+                <label class="form-check-label" for="extras-quiz">Quiz de la pareja</label>
+              </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="paso" id="paso-vosotros">
+        <legend><span class="paso__num">Paso 7</span> Contadnos sobre vosotros</legend>
+        <p class="paso__ayuda">Estos datos sirven para personalizar la invitación y para el pago. Los campos con * son obligatorios.</p>
+        <div class="formulario">
+          <div class="campo">
+            <label class="form-label" for="nombres">Nombre de la pareja <span aria-hidden="true">*</span></label>
+            <input class="form-control" id="nombres" name="nombres" type="text" required>
+          </div>
+          <div class="campo">
+            <label class="form-label" for="email">Email <span aria-hidden="true">*</span></label>
+            <input class="form-control" id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="campo">
+            <label class="form-label" for="telefono">Teléfono <span class="opcional">(opcional)</span></label>
+            <input class="form-control" id="telefono" name="telefono" type="tel" autocomplete="tel">
+          </div>
+          <div class="campo">
+            <label class="form-label" for="fecha">Fecha de la boda <span aria-hidden="true">*</span></label>
+            <input class="form-control" id="fecha" name="fecha" type="date" required>
+          </div>
+          <div class="campo campo--ancho">
+            <label class="form-label" for="lugar">Lugar</label>
+            <input class="form-control" id="lugar" name="lugar" type="text">
+          </div>
+          <div class="form-check campo--ancho">
+            <input class="form-check-input" type="checkbox" id="privacidad" name="privacidad" required>
+            <label class="form-check-label" for="privacidad">Acepto que Invitalier use estos datos para preparar mi pedido. <span aria-hidden="true">*</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="configurador__enviar">
+        <button class="boton boton--primario" type="submit">Revisar y pagar <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+
+    <!-- Resumen del pedido: el precio cambia con :has(), sin JavaScript -->
+    <aside class="pedido" aria-labelledby="pedido-titulo">
+      <div class="pedido__interior">
+      <h2 class="pedido__titulo eyebrow" id="pedido-titulo">Vuestro pedido</h2>
+      <dl class="pedido__lineas">
+        <div>
+          <dt>Pack</dt>
+          <dd><span data-pack="promesa">Promesa</span><span data-pack="brindis">Brindis</span><span data-pack="gala">Gala</span></dd>
+        </div>
+        <div><dt>Incluye</dt><dd>Colección y paleta</dd></div>
+        <div><dt>Extras</dt><dd>19 € cada uno</dd></div>
+      </dl>
+      <p class="pedido__total">
+        <span>Total desde</span>
+        <strong><span data-pack="promesa">119 €</span><span data-pack="brindis">199 €</span><span data-pack="gala">379 €</span></strong>
+      </p>
+      <p class="pedido__nota">IVA incluido · Pago único</p>
+      <ul class="pedido__garantias">
+        <li>Pago seguro con Stripe</li>
+        <li>Garantía de propuesta</li>
+        <li>Soporte por WhatsApp</li>
+      </ul>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="pie">
+    <div class="pie__interior contenedor">
+      <a class="logo logo--inverso" href="index.html" aria-label="Invitalier, inicio">Invit<span>alier</span></a>
+      <p class="pie__lema">Atelier de invitaciones</p>
+      <nav aria-label="Pie de página">
+        <ul class="pie__enlaces">
+          <li><a href="colecciones.html">Colecciones</a></li>
+          <li><a href="index.html#precios">Precios</a></li>
+          <li><a href="configurador.html">Configurador</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <p class="pie__copy">© 2027 Invitalier</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
