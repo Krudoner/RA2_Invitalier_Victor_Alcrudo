@@ -2,7 +2,7 @@
 
 **Autor:** Victor Alcrudo
 **Web publicada:** https://krudoner.github.io/RA2_Invitalier_Victor_Alcrudo/
-**Figma:** _(pegar enlace al archivo)_
+**Figma:** https://www.figma.com/design/Tps4C0NrRBh5st2RvmlTJV/Invitalier-%E2%80%93-Dise%C3%B1o?node-id=0-1&t=nQ8sLY1XWcSFGVNl-1
 **Exportación original del MCP:** [`/mcp-export`](mcp-export/), sin modificar desde el primer commit.
 
 ### Cómo verlo en local
