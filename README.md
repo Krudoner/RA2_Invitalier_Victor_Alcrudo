@@ -101,8 +101,8 @@ Si un color cambia, se toca una sola línea, y el nombre del rol sigue teniendo 
 | `--color-acento-texto-inverso` | `#d9c4a2` | Dorado claro / Hover y fondos | Texto dorado sobre oscuro | 8,1:1 |
 | `--color-secundario` | `#4a5d4e` | Verde salvia / Base | Detalles, éxito | 6,8:1 |
 | `--color-borde` | `#a8a8a8` | Bordes y líneas / Gris medio | Separadores decorativos | — |
-| `--color-borde-campo` | `#8a8a8a` | _(nuevo)_ | Borde de inputs | 3,4:1 (mínimo 3:1 para controles) |
-| `--color-error` | `#9b2c2c` | _(nuevo, no existía en Figma)_ | Mensajes y campos con error | 7,2:1 |
+| `--color-borde-campo` | `#8a8a8a` | Bordes y líneas / Gris campo _(añadida a Figma en la Fase 4: "Gris medio" solo daba 2,3:1)_ | Borde de inputs | 3,4:1 (mínimo 3:1 para controles) |
+| `--color-error` | `#b91c1c` | Error / Rojo alerta | Mensajes y campos con error | 6,2:1 |
 
 **Cómo se ha comprobado el contraste:** con la fórmula de luminancia relativa de las WCAG 2.1, calculada para cada pareja texto/fondo y verificada con el inspector de contraste de Chrome DevTools. Los valores son sobre `#fdfaf6`, salvo el texto inverso (sobre `#2d2d2d`).
 
@@ -295,8 +295,20 @@ En móvil se llega desde un enlace, con una mano y con poco tiempo (apartado 1).
 
 ## 8. Estados e interacción
 
-### Qué había en Figma
-El componente `Botón` de Figma tenía variantes de **tipo** (Primario, Secundario, Dorado) y de **icono**, pero **ninguna de estado**. En el prototipo solo había clics y una animación de los móviles. Lo que sí dejé definido fue la variable **"Dorado claro / Hover y fondos"** (`#d9c4a2`), y es la que uso para el hover del botón dorado. Las variantes de estado en Figma: _(ver la nota al final de este apartado)_.
+### Estados en Figma
+Al empezar la fase, el componente `Botón` de Figma solo tenía variantes de **tipo** (Primario, Secundario, Dorado) y de **icono**, sin estados. La única pista era la variable **"Dorado claro / Hover y fondos"** (`#d9c4a2`), que ahora es el hover del botón dorado. He completado los estados como **variantes de componente**, con las variables, los estilos de texto y las sombras que ya tenía el archivo:
+
+| Componente en Figma | Variantes |
+|---|---|
+| `Botón` (marco *Components*) | Tipo × Icono × **Estado** = Default, Hover, Focus, Activo, Desactivado → 30 variantes |
+| `Enlace navbar` (marco *Components / Estados*) | Default, Hover, Focus, Activo, Desactivado, Página actual |
+| `Card colección` | Default, Hover, Focus, Activo, Desactivado ("Próximamente") |
+| `Campo` | Default, Hover, Focus, Activo (escribiendo), Desactivado, **Error** |
+
+Cada componente lleva en su descripción de Figma qué cambia en cada estado y qué clase CSS le corresponde, para que el traspaso a código sea directo.
+
+![Estados del botón en Figma](docs/captures/figma-estados-boton.webp)
+![Estados del enlace, la card y el campo en Figma](docs/captures/figma-estados-enlace-card-campo.webp)
 
 ### Estados programados
 Ningún estado depende **solo del color**: siempre cambia también la forma, el borde o la posición.
@@ -343,8 +355,6 @@ Para probarlo:
 - **Windows:** Configuración → Accesibilidad → Efectos visuales → Efectos de animación (desactivado).
 - **Chrome DevTools:** Ctrl+Shift+P → "Emulate CSS prefers-reduced-motion".
 
-> **Variantes en Figma:** _(pendiente: añadir en el componente `Botón`, el enlace de la navbar, la card y el campo las variantes Default / Hover / Focus / Active / Disabled, y Error en el campo)._
-
 ---
 
 ## 9. Accesibilidad
@@ -385,7 +395,7 @@ Todas las parejas texto/fondo pasan **WCAG AA** (4,5:1 en texto normal). Los val
 
 ## 10. Cambios respecto a Figma
 - Escala tipográfica reducida de 20 a 9 tamaños, y mínimo de 12 px.
-- Nuevo color de error y nuevo borde de campos, por accesibilidad.
+- Nuevo color para el borde de los campos ("Gris campo"), porque el gris de Figma no llegaba al contraste mínimo de los controles. Lo he añadido también como variable en Figma, para que diseño y código coincidan.
 - Texto dorado oscurecido donde el contraste no llegaba.
 - **Pestañas de colecciones de la Home → galería de 5 tarjetas.** Las pestañas necesitaban JavaScript y escondían 4 de las 5 colecciones. La galería las muestra todas y enlaza a su sección en Colecciones.
 - **Test de estilo:** de 3 preguntas a una, con enlaces directos a la colección recomendada. Funciona sin JavaScript.
@@ -399,9 +409,10 @@ Todas las parejas texto/fondo pasan **WCAG AA** (4,5:1 en texto normal). Los val
 ---
 
 ## 11. Autocrítica
-_(Al final.)_ Mejoras ya identificadas:
+Tres mejoras concretas:
 - **El total del configurador no lo leen los lectores de pantalla.** Es contenido generado por CSS (`content: counter(total)`), y el árbol de accesibilidad de Chrome no lo expone. He añadido un texto oculto que explica cómo se calcula, pero lo correcto sería un `<output>` con `aria-live` actualizado con JavaScript, y la práctica limita el JavaScript al menú.
-- Tailwind avisa de que su CDN es para desarrollo, no para producción, porque genera el CSS en el navegador de cada visitante. En un proyecto real lo compilaría una vez y serviría un `.css` estático, o lo quitaría del todo, ya que solo estila los campos del formulario.
+- **La escala de radios no coincide entre Figma y el código.** En Figma, `radio/md` = 8 px, `radio/lg` = 12 px y `radio/xl` = 16 px. En el código, `--radio-md` = 16 px y `--radio-lg` = 20 px, porque los nombré a partir de los valores más usados en el export del MCP. Los nombres no coinciden, y algunos valores tampoco: la card de colección tiene 20 px de radio en el código y 16 px en Figma. Quien pase de uno a otro se confundiría. Lo arreglaría renombrando los tokens del código igual que en Figma. Lo mismo pasa con la variable "Placeholders / Gris claro" (`#c4c4c4`, 1,7:1), que en el código sustituí por el gris de texto secundario pero que en Figma sigue igual.
+- **Tailwind por CDN:** Tailwind avisa de que su CDN es para desarrollo, no para producción, porque genera el CSS en el navegador de cada visitante. En un proyecto real lo compilaría una vez y serviría un `.css` estático, o lo quitaría del todo, ya que solo estila los campos del formulario.
 
 ---
 
@@ -413,5 +424,6 @@ El proceso completo está en el apartado 2. Aquí resumo qué herramienta usé p
 | **Claude + Figma MCP** | Generar la primera versión del código a partir de los frames de Figma | `/mcp-export` (sin tocar) |
 | **Gemini** | Convertir los `.jsx` de React a páginas HTML | `docs/referencia-ia/` (solo como referencia) |
 | **Claude** | Extraer los valores reales del Figma (tamaños, espaciados, colores), comprobar el contraste, reescribir las páginas en HTML semántico + CSS con tokens, hacer el cambio de Bootstrap a Tailwind y redactar esta memoria conmigo | Todo el código final y este README |
+| **Claude + Figma MCP** (escritura) | Crear en mi Figma las variantes de estado (Botón, Enlace navbar, Card colección, Campo) y la variable "Gris campo", con mis variables y estilos | Marcos *Components* y *Components / Estados* de Figma |
 
 He revisado todo el código generado para poder explicarlo y modificarlo: cada token, cada `grid-template-areas` y cada media query.
