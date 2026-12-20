@@ -278,7 +278,7 @@ En móvil se llega desde un enlace, con una mano y con poco tiempo (apartado 1).
 ### Comprobaciones
 - **Sin scroll horizontal** en 360, 390, 640, 800, 1024 y 1440 px, en las tres páginas: medido con `document.documentElement.scrollWidth`.
 - **Áreas táctiles de 44×44 px o más**: botones, enlaces del menú y del pie, preguntas, campos y casillas. En las casillas del configurador lo que se pulsa es toda la fila o la tarjeta (`<label>`), que mide al menos 44 px.
-- **Móvil real:** _(probar en el móvil y anotar aquí el modelo y lo que se vio)._
+- **Móvil real:** probado en un **Xiaomi Redmi Note 13** con Chrome. Además, con el modo responsive de las herramientas del navegador (Inspeccionar) en iPhone, Google Pixel y Samsung Galaxy. En todos: el menú se abre y se cierra con una mano, no hay scroll horizontal, las áreas táctiles son cómodas, el botón de WhatsApp queda al alcance del pulgar y en el configurador la barra del total se queda fija abajo mientras se eligen opciones.
 
 ### Figma ↔ navegador
 | | Figma | Navegador |
