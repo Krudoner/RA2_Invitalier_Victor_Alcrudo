@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitalier — Invitaciones de boda digitales que se viven</title>
+
+  <!-- Google Fonts: Playfair Display & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración personalizada de Tailwind con los tokens de diseño de Invitalier -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: {
+              claro: '#fdfaf6',
+              medio: '#f8f4ee',
+              oscuro: '#f0e8d8',
+            },
+            carbon: {
+              principal: '#2d2d2d',
+              titulos: '#3d3d3d',
+              cuerpo: '#5a5a5a',
+              secundario: '#6e6e6e',
+            },
+            dorado: {
+              base: '#c5a880',
+              oscuro: '#86693d',
+              claro: '#d9c4a2',
+            },
+            gris: {
+              claro: '#c4c4c4',
+              medio: '#a8a8a8',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'card-soft': '0px 8px 40px 0px rgba(0, 0, 0, 0.08)',
+            'panel-soft': '0px 4px 24px 0px rgba(0, 0, 0, 0.06)',
+            'test-card': '0px 16px 60px 0px rgba(0, 0, 0, 0.10)',
+            'brindis': '0px 30px 60px -30px rgba(45, 45, 45, 0.75)',
+            'testimonial': '0px 8px 20px rgba(0, 0, 0, 0.08)',
+            'faq': '0px 4px 12px rgba(0, 0, 0, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-crema-claro text-carbon-principal font-sans antialiased selection:bg-dorado-claro selection:text-carbon-principal overflow-x-hidden">
+
+  <!-- =========================================================
+       HEADER STICKY (Desktop + Menú Hamburguesa Móvil)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 w-full bg-crema-claro/95 backdrop-blur-md border-b border-crema-oscuro/60 transition-all">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between px-5 md:px-10 py-3.5 md:py-4 gap-6">
+      
+      <!-- Logo Modo Claro -->
+      <a href="#" class="inline-flex items-baseline font-serif font-semibold text-[28px] leading-none tracking-tight text-carbon-principal focus:outline-none">
+        <span>Invit</span><span class="italic font-normal text-dorado-oscuro">alier</span>
+      </a>
+
+      <!-- Navegación Desktop -->
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-6 xl:gap-7 ml-auto">
+        <a href="#ventajas" data-i18n="nav_ventajas" class="text-[13px] font-medium tracking-[0.325px] text-carbon-cuerpo hover:text-carbon-principal transition-colors">Ventajas</a>
+        <a href="#colecciones" data-i18n="nav_colecciones" class="text-[13px] font-medium tracking-[0.325px] text-carbon-cuerpo hover:text-carbon-principal transition-colors">Colecciones</a>
+        <a href="#test-estilo" data-i18n="nav_test" class="text-[13px] font-medium tracking-[0.325px] text-carbon-cuerpo hover:text-carbon-principal transition-colors">Test de estilo</a>
+        <a href="#testimonios" data-i18n="nav_testimonios" class="text-[13px] font-medium tracking-[0.325px] text-carbon-cuerpo hover:text-carbon-principal transition-colors">Testimonios</a>
+        <a href="#precios" data-i18n="nav_precios" class="text-[13px] font-medium tracking-[0.325px] text-carbon-cuerpo hover:text-carbon-principal transition-colors">Precios</a>
+        <a href="#preguntas" data-i18n="nav_preguntas" class="text-[13px] font-medium tracking-[0.325px] text-carbon-cuerpo hover:text-carbon-principal transition-colors">Preguntas</a>
+        <a href="#contacto" data-i18n="nav_contacto" class="text-[13px] font-medium tracking-[0.325px] text-carbon-cuerpo hover:text-carbon-principal transition-colors">Contacto</a>
+      </nav>
+
+      <!-- Acciones Desktop: Selector ES/EN + CTA -->
+      <div class="hidden lg:flex items-center gap-4">
+        <div role="group" aria-label="Selector de idioma" class="inline-flex items-center p-[2px] rounded-full border border-gris-claro">
+          <button type="button" id="btn-lang-es" onclick="setLanguage('es')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-carbon-principal text-crema-medio transition-all cursor-pointer">
+            ES
+          </button>
+          <button type="button" id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full text-[11px] font-medium text-carbon-cuerpo hover:text-carbon-principal transition-all cursor-pointer">
+            EN
+          </button>
+        </div>
+
+        <a href="#precios" data-i18n="nav_cta" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-carbon-principal hover:bg-carbon-titulos text-crema-medio text-[14px] font-medium tracking-[0.35px] transition-all shadow-sm">
+          Crear mi invitación
+        </a>
+      </div>
+
+      <!-- Botón Menú Hamburguesa Móvil -->
+      <div class="flex items-center gap-3 lg:hidden">
+        <div role="group" aria-label="Idioma móvil" class="inline-flex items-center p-[2px] rounded-full border border-gris-claro">
+          <button type="button" id="btn-lang-es-m" onclick="setLanguage('es')" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-carbon-principal text-crema-medio transition-all">
+            ES
+          </button>
+          <button type="button" id="btn-lang-en-m" onclick="setLanguage('en')" class="px-2 py-0.5 rounded-full text-[10px] font-medium text-carbon-cuerpo transition-all">
+            EN
+          </button>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Abrir menú" class="p-2 rounded-lg text-carbon-principal hover:bg-crema-oscuro/50 transition-colors">
+          <div class="flex flex-col gap-[5px] w-[20px]">
+            <span id="bar-1" class="block h-[2px] w-full bg-carbon-principal rounded-[1px] transition-transform duration-300"></span>
+            <span id="bar-2" class="block h-[2px] w-full bg-carbon-principal rounded-[1px] transition-opacity duration-300"></span>
+            <span id="bar-3" class="block h-[2px] w-full bg-carbon-principal rounded-[1px] transition-transform duration-300"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Menú Móvil -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-crema-claro border-t border-crema-oscuro px-5 py-6 shadow-lg">
+      <nav class="flex flex-col gap-4">
+        <a href="#ventajas" data-i18n="nav_ventajas" class="mobile-nav-link text-[15px] font-medium text-carbon-principal py-1">Ventajas</a>
+        <a href="#colecciones" data-i18n="nav_colecciones" class="mobile-nav-link text-[15px] font-medium text-carbon-principal py-1">Colecciones</a>
+        <a href="#test-estilo" data-i18n="nav_test" class="mobile-nav-link text-[15px] font-medium text-carbon-principal py-1">Test de estilo</a>
+        <a href="#testimonios" data-i18n="nav_testimonios" class="mobile-nav-link text-[15px] font-medium text-carbon-principal py-1">Testimonios</a>
+        <a href="#precios" data-i18n="nav_precios" class="mobile-nav-link text-[15px] font-medium text-carbon-principal py-1">Precios</a>
+        <a href="#preguntas" data-i18n="nav_preguntas" class="mobile-nav-link text-[15px] font-medium text-carbon-principal py-1">Preguntas</a>
+        <a href="#contacto" data-i18n="nav_contacto" class="mobile-nav-link text-[15px] font-medium text-carbon-principal py-1">Contacto</a>
+        <a href="#precios" data-i18n="nav_cta" class="mobile-nav-link mt-2 inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-carbon-principal text-crema-medio text-[14px] font-medium tracking-[0.35px] text-center">
+          Crear mi invitación
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section class="relative bg-crema-medio lg:bg-crema-claro overflow-hidden">
+      <div class="max-w-[1440px] mx-auto px-5 md:px-10 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Columna Copy -->
+        <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-6">
+          <!-- Eyebrow -->
+          <div class="inline-flex items-center gap-2">
+            <span class="block w-8 h-px bg-dorado-base"></span>
+            <span data-i18n="hero_eyebrow" class="text-[12px] font-medium tracking-[2.4px] uppercase text-dorado-oscuro">INVITACIONES 2027</span>
+          </div>
+
+          <!-- Titular Principal -->
+          <h1 class="font-serif font-semibold text-[34px] sm:text-[46px] xl:text-[62px] leading-[1.1] text-carbon-principal">
+            <span data-i18n="hero_title_1">Invitaciones de boda digitales </span>
+            <span data-i18n="hero_title_2" class="italic lg:not-italic text-dorado-base">que se viven, no solo se leen</span>
+          </h1>
+
+          <!-- Subtítulo -->
+          <p data-i18n="hero_subtitle" class="font-light text-[14px] sm:text-[16px] lg:text-[18px] leading-[1.62] text-carbon-cuerpo max-w-[620px]">
+            Diseñamos vuestra invitación de boda digital personalizada y os la entregamos lista para compartir, con su enlace y su código QR.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1">
+            <a href="#colecciones" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-carbon-principal hover:bg-carbon-titulos text-crema-medio text-[14px] font-medium tracking-[0.35px] transition-all shadow-sm group">
+              <span data-i18n="hero_cta_1">Ver Colección 2027</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.333 8h9.334M8.667 4l4 4-4 4"/>
+              </svg>
+            </a>
+            <a href="#contacto" data-i18n="hero_cta_2" class="hidden sm:inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-gris-claro hover:border-carbon-principal text-carbon-principal text-[14px] font-medium tracking-[0.35px] transition-colors">
+              ¿Hablamos?
+            </a>
+          </div>
+
+          <!-- Trust Signals (3 columnas) -->
+          <div class="w-full pt-6 lg:pt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 items-start border-t border-dorado-base/20 lg:border-none">
+            <!-- Signal 1 -->
+            <div class="flex flex-col items-center text-center gap-2 px-3 sm:border-r sm:border-dorado-base/35">
+              <h2 data-i18n="trust_1_title" class="font-serif font-semibold text-[19px] xl:text-[20px] leading-[1.37] text-carbon-principal">
+                Garantía de propuesta
+              </h2>
+              <span class="block w-6 h-px bg-dorado-base/70"></span>
+              <p data-i18n="trust_1_desc" class="font-light text-[12px] leading-[1.62] text-carbon-cuerpo">
+                Si la primera no os enamora, la rehacemos. Y si tampoco, os devolvemos el dinero.
+              </p>
+            </div>
+
+            <!-- Signal 2 -->
+            <div class="flex flex-col items-center text-center gap-2 px-3 sm:border-r sm:border-dorado-base/35">
+              <h2 data-i18n="trust_2_title" class="font-serif font-semibold text-[19px] xl:text-[20px] leading-[1.37] text-carbon-principal">
+                Sin apps ni registros
+              </h2>
+              <span class="block w-6 h-px bg-dorado-base/70"></span>
+              <p data-i18n="trust_2_desc" class="font-light text-[12px] leading-[1.62] text-carbon-cuerpo">
+                Vuestros invitados la abren con un enlace o el QR, en cualquier móvil.
+              </p>
+            </div>
+
+            <!-- Signal 3 -->
+            <div class="flex flex-col items-center text-center gap-2 px-3">
+              <h2 data-i18n="trust_3_title" class="font-serif font-semibold text-[19px] xl:text-[20px] leading-[1.37] text-carbon-principal">
+                Trato directo
+              </h2>
+              <span class="block w-6 h-px bg-dorado-base/70"></span>
+              <p data-i18n="trust_3_desc" class="font-light text-[12px] leading-[1.62] text-carbon-cuerpo">
+                Habláis siempre con quien la diseña, y os responde en menos de 24 h.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Composición de 3 Mockups de Móvil -->
+        <div class="lg:col-span-5 flex items-center justify-center py-4 lg:py-0">
+          <div class="relative w-[310px] sm:w-[380px] lg:w-[440px] h-[330px] sm:h-[440px] lg:h-[540px] flex items-center justify-center">
+            
+            <!-- Móvil Izquierdo (-12deg) -->
+            <div class="absolute left-2 sm:left-3 lg:left-2 top-6 sm:top-8 -rotate-12 transition-transform duration-500 hover:-translate-y-2 z-10">
+              <div class="w-[125px] sm:w-[165px] lg:w-[195px] h-[275px] sm:h-[370px] lg:h-[450px] rounded-[24px] lg:rounded-[32px] bg-carbon-principal p-[6px] lg:p-[8px] shadow-2xl border border-dorado-base/30">
+                <div class="relative w-full h-full rounded-[19px] lg:rounded-[25px] overflow-hidden bg-[#f4ede2]">
+                  <img
+                    src="https://www.figma.com/api/mcp/asset/a9ed93e9-9d16-469f-bf91-785ec77e10b5.png"
+                    alt="Invitación Colección Mediterránea"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    class="w-full h-full object-cover"
+                  />
+                  <!-- Fallback elegante si el asset externo expira -->
+                  <div class="hidden w-full h-full flex flex-col items-center justify-between p-4 text-center bg-gradient-to-b from-[#f4ede2] to-[#e7dcc8]">
+                    <span class="text-[8px] tracking-[2px] uppercase text-dorado-oscuro mt-3">24 · JUNIO · 2027</span>
+                    <div>
+                      <p class="font-serif italic text-[18px] text-carbon-principal leading-tight">Sofía<br/>&amp;<br/>Mateo</p>
+                      <div class="w-6 h-px bg-dorado-base mx-auto my-2"></div>
+                      <p class="text-[8px] uppercase tracking-[1.5px] text-carbon-cuerpo">Masía Sant Pere</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-carbon-principal text-crema-medio text-[7px] uppercase tracking-[1px]">Confirmar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Móvil Derecho (+12deg) -->
+            <div class="absolute right-2 sm:right-3 lg:right-2 top-6 sm:top-8 rotate-12 transition-transform duration-500 hover:-translate-y-2 z-10">
+              <div class="w-[125px] sm:w-[165px] lg:w-[195px] h-[275px] sm:h-[370px] lg:h-[450px] rounded-[24px] lg:rounded-[32px] bg-carbon-principal p-[6px] lg:p-[8px] shadow-2xl border border-dorado-base/30">
+                <div class="relative w-full h-full rounded-[19px] lg:rounded-[25px] overflow-hidden bg-[#222834]">
+                  <img
+                    src="https://www.figma.com/api/mcp/asset/629019ea-a873-4270-adcb-de23263b9622.png"
+                    alt="Invitación Colección Nocturna"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    class="w-full h-full object-cover"
+                  />
+                  <!-- Fallback elegante -->
+                  <div class="hidden w-full h-full flex flex-col items-center justify-between p-4 text-center bg-gradient-to-b from-[#252b38] to-[#171b24] text-crema-medio">
+                    <span class="text-[8px] tracking-[2px] uppercase text-dorado-claro mt-3">GALA DE NOCHE</span>
+                    <div>
+                      <p class="font-serif italic text-[18px] text-crema-claro leading-tight">Elena<br/>&amp;<br/>Lucas</p>
+                      <div class="w-6 h-px bg-dorado-base mx-auto my-2"></div>
+                      <p class="text-[8px] uppercase tracking-[1.5px] text-dorado-claro/80">18 · SEPTIEMBRE</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-dorado-base text-carbon-principal text-[7px] font-semibold uppercase tracking-[1px]">Ver programa</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Móvil Central Protagonista -->
+            <div class="relative z-20 transition-transform duration-500 hover:scale-[1.02]">
+              <div class="w-[140px] sm:w-[185px] lg:w-[218px] h-[305px] sm:h-[410px] lg:h-[505px] rounded-[28px] lg:rounded-[36px] bg-carbon-principal p-[7px] lg:p-[9px] shadow-[0_25px_50px_-12px_rgba(45,45,45,0.45)] border-2 border-dorado-base/50">
+                <!-- Notch / Altavoz -->
+                <div class="w-14 h-1.5 bg-carbon-titulos rounded-full mx-auto mb-1.5 opacity-80"></div>
+                <div class="relative w-full h-[calc(100%-12px)] rounded-[22px] lg:rounded-[28px] overflow-hidden bg-crema-claro">
+                  <img
+                    src="https://www.figma.com/api/mcp/asset/6689f0a0-5fa2-4436-921d-7d136a297acc.png"
+                    alt="Invitación Colección Clásica Invitalier"
+                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    class="w-full h-full object-cover"
+                  />
+                  <!-- Fallback editorial fiel a Invitalier -->
+                  <div class="hidden w-full h-full flex flex-col items-center justify-between px-4 py-6 text-center bg-crema-claro border border-dorado-base/30">
+                    <div class="flex flex-col items-center gap-1">
+                      <span class="text-[8px] tracking-[2.5px] uppercase text-dorado-oscuro">NOS CASAMOS</span>
+                      <div class="w-8 h-8 rounded-full border border-dorado-base flex items-center justify-center font-serif italic text-[13px] text-dorado-oscuro mt-1">
+                        C&amp;A
+                      </div>
+                    </div>
+                    <div class="my-auto">
+                      <p class="font-serif font-semibold text-[22px] lg:text-[26px] text-carbon-principal leading-[1.1]">Clara<br/><span class="italic font-normal text-dorado-base">&amp;</span><br/>Álvaro</p>
+                      <div class="w-8 h-px bg-dorado-base mx-auto my-3"></div>
+                      <p class="text-[9px] tracking-[2px] uppercase text-carbon-cuerpo">12 · OCTUBRE · 2027</p>
+                      <p class="font-serif italic text-[11px] text-carbon-secundario mt-1">Finca El Olivar, Madrid</p>
+                    </div>
+                    <div class="w-full">
+                      <span class="block w-full py-2 rounded-full bg-carbon-principal text-crema-medio text-[8px] font-medium tracking-[1.5px] uppercase">
+                        Abrir invitación
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN BENEFICIOS ("POR QUÉ ELEGIRNOS")
+         ========================================================= -->
+    <section id="ventajas" class="bg-crema-medio py-16 md:py-24 px-5 md:px-12 lg:px-20">
+      <div class="max-w-[1280px] mx-auto flex flex-col items-center gap-10 md:gap-14">
+        
+        <!-- Header Sección -->
+        <div class="flex flex-col items-center text-center gap-4 max-w-[620px]">
+          <div class="inline-flex items-center gap-2">
+            <span class="block w-8 h-px bg-dorado-base"></span>
+            <span data-i18n="ben_eyebrow" class="text-[12px] font-medium tracking-[2.4px] uppercase text-dorado-oscuro">POR QUÉ ELEGIRNOS</span>
+          </div>
+          <h2 data-i18n="ben_title" class="font-serif font-semibold text-[28px] sm:text-[38px] lg:text-[48px] leading-[1.12] text-carbon-principal">
+            Menos tareas para vosotros, más emoción para ellos
+          </h2>
+          <p data-i18n="ben_subtitle" class="font-light text-[14px] sm:text-[16px] leading-[1.62] text-carbon-cuerpo">
+            Nos encargamos de la parte pesada de las invitaciones para que vosotros solo tengáis que elegir cómo queréis que se vea.
+          </p>
+        </div>
+
+        <!-- Contenedor Unificado de 3 Tarjetas -->
+        <div class="w-full bg-white border border-dorado-base/20 rounded-[24px] lg:rounded-[32px] shadow-card-soft overflow-hidden grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-crema-oscuro">
+          
+          <!-- Card 01 -->
+          <article class="flex flex-col items-start px-7 py-8 sm:px-10 sm:py-9">
+            <span class="font-serif italic text-[16px] sm:text-[18px] text-dorado-oscuro">01</span>
+            <div class="h-6 sm:h-8"></div>
+            <div class="flex flex-col gap-2.5">
+              <h3 data-i18n="ben_1_stat" class="font-serif font-semibold text-[38px] sm:text-[48px] xl:text-[52px] leading-[0.95] tracking-[-1.3px] text-carbon-principal">
+                Al instante
+              </h3>
+              <p data-i18n="ben_1_label" class="text-[10px] sm:text-[11px] font-medium tracking-[1.76px] uppercase text-carbon-secundario leading-normal">
+                cada confirmación, directa a vuestro email
+              </p>
+            </div>
+            <div class="h-6 sm:h-7"></div>
+            <span class="block w-10 h-px bg-dorado-base"></span>
+            <div class="h-6 sm:h-7"></div>
+            <h4 data-i18n="ben_1_heading" class="font-serif font-semibold text-[20px] sm:text-[22px] leading-[1.3] text-carbon-principal">
+              Ni una llamada para saber quién viene
+            </h4>
+            <p data-i18n="ben_1_desc" class="mt-3 font-light text-[14px] leading-[1.62] text-carbon-cuerpo">
+              Cada invitado confirma desde su móvil con acompañantes, niños, alergias, menú y la canción que no puede faltar.
+            </p>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="flex flex-col items-start px-7 py-8 sm:px-10 sm:py-9">
+            <span class="font-serif italic text-[16px] sm:text-[18px] text-dorado-oscuro">02</span>
+            <div class="h-6 sm:h-8"></div>
+            <div class="flex flex-col gap-2.5">
+              <h3 data-i18n="ben_2_stat" class="font-serif font-semibold text-[38px] sm:text-[48px] xl:text-[52px] leading-[0.95] tracking-[-1.3px] text-carbon-principal">
+                desde 119 €
+              </h3>
+              <p data-i18n="ben_2_label" class="text-[10px] sm:text-[11px] font-medium tracking-[1.76px] uppercase text-carbon-secundario leading-normal">
+                para toda vuestra lista de invitados
+              </p>
+            </div>
+            <div class="h-6 sm:h-7"></div>
+            <span class="block w-10 h-px bg-dorado-base"></span>
+            <div class="h-6 sm:h-7"></div>
+            <h4 data-i18n="ben_2_heading" class="font-serif font-semibold text-[20px] sm:text-[22px] leading-[1.3] text-carbon-principal">
+              Mucho menos que imprimir y enviar
+            </h4>
+            <p data-i18n="ben_2_desc" class="mt-3 font-light text-[14px] leading-[1.62] text-carbon-cuerpo">
+              Un solo precio para todos vuestros invitados, seáis 60 o 300. Sin imprenta, sin sobres, sin sellos.
+            </p>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="flex flex-col items-start px-7 py-8 sm:px-10 sm:py-9">
+            <span class="font-serif italic text-[16px] sm:text-[18px] text-dorado-oscuro">03</span>
+            <div class="h-6 sm:h-8"></div>
+            <div class="flex flex-col gap-2.5">
+              <h3 data-i18n="ben_3_stat" class="font-serif font-semibold text-[38px] sm:text-[48px] xl:text-[52px] leading-[0.95] tracking-[-1.3px] text-carbon-principal">
+                3 días
+              </h3>
+              <p data-i18n="ben_3_label" class="text-[10px] sm:text-[11px] font-medium tracking-[1.76px] uppercase text-carbon-secundario leading-normal">
+                laborables, de vuestras fotos a vuestra primera propuesta
+              </p>
+            </div>
+            <div class="h-6 sm:h-7"></div>
+            <span class="block w-10 h-px bg-dorado-base"></span>
+            <div class="h-6 sm:h-7"></div>
+            <h4 data-i18n="ben_3_heading" class="font-serif font-semibold text-[20px] sm:text-[22px] leading-[1.3] text-carbon-principal">
+              Lista en pocos días, y cambiable hasta el final
+            </h4>
+            <p data-i18n="ben_3_desc" class="mt-3 font-light text-[14px] leading-[1.62] text-carbon-cuerpo">
+              Nos enviáis textos y fotos, y en 3 días laborables tenéis vuestra primera propuesta.
+            </p>
+          </article>
+
+        </div>
+
+        <!-- CTA Row -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-center">
+          <p data-i18n="ben_cta_text" class="font-light text-[15px] sm:text-[16px] leading-[1.62] text-carbon-cuerpo">
+            ¿Queréis verlo antes de decidir?
+          </p>
+          <a href="#colecciones" data-i18n="ben_cta_btn" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-carbon-principal hover:bg-carbon-titulos text-crema-medio text-[14px] font-medium tracking-[0.35px] transition-colors">
+            Ver los diseños
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN COLECCIONES 2027 (Pestañas + Paletas en Vivo)
+         ========================================================= -->
+    <section id="colecciones" class="bg-crema-oscuro py-16 md:py-24 px-5 md:px-12 lg:px-20">
+      <div class="max-w-[1280px] mx-auto flex flex-col items-center gap-8 md:gap-10">
+        
+        <!-- Header Colecciones -->
+        <div class="flex flex-col items-center text-center gap-4 max-w-[650px]">
+          <div class="inline-flex items-center gap-2">
+            <span class="block w-8 h-px bg-dorado-base"></span>
+            <span data-i18n="col_eyebrow" class="text-[12px] font-medium tracking-[2.4px] uppercase text-dorado-oscuro">COLECCIONES 2027</span>
+          </div>
+          <h2 data-i18n="col_title" class="font-serif font-semibold text-[28px] sm:text-[38px] lg:text-[48px] leading-[1.12] text-carbon-principal">
+            Elegid el estilo de vuestra historia
+          </h2>
+          <p data-i18n="col_subtitle" class="font-light text-[14px] sm:text-[16px] leading-[1.62] text-carbon-cuerpo">
+            Colecciones con personalidad propia, cada una en varias paletas. Elegid la vuestra y probadla en vivo.
+          </p>
+        </div>
+
+        <!-- Barra de Pestañas Interactivas -->
+        <div role="tablist" aria-label="Colecciones 2027" class="w-full sm:w-auto overflow-x-auto bg-white/60 border border-dorado-base/20 p-1.5 rounded-[22px] flex items-center justify-start sm:justify-center gap-1.5">
+          <button type="button" role="tab" data-collection="clasica" class="collection-tab flex-shrink-0 flex flex-col items-center gap-1 px-4 sm:px-5 py-2.5 rounded-[16px] bg-carbon-principal text-crema-medio transition-all cursor-pointer">
+            <span class="tab-num font-serif italic text-[12px] text-dorado-claro">01</span>
+            <span class="tab-name font-serif font-semibold text-[15px] sm:text-[16px]">Clásica</span>
+          </button>
+          <button type="button" role="tab" data-collection="editorial" class="collection-tab flex-shrink-0 flex flex-col items-center gap-1 px-4 sm:px-5 py-2.5 rounded-[16px] text-carbon-principal hover:bg-white/70 transition-all cursor-pointer">
+            <span class="tab-num font-serif italic text-[12px] text-dorado-oscuro">02</span>
+            <span class="tab-name font-serif font-semibold text-[15px] sm:text-[16px]">Editorial</span>
+          </button>
+          <button type="button" role="tab" data-collection="moderna" class="collection-tab flex-shrink-0 flex flex-col items-center gap-1 px-4 sm:px-5 py-2.5 rounded-[16px] text-carbon-principal hover:bg-white/70 transition-all cursor-pointer">
+            <span class="tab-num font-serif italic text-[12px] text-dorado-oscuro">03</span>
+            <span class="tab-name font-serif font-semibold text-[15px] sm:text-[16px]">Moderna</span>
+          </button>
+          <button type="button" role="tab" data-collection="mediterranea" class="collection-tab flex-shrink-0 flex flex-col items-center gap-1 px-4 sm:px-5 py-2.5 rounded-[16px] text-carbon-principal hover:bg-white/70 transition-all cursor-pointer">
+            <span class="tab-num font-serif italic text-[12px] text-dorado-oscuro">04</span>
+            <span class="tab-name font-serif font-semibold text-[15px] sm:text-[16px]">Mediterránea</span>
+          </button>
+          <button type="button" role="tab" data-collection="nocturna" class="collection-tab flex-shrink-0 flex flex-col items-center gap-1 px-4 sm:px-5 py-2.5 rounded-[16px] text-carbon-principal hover:bg-white/70 transition-all cursor-pointer">
+            <span class="tab-num font-serif italic text-[12px] text-dorado-oscuro">05</span>
+            <span class="tab-name font-serif font-semibold text-[15px] sm:text-[16px]">Nocturna</span>
+          </button>
+        </div>
+
+        <!-- Panel Dinámico de la Colección -->
+        <div class="w-full bg-white/55 border border-dorado-base/20 rounded-[24px] lg:rounded-[32px] p-6 sm:p-10 lg:p-14 shadow-panel-soft flex flex-col gap-10">
+          
+          <!-- Panel Header -->
+          <div class="flex flex-col items-start gap-3 max-w-[760px]">
+            <div class="inline-flex items-center gap-3.5">
+              <span id="col-panel-num" class="font-serif italic text-[18px] text-dorado-oscuro">01</span>
+              <span class="block w-10 h-px bg-dorado-base/70"></span>
+              <span class="text-[11px] font-medium tracking-[3.3px] uppercase text-carbon-cuerpo">COLECCIÓN</span>
+            </div>
+            <h3 id="col-panel-title" class="font-serif font-semibold text-[34px] sm:text-[42px] lg:text-[48px] leading-[1.12] text-carbon-principal">
+              Clásica
+            </h3>
+            <p id="col-panel-tagline" class="text-[11px] font-medium tracking-[2.75px] uppercase text-dorado-oscuro">
+              UN LIBRO DE LOS DE ANTES · FILIGRANA EN ORO
+            </p>
+            <p id="col-panel-quote" class="font-serif italic text-[18px] sm:text-[20px] leading-[1.62] text-carbon-principal/85">
+              Vuestra historia, encuadernada como se merece.
+            </p>
+            <p id="col-panel-desc" class="font-light text-[15px] sm:text-[16px] leading-[1.62] text-carbon-cuerpo">
+              Vuestra boda contada como un libro de los de antes: tapa con vuestro monograma en oro, filigrana coronando vuestros nombres, capítulos e índice.
+            </p>
+          </div>
+
+          <!-- Contenido: Mockup Móvil Interactivo + Selector de Paletas -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            
+            <!-- Vista Previa Móvil Dinámica -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="w-[235px] sm:w-[255px] h-[495px] sm:h-[530px] rounded-[38px] bg-carbon-principal p-[10px] shadow-[0_24px_48px_-12px_rgba(45,45,45,0.35)] border border-dorado-base/40 relative">
+                <!-- Cápsula superior -->
+                <div class="w-16 h-1.5 bg-carbon-titulos rounded-full mx-auto mb-2"></div>
+                
+                <!-- Pantalla dinámica que cambia según colección y paleta -->
+                <div id="phone-preview-screen" class="w-full h-[calc(100%-14px)] rounded-[29px] overflow-hidden transition-colors duration-500 flex flex-col justify-between p-5 text-center relative" style="background-color: #fdfaf6; color: #2d2d2d;">
+                  
+                  <!-- Marco decorativo interior -->
+                  <div id="phone-inner-border" class="w-full h-full rounded-[20px] border p-4 flex flex-col justify-between items-center transition-colors duration-500" style="border-color: rgba(197, 168, 128, 0.45);">
+                    
+                    <!-- Cabecera Invitación -->
+                    <div class="flex flex-col items-center gap-1.5 mt-1">
+                      <span id="phone-badge" class="text-[8px] font-medium tracking-[2.4px] uppercase opacity-75">CAPÍTULO I · LA BODA</span>
+                      <div id="phone-monogram" class="w-10 h-10 rounded-full border flex items-center justify-center font-serif italic text-[14px] transition-colors duration-500" style="border-color: #c5a880; color: #86693d;">
+                        M&amp;J
+                      </div>
+                    </div>
+
+                    <!-- Nombres y Fecha -->
+                    <div class="my-auto flex flex-col items-center">
+                      <p id="phone-style-label" class="text-[8px] uppercase tracking-[2px] mb-2 opacity-60">Colección Clásica</p>
+                      <h4 id="phone-couple" class="font-serif font-semibold text-[25px] leading-[1.15]">
+                        Marta<br/><span id="phone-amp" class="italic font-normal" style="color: #c5a880;">&amp;</span><br/>Javier
+                      </h4>
+                      <div id="phone-divider" class="w-9 h-px my-3 transition-colors duration-500" style="background-color: #c5a880;"></div>
+                      <p class="text-[9px] font-medium tracking-[2.2px] uppercase">19 · JUNIO · 2027</p>
+                      <p class="font-serif italic text-[11px] mt-1 opacity-80">Finca La Concepción</p>
+                    </div>
+
+                    <!-- Detalles + Botón Simulado -->
+                    <div class="w-full flex flex-col gap-2">
+                      <div class="flex justify-center gap-3 text-[8px] uppercase tracking-[1.2px] opacity-75">
+                        <span>18:30h Ceremonia</span>
+                        <span>·</span>
+                        <span>20:30h Cena</span>
+                      </div>
+                      <button type="button" onclick="openDemoModal()" id="phone-cta-btn" class="w-full py-2.5 rounded-full text-[9px] font-medium tracking-[1.5px] uppercase transition-all cursor-pointer" style="background-color: #2d2d2d; color: #f8f4ee;">
+                        Confirmar asistencia
+                      </button>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna Selector de Paletas y Acciones -->
+            <div class="lg:col-span-7 flex flex-col items-start gap-6">
+              <p class="text-[12px] font-medium tracking-[2.4px] uppercase text-carbon-cuerpo">
+                ELEGID VUESTRA PALETA
+              </p>
+
+              <!-- Grid de 4 Paletas -->
+              <div id="palette-list" class="w-full flex flex-col gap-2.5">
+                
+                <!-- Paleta 1: Champagne -->
+                <button type="button" data-palette="champagne" class="palette-btn w-full flex items-center justify-between px-4 py-3.5 rounded-[16px] bg-white border-2 border-dorado-base shadow-sm transition-all cursor-pointer text-left">
+                  <div class="flex items-center gap-3.5">
+                    <span class="inline-flex items-center -space-x-1.5">
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #fdfaf6;"></span>
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #e6d5b8;"></span>
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #86693d;"></span>
+                    </span>
+                    <span class="font-serif font-semibold text-[15px] text-carbon-principal">Champagne</span>
+                  </div>
+                  <span class="palette-active-badge text-[11px] font-medium text-dorado-oscuro tracking-[1px] uppercase">Activa</span>
+                </button>
+
+                <!-- Paleta 2: Salvia & Lino -->
+                <button type="button" data-palette="salvia" class="palette-btn w-full flex items-center justify-between px-4 py-3.5 rounded-[16px] bg-white/70 hover:bg-white border border-gris-claro/70 transition-all cursor-pointer text-left">
+                  <div class="flex items-center gap-3.5">
+                    <span class="inline-flex items-center -space-x-1.5">
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #f4f6f0;"></span>
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #8fa38a;"></span>
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #3a4a38;"></span>
+                    </span>
+                    <span class="font-serif font-semibold text-[15px] text-carbon-principal">Salvia &amp; Lino</span>
+                  </div>
+                  <span class="palette-active-badge hidden text-[11px] font-medium text-dorado-oscuro tracking-[1px] uppercase">Activa</span>
+                </button>
+
+                <!-- Paleta 3: Arcilla & Seda -->
+                <button type="button" data-palette="arcilla" class="palette-btn w-full flex items-center justify-between px-4 py-3.5 rounded-[16px] bg-white/70 hover:bg-white border border-gris-claro/70 transition-all cursor-pointer text-left">
+                  <div class="flex items-center gap-3.5">
+                    <span class="inline-flex items-center -space-x-1.5">
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #fbf4ef;"></span>
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #c98a70;"></span>
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #6e3f2e;"></span>
+                    </span>
+                    <span class="font-serif font-semibold text-[15px] text-carbon-principal">Arcilla &amp; Seda</span>
+                  </div>
+                  <span class="palette-active-badge hidden text-[11px] font-medium text-dorado-oscuro tracking-[1px] uppercase">Activa</span>
+                </button>
+
+                <!-- Paleta 4: Azul Medianoche -->
+                <button type="button" data-palette="medianoche" class="palette-btn w-full flex items-center justify-between px-4 py-3.5 rounded-[16px] bg-white/70 hover:bg-white border border-gris-claro/70 transition-all cursor-pointer text-left">
+                  <div class="flex items-center gap-3.5">
+                    <span class="inline-flex items-center -space-x-1.5">
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #1c2434;"></span>
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #c5a880;"></span>
+                      <span class="w-5 h-5 rounded-full border border-black/10" style="background-color: #f8f4ee;"></span>
+                    </span>
+                    <span class="font-serif font-semibold text-[15px] text-carbon-principal">Azul Medianoche</span>
+                  </div>
+                  <span class="palette-active-badge hidden text-[11px] font-medium text-dorado-oscuro tracking-[1px] uppercase">Activa</span>
+                </button>
+
+              </div>
+
+              <!-- Acciones -->
+              <div class="flex flex-wrap items-center gap-3 pt-2 w-full sm:w-auto">
+                <button type="button" onclick="openDemoModal()" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-carbon-principal hover:bg-carbon-titulos text-crema-medio text-[14px] font-medium tracking-[0.35px] transition-colors cursor-pointer">
+                  Ver la demo en vivo
+                </button>
+                <a href="#precios" onclick="selectCurrentPaletteForOrder()" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-gris-claro hover:border-carbon-principal text-carbon-principal text-[14px] font-medium tracking-[0.35px] transition-colors">
+                  Empezar con esta paleta
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN TEST DE ESTILO (Tarjeta Oscura con Degradado)
+         ========================================================= -->
+    <section id="test-estilo" class="bg-crema-medio py-12 md:py-20 px-5 md:px-10">
+      <div class="max-w-[1360px] mx-auto relative overflow-hidden rounded-[24px] lg:rounded-[28px] p-7 sm:p-10 lg:p-14 shadow-test-card" style="background-image: linear-gradient(95.46deg, rgb(125, 97, 55) 9.69%, rgb(45, 45, 45) 18.94%, rgb(45, 45, 45) 76.21%, rgb(53, 63, 110) 104.85%);">
+        
+        <!-- Marca de agua tipográfica rotada de fondo -->
+        <div aria-hidden="true" class="pointer-events-none select-none absolute -left-8 -top-10 -rotate-12 opacity-[0.06] font-serif font-semibold text-[160px] sm:text-[240px] lg:text-[310px] leading-none whitespace-nowrap">
+          <span class="text-crema-claro">Invit</span><span class="italic font-normal text-dorado-oscuro">alier</span>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+          
+          <!-- Columna Izquierda -->
+          <div class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left gap-4">
+            <div class="inline-flex items-center gap-2">
+              <span class="block w-8 h-px bg-dorado-base"></span>
+              <span class="text-[12px] font-medium tracking-[2.4px] uppercase text-dorado-claro">TEST DE ESTILO</span>
+            </div>
+
+            <h2 class="font-serif font-semibold text-[28px] sm:text-[34px] lg:text-[36px] leading-[1.2] text-crema-medio">
+              ¿No sabéis cuál elegir?
+            </h2>
+            <p class="font-serif italic font-medium text-[24px] sm:text-[32px] lg:text-[36px] leading-[1.2] text-dorado-claro">
+              Os lo decimos en un minuto.
+            </p>
+            <p class="font-light text-[14px] sm:text-[16px] leading-[1.62] text-crema-medio/75 max-w-[480px]">
+              Tres preguntas rápidas sobre vuestra boda y os recomendamos la colección y la paleta ideales para vosotros.
+            </p>
+
+            <!-- Barra de progreso del test -->
+            <div class="flex items-center gap-2 pt-2">
+              <span id="quiz-step-label" class="text-[11px] font-medium tracking-[1.8px] uppercase text-dorado-claro">Paso 1 de 3</span>
+              <div class="w-28 h-1 bg-white/15 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="h-full bg-dorado-base transition-all duration-300" style="width: 33.33%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Preguntas Interactivas / Resultado -->
+          <div class="lg:col-span-6 w-full max-w-[520px] mx-auto lg:ml-auto">
+            
+            <!-- Contenedor de Pregunta Activa -->
+            <div id="quiz-question-container" class="flex flex-col gap-4">
+              <h3 id="quiz-question-title" class="font-serif font-semibold text-[22px] sm:text-[26px] lg:text-[28px] leading-[1.3] text-crema-medio text-center lg:text-left">
+                ¿A qué hora os casáis?
+              </h3>
+
+              <div id="quiz-options-list" class="flex flex-col gap-3">
+                <!-- Opción 1 -->
+                <button type="button" onclick="answerQuiz(0)" class="group w-full bg-white/15 hover:bg-white/25 border border-crema-medio/15 hover:border-dorado-base/60 rounded-[16px] p-3.5 sm:p-4 flex items-center gap-4 transition-all text-left cursor-pointer">
+                  <div class="w-20 sm:w-28 h-16 sm:h-[70px] rounded-[12px] overflow-hidden shrink-0 bg-gradient-to-tr from-[#e8dcc8] to-[#fdfaf6] relative">
+                    <img
+                      src="https://www.figma.com/api/mcp/asset/f991eab6-9e15-4a32-b926-aac4836ce05c.png"
+                      alt="Ceremonia de día"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-serif font-semibold text-[18px] sm:text-[20px] text-crema-medio group-hover:text-dorado-claro transition-colors">De día</span>
+                    <span class="text-[12px] text-crema-medio/65">Ceremonia por la mañana</span>
+                  </div>
+                </button>
+
+                <!-- Opción 2 -->
+                <button type="button" onclick="answerQuiz(1)" class="group w-full bg-white/15 hover:bg-white/25 border border-crema-medio/15 hover:border-dorado-base/60 rounded-[16px] p-3.5 sm:p-4 flex items-center gap-4 transition-all text-left cursor-pointer">
+                  <div class="w-20 sm:w-28 h-16 sm:h-[70px] rounded-[12px] overflow-hidden shrink-0 bg-gradient-to-tr from-[#b57a50] to-[#e6c39c] relative">
+                    <img
+                      src="https://www.figma.com/api/mcp/asset/13b8926e-91d4-4919-9f3a-008c4b72e0fc.png"
+                      alt="Ceremonia al atardecer"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-serif font-semibold text-[18px] sm:text-[20px] text-crema-medio group-hover:text-dorado-claro transition-colors">Al atardecer</span>
+                    <span class="text-[12px] text-crema-medio/65">Con la luz dorada</span>
+                  </div>
+                </button>
+
+                <!-- Opción 3 -->
+                <button type="button" onclick="answerQuiz(2)" class="group w-full bg-white/15 hover:bg-white/25 border border-crema-medio/15 hover:border-dorado-base/60 rounded-[16px] p-3.5 sm:p-4 flex items-center gap-4 transition-all text-left cursor-pointer">
+                  <div class="w-20 sm:w-28 h-16 sm:h-[70px] rounded-[12px] overflow-hidden shrink-0 bg-gradient-to-tr from-[#1a2234] to-[#4a5778] relative">
+                    <img
+                      src="https://www.figma.com/api/mcp/asset/67927fa2-800d-403d-949f-05b0f3b74fd3.png"
+                      alt="Ceremonia de noche"
+                      onerror="this.style.display='none'"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-serif font-semibold text-[18px] sm:text-[20px] text-crema-medio group-hover:text-dorado-claro transition-colors">De noche</span>
+                    <span class="text-[12px] text-crema-medio/65">Cena de gala</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Contenedor de Resultado del Test (Oculto inicialmente) -->
+            <div id="quiz-result-container" class="hidden bg-white/15 border border-dorado-base/40 rounded-[20px] p-6 sm:p-8 flex flex-col gap-4 text-crema-medio">
+              <span class="text-[11px] font-semibold tracking-[2px] uppercase text-dorado-claro">★ VUESTRA RECOMENDACIÓN IDEAL</span>
+              <h3 id="quiz-result-title" class="font-serif font-semibold text-[28px] sm:text-[32px] leading-tight">
+                Colección Mediterránea · Salvia &amp; Lino
+              </h3>
+              <p id="quiz-result-desc" class="font-light text-[14px] sm:text-[15px] leading-[1.62] text-crema-medio/85">
+                Fresca, luminosa y natural. Perfecta para una celebración bañada por la luz del día con detalles orgánicos y elegantes.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="button" id="quiz-apply-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-dorado-base hover:bg-dorado-claro text-carbon-principal text-[14px] font-medium transition-colors cursor-pointer">
+                  <span>Ver esta colección</span>
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3.333 8h9.334M8.667 4l4 4-4 4"/>
+                  </svg>
+                </button>
+                <button type="button" onclick="resetQuiz()" class="px-5 py-3 rounded-full border border-crema-medio/30 hover:border-crema-medio text-crema-medio text-[13px] font-medium transition-colors cursor-pointer">
+                  Repetir test
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN PRECIOS ("Precios claros, pago único")
+         ========================================================= -->
+    <section id="precios" class="bg-crema-oscuro py-16 md:py-24 px-5 md:px-12 lg:px-20">
+      <div class="max-w-[1280px] mx-auto flex flex-col items-center gap-10 md:gap-12">
+        
+        <h2 data-i18n="price_title" class="font-serif font-semibold text-[28px] sm:text-[38px] lg:text-[48px] leading-[1.12] text-carbon-principal text-center">
+          Precios claros, pago único
+        </h2>
+
+        <!-- Grid 3 Tarjetas de Precios -->
+        <div class="w-full grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          
+          <!-- Plan 1: Promesa -->
+          <article class="bg-crema-claro border border-dorado-base/60 rounded-[24px] lg:rounded-[28px] px-7 pt-9 pb-8 shadow-panel-soft flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif font-semibold text-[30px] sm:text-[36px] leading-[1.2] text-carbon-principal">Promesa</h3>
+              <span class="block w-8 h-px bg-dorado-base mt-1 mb-4"></span>
+              <p class="font-light text-[15px] sm:text-[16px] leading-[1.62] text-carbon-cuerpo">
+                La invitación que anuncia vuestro gran día.
+              </p>
+
+              <div class="my-7">
+                <p class="font-serif font-semibold text-[42px] sm:text-[48px] leading-none text-carbon-principal">119 €</p>
+                <p class="mt-1.5 text-[12px] leading-[1.5] text-carbon-secundario">IVA incluido · después, 149 €</p>
+              </div>
+
+              <ul class="border-t border-crema-oscuro pt-6 flex flex-col gap-2.5">
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-carbon-titulos">
+                  <svg class="w-3.5 h-3.5 text-dorado-oscuro shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>Colección adaptada</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-carbon-titulos">
+                  <svg class="w-3.5 h-3.5 text-dorado-oscuro shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>5 secciones</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-carbon-titulos">
+                  <svg class="w-3.5 h-3.5 text-dorado-oscuro shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>2 idiomas</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-carbon-titulos">
+                  <svg class="w-3.5 h-3.5 text-dorado-oscuro shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>2 revisiones</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-carbon-titulos">
+                  <svg class="w-3.5 h-3.5 text-dorado-oscuro shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>Confirmaciones por email</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="openConfigModal('Promesa', '119 €')" class="mt-8 w-full inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-gris-claro hover:border-carbon-principal text-carbon-principal text-[14px] font-medium tracking-[0.35px] transition-colors cursor-pointer">
+              Configurar Promesa
+            </button>
+          </article>
+
+          <!-- Plan 2: Brindis (RECOMENDADO) -->
+          <article class="bg-carbon-principal border-2 border-dorado-base rounded-[24px] lg:rounded-[28px] px-7 pt-10 lg:pt-12 pb-8 shadow-brindis flex flex-col justify-between relative">
+            <div>
+              <p class="text-center text-[10px] font-semibold tracking-[2px] uppercase text-dorado-base mb-4">
+                ★ RECOMENDADO
+              </p>
+              <h3 class="font-serif font-semibold text-[30px] sm:text-[36px] leading-[1.2] text-crema-medio">Brindis</h3>
+              <span class="block w-8 h-px bg-dorado-base mt-1 mb-4"></span>
+              <p class="font-light text-[15px] sm:text-[16px] leading-[1.62] text-crema-medio">
+                La invitación completa para toda la boda.
+              </p>
+
+              <div class="my-7">
+                <p class="font-serif font-semibold text-[42px] sm:text-[48px] leading-none text-crema-medio">199 €</p>
+                <p class="mt-1.5 text-[12px] leading-[1.5] text-gris-medio">IVA incluido · después, 249 €</p>
+              </div>
+
+              <ul class="border-t border-crema-medio/20 pt-6 flex flex-col gap-2.5">
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-crema-medio">
+                  <svg class="w-3.5 h-3.5 text-dorado-base shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>Colección rediseñada</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-crema-medio">
+                  <svg class="w-3.5 h-3.5 text-dorado-base shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>Secciones ilimitadas</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-crema-medio">
+                  <svg class="w-3.5 h-3.5 text-dorado-base shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>Idiomas ilimitados</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-crema-medio">
+                  <svg class="w-3.5 h-3.5 text-dorado-base shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>3 revisiones</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-crema-medio">
+                  <svg class="w-3.5 h-3.5 text-dorado-base shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>Email + Google Sheets</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="openConfigModal('Brindis', '199 €')" class="mt-8 w-full inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-dorado-base hover:bg-dorado-claro text-carbon-principal text-[14px] font-medium tracking-[0.35px] transition-colors cursor-pointer">
+              Configurar Brindis
+            </button>
+          </article>
+
+          <!-- Plan 3: Gala -->
+          <article class="bg-crema-claro border border-dorado-base/60 rounded-[24px] lg:rounded-[28px] px-7 pt-9 pb-8 shadow-panel-soft flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif font-semibold text-[30px] sm:text-[36px] leading-[1.2] text-carbon-principal">Gala</h3>
+              <span class="block w-8 h-px bg-dorado-base mt-1 mb-4"></span>
+              <p class="font-light text-[15px] sm:text-[16px] leading-[1.62] text-carbon-cuerpo">
+                Diseño desde cero, servicio exclusivo.
+              </p>
+
+              <div class="my-7">
+                <p class="font-serif font-semibold text-[42px] sm:text-[48px] leading-none text-carbon-principal">379 €</p>
+                <p class="mt-1.5 text-[12px] leading-[1.5] text-carbon-secundario">IVA incluido · después, 449 €</p>
+              </div>
+
+              <ul class="border-t border-crema-oscuro pt-6 flex flex-col gap-2.5">
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-carbon-titulos">
+                  <svg class="w-3.5 h-3.5 text-dorado-oscuro shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>Diseño desde cero</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-carbon-titulos">
+                  <svg class="w-3.5 h-3.5 text-dorado-oscuro shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>Secciones ilimitadas</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-carbon-titulos">
+                  <svg class="w-3.5 h-3.5 text-dorado-oscuro shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>Idiomas ilimitados</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-carbon-titulos">
+                  <svg class="w-3.5 h-3.5 text-dorado-oscuro shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>5 revisiones</span>
+                </li>
+                <li class="flex items-center gap-2.5 text-[14px] font-light text-carbon-titulos">
+                  <svg class="w-3.5 h-3.5 text-dorado-oscuro shrink-0" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11.667 3.5L5.25 9.917 2.333 7"/></svg>
+                  <span>Email + Google Sheets</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="openConfigModal('Gala', '379 €')" class="mt-8 w-full inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-gris-claro hover:border-carbon-principal text-carbon-principal text-[14px] font-medium tracking-[0.35px] transition-colors cursor-pointer">
+              Configurar Gala
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN TESTIMONIOS ("PAREJAS QUE YA LA HAN VIVIDO")
+         ========================================================= -->
+    <section id="testimonios" class="bg-crema-medio py-16 md:py-20 px-5 md:px-12 lg:px-20">
+      <div class="max-w-[1280px] mx-auto flex flex-col items-center gap-8 md:gap-12">
+        
+        <div class="flex flex-col items-center text-center gap-3">
+          <div class="inline-flex items-center gap-2">
+            <span class="block w-8 h-px bg-dorado-base"></span>
+            <span class="text-[12px] font-medium tracking-[2.4px] uppercase text-dorado-oscuro">PAREJAS QUE YA LA HAN VIVIDO</span>
+          </div>
+          <h2 class="font-serif font-semibold text-[26px] sm:text-[34px] lg:text-[36px] leading-[1.2] text-carbon-principal">
+            Lo que nos cuentan después de la boda
+          </h2>
+        </div>
+
+        <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Testimonio 1 -->
+          <blockquote class="bg-crema-claro border border-crema-oscuro rounded-[24px] px-7 sm:px-10 py-8 shadow-testimonial flex flex-col gap-5 justify-between">
+            <div class="flex flex-col gap-5">
+              <!-- 5 Estrellas Doradas -->
+              <div class="flex items-center gap-1 text-dorado-base" aria-label="Valoración de 5 sobre 5 estrellas">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="font-serif italic text-[18px] sm:text-[20px] leading-[1.62] text-carbon-titulos">
+                «Nos hizo la web de nuestra boda y quedó espectacular. Los invitados confirmaban solos y nosotros lo teníamos todo controlado.»
+              </p>
+            </div>
+            <footer class="font-medium text-[14px] leading-[1.43] text-dorado-oscuro">
+              — Anna &amp; Pau, Boda 2026
+            </footer>
+          </blockquote>
+
+          <!-- Testimonio 2 -->
+          <blockquote class="bg-crema-claro border border-crema-oscuro rounded-[24px] px-7 sm:px-10 py-8 shadow-testimonial flex flex-col gap-5 justify-between">
+            <div class="flex flex-col gap-5">
+              <!-- 5 Estrellas Doradas -->
+              <div class="flex items-center gap-1 text-dorado-base" aria-label="Valoración de 5 sobre 5 estrellas">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="font-serif italic text-[18px] sm:text-[20px] leading-[1.62] text-carbon-titulos">
+                «Teníamos muchas dudas con lo digital y nos lo puso todo facilísimo. La invitación era preciosa y los invitados encantados.»
+              </p>
+            </div>
+            <footer class="font-medium text-[14px] leading-[1.43] text-dorado-oscuro">
+              — Milagros &amp; David, Boda 2026
+            </footer>
+          </blockquote>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN FAQ ("Preguntas Frecuentes" - Acordeón Interactivo)
+         ========================================================= -->
+    <section id="preguntas" class="bg-crema-medio py-16 md:py-24 px-5 md:px-12 lg:px-20">
+      <div class="max-w-[780px] mx-auto flex flex-col items-center gap-3">
+        
+        <div class="inline-flex items-center gap-2">
+          <span class="block w-8 h-px bg-dorado-base"></span>
+          <span class="text-[12px] font-medium tracking-[2.4px] uppercase text-dorado-oscuro">RESOLVEMOS VUESTRAS DUDAS</span>
+        </div>
+
+        <h2 class="font-serif font-semibold text-[28px] sm:text-[38px] lg:text-[48px] leading-[1.12] text-carbon-principal text-center">
+          Preguntas Frecuentes
+        </h2>
+
+        <div class="h-5 sm:h-7"></div>
+
+        <!-- Acordeón de 6 Preguntas -->
+        <div class="w-full flex flex-col gap-3" id="faq-accordion">
+          
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-white rounded-[16px] shadow-faq overflow-hidden transition-all">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
+              <span class="font-serif font-semibold text-[18px] sm:text-[20px] leading-[1.37] text-carbon-principal">
+                ¿Cuánto tarda en estar lista?
+              </span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-crema-oscuro flex items-center justify-center shrink-0 text-carbon-principal transition-transform duration-300">
+                <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg>
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-7 pb-5 pt-0">
+              <p class="font-light text-[14px] sm:text-[15px] leading-[1.65] text-carbon-cuerpo border-t border-crema-oscuro/70 pt-3.5">
+                Desde que nos enviáis vuestros textos, datos y fotografías, en un plazo máximo de <strong>3 días laborables</strong> recibiréis vuestra primera propuesta interactiva lista para revisar y pulir juntos.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-white rounded-[16px] shadow-faq overflow-hidden transition-all">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
+              <span class="font-serif font-semibold text-[18px] sm:text-[20px] leading-[1.37] text-carbon-principal">
+                ¿Los invitados tienen que descargar alguna app?
+              </span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-crema-oscuro flex items-center justify-center shrink-0 text-carbon-principal transition-transform duration-300">
+                <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg>
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-7 pb-5 pt-0">
+              <p class="font-light text-[14px] sm:text-[15px] leading-[1.65] text-carbon-cuerpo border-t border-crema-oscuro/70 pt-3.5">
+                No, en absoluto. Vuestra invitación funciona como una web privada y elegante: vuestros invitados solo tienen que pulsar el enlace que les enviéis por WhatsApp o escanear vuestro código QR.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-white rounded-[16px] shadow-faq overflow-hidden transition-all">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
+              <span class="font-serif font-semibold text-[18px] sm:text-[20px] leading-[1.37] text-carbon-principal">
+                ¿Funciona en todos los teléfonos?
+              </span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-crema-oscuro flex items-center justify-center shrink-0 text-carbon-principal transition-transform duration-300">
+                <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg>
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-7 pb-5 pt-0">
+              <p class="font-light text-[14px] sm:text-[15px] leading-[1.65] text-carbon-cuerpo border-t border-crema-oscuro/70 pt-3.5">
+                Sí. Diseñamos pensando primero en el móvil, por lo que se adapta de forma fluida a cualquier iPhone, Android, tablet u ordenador, con tipografía grande y lectura cómoda para invitados de todas las edades.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-white rounded-[16px] shadow-faq overflow-hidden transition-all">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
+              <span class="font-serif font-semibold text-[18px] sm:text-[20px] leading-[1.37] text-carbon-principal">
+                ¿Qué puede incluir la invitación?
+              </span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-crema-oscuro flex items-center justify-center shrink-0 text-carbon-principal transition-transform duration-300">
+                <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg>
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-7 pb-5 pt-0">
+              <p class="font-light text-[14px] sm:text-[15px] leading-[1.65] text-carbon-cuerpo border-t border-crema-oscuro/70 pt-3.5">
+                Cuenta atrás en vivo, historia de la pareja, ubicación con enlace directo a Google Maps, horarios y programa del día, código de vestimenta, sugerencias de alojamiento, número de cuenta o lista de bodas, música ambiente y formulario RSVP completo.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item bg-white rounded-[16px] shadow-faq overflow-hidden transition-all">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
+              <span class="font-serif font-semibold text-[18px] sm:text-[20px] leading-[1.37] text-carbon-principal">
+                ¿Cómo recibimos las confirmaciones?
+              </span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-crema-oscuro flex items-center justify-center shrink-0 text-carbon-principal transition-transform duration-300">
+                <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg>
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-7 pb-5 pt-0">
+              <p class="font-light text-[14px] sm:text-[15px] leading-[1.65] text-carbon-cuerpo border-t border-crema-oscuro/70 pt-3.5">
+                Cada vez que un invitado rellena el formulario, recibís un correo electrónico al instante con todos sus datos (acompañantes, intolerancias, autobús, canción sugerida). En los packs Brindis y Gala también se sincroniza automáticamente en una hoja de Google Sheets.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item bg-white rounded-[16px] shadow-faq overflow-hidden transition-all">
+            <button type="button" aria-expanded="false" class="faq-trigger w-full px-6 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
+              <span class="font-serif font-semibold text-[18px] sm:text-[20px] leading-[1.37] text-carbon-principal">
+                ¿Podemos hacer cambios de última hora?
+              </span>
+              <span class="faq-icon w-6 h-6 rounded-full bg-crema-oscuro flex items-center justify-center shrink-0 text-carbon-principal transition-transform duration-300">
+                <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 1v10M1 6h10"/></svg>
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 sm:px-7 pb-5 pt-0">
+              <p class="font-light text-[14px] sm:text-[15px] leading-[1.65] text-carbon-cuerpo border-t border-crema-oscuro/70 pt-3.5">
+                ¡Por supuesto! Esa es una de las grandes ventajas frente al papel. Si cambia la hora del autobús, un detalle del menú o cualquier aviso importante días antes de la boda, lo actualizamos al momento sin cambiar vuestro enlace.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN CONTACTO OSCURO ("HABLEMOS")
+         ========================================================= -->
+    <section id="contacto" class="bg-carbon-principal py-16 md:py-24 px-5 md:px-12 lg:px-20">
+      <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+        
+        <!-- Columna Formulario -->
+        <div class="lg:col-span-8 flex flex-col items-center lg:items-start gap-5">
+          <div class="inline-flex items-center gap-2">
+            <span class="block w-8 h-px bg-dorado-base"></span>
+            <span class="text-[12px] font-medium tracking-[2.4px] uppercase text-dorado-oscuro">HABLEMOS</span>
+          </div>
+
+          <h2 class="font-serif font-semibold text-[28px] sm:text-[38px] lg:text-[48px] leading-[1.12] text-crema-medio text-center lg:text-left">
+            ¿Tenéis alguna duda?
+          </h2>
+
+          <p class="font-light text-[14px] sm:text-[16px] leading-[1.62] text-crema-medio/60 text-center lg:text-left">
+            Sobre los packs, colecciones o cómo funciona la invitación. Escribidnos y os respondemos en menos de 24 h.
+          </p>
+
+          <form id="contact-form" novalidate class="w-full flex flex-col gap-6 pt-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <!-- Campo Nombre -->
+              <div class="flex flex-col gap-2">
+                <label for="contact-name" class="text-[11px] font-medium tracking-[1.76px] uppercase text-crema-medio/70">
+                  NOMBRE *
+                </label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  required
+                  placeholder="Vuestro nombre"
+                  class="w-full bg-transparent border-b border-carbon-cuerpo focus:border-dorado-base pb-3 text-[14px] text-crema-medio placeholder:text-gris-medio focus:outline-none transition-colors"
+                />
+              </div>
+
+              <!-- Campo Email -->
+              <div class="flex flex-col gap-2">
+                <label for="contact-email" class="text-[11px] font-medium tracking-[1.76px] uppercase text-crema-medio/70">
+                  EMAIL *
+                </label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  required
+                  placeholder="nombre@ejemplo.com"
+                  class="w-full bg-transparent border-b border-carbon-cuerpo focus:border-dorado-base pb-3 text-[14px] text-crema-medio placeholder:text-gris-medio focus:outline-none transition-colors"
+                />
+              </div>
+            </div>
+
+            <!-- Campo Consulta -->
+            <div class="flex flex-col gap-2">
+              <label for="contact-message" class="text-[11px] font-medium tracking-[1.76px] uppercase text-crema-medio/70">
+                VUESTRA CONSULTA *
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="3"
+                required
+                placeholder="Contadnos la fecha de vuestra boda o lo que necesitéis..."
+                class="w-full bg-transparent border-b border-carbon-cuerpo focus:border-dorado-base pb-3 text-[14px] text-crema-medio placeholder:text-gris-medio focus:outline-none transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <!-- Mensaje de validación / éxito -->
+            <div id="contact-feedback" role="status" class="hidden rounded-[14px] px-4 py-3 text-[13px]"></div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-dorado-base hover:bg-dorado-claro text-carbon-principal text-[14px] font-medium tracking-[0.35px] transition-colors cursor-pointer group">
+              <span>Enviar consulta</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.333 8h9.334M8.667 4l4 4-4 4"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Columna Contacto Directo -->
+        <div class="lg:col-span-4 flex flex-col items-start gap-7 lg:pt-12">
+          <p class="text-[12px] font-medium tracking-[2.4px] uppercase text-dorado-base">
+            CONTACTO DIRECTO
+          </p>
+
+          <!-- Dato Email -->
+          <a href="mailto:info@invitalier.com" class="group flex items-center gap-4">
+            <div class="w-11 h-11 rounded-[12px] bg-carbon-titulos group-hover:bg-dorado-base/20 flex items-center justify-center text-[15px] font-medium text-dorado-base transition-colors">
+              @
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="text-[12px] text-crema-medio/50">Email</span>
+              <span class="text-[14px] font-medium text-crema-medio group-hover:text-dorado-claro transition-colors">info@invitalier.com</span>
+            </div>
+          </a>
+
+          <!-- Dato WhatsApp -->
+          <a href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4">
+            <div class="w-11 h-11 rounded-[12px] bg-carbon-titulos group-hover:bg-dorado-base/20 flex items-center justify-center text-[15px] font-medium text-dorado-base transition-colors">
+              W
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="text-[12px] text-crema-medio/50">WhatsApp</span>
+              <span class="text-[14px] font-medium text-crema-medio group-hover:text-dorado-claro transition-colors">+34 600 000 000</span>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER OSCURO
+       ========================================================= -->
+  <footer class="bg-carbon-principal border-t border-carbon-titulos px-5 md:px-12 lg:px-20 py-9 md:py-10">
+    <div class="max-w-[1280px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8">
+        <!-- Logo Modo Oscuro -->
+        <a href="#" class="inline-flex items-baseline font-serif font-semibold text-[28px] leading-none tracking-tight">
+          <span class="text-crema-claro">Invit</span><span class="italic font-normal text-dorado-oscuro">alier</span>
+        </a>
+        <span class="text-[11px] font-medium tracking-[1.76px] uppercase text-gris-medio">
+          ATELIER DE INVITACIONES
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 md:gap-7 text-[12px] text-gris-medio">
+        <a href="#colecciones" class="hover:text-crema-medio transition-colors">Colecciones</a>
+        <a href="#precios" class="hover:text-crema-medio transition-colors">Precios</a>
+        <a href="#contacto" class="hover:text-crema-medio transition-colors">Aviso legal</a>
+        <a href="#contacto" class="hover:text-crema-medio transition-colors">Privacidad</a>
+        <a href="#contacto" class="hover:text-crema-medio transition-colors">Cookies</a>
+        <span class="font-light text-carbon-secundario md:text-gris-medio">© 2026 Invitalier</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       BOTÓN FLOTANTE WHATSAPP
+       ========================================================= -->
+  <a
+    href="https://wa.me/34600000000?text=Hola%20Invitalier,%20nos%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20nuestra%20invitaci%C3%B3n%20de%20boda"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+    class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-lg hover:scale-105 transition-all flex items-center justify-center"
+  >
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.184-1.359a9.93 9.93 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.914 9.914 0 0 0 19.08 4.92 9.908 9.908 0 0 0 12.031 2zm5.816 14.273c-.246.691-1.434 1.32-1.988 1.402-.512.078-1.156.109-1.867-.117-.43-.137-.98-.32-1.688-.625-2.969-1.281-4.906-4.27-5.055-4.469-.148-.199-1.207-1.605-1.207-3.062 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.562.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.125.32.023.519-.098.199-.148.32-.297.492-.148.172-.312.383-.445.516-.148.148-.301.309-.129.605.172.297.766 1.262 1.645 2.043 1.129 1.008 2.082 1.32 2.379 1.469.297.148.469.125.641-.074.172-.199.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.812 2.012.961.297.148.492.223.566.348.074.125.074.715-.172 1.406z"/>
+    </svg>
+  </a>
+
+  <!-- =========================================================
+       MODAL INTERACTIVO (Demo en Vivo / Configuración de Pack)
+       ========================================================= -->
+  <div id="invitalier-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-carbon-principal/70 backdrop-blur-sm">
+    <div class="bg-crema-claro border border-dorado-base/40 rounded-[28px] max-w-[460px] w-full p-7 sm:p-8 shadow-2xl relative flex flex-col gap-5">
+      <button type="button" onclick="closeModal()" aria-label="Cerrar ventana" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-crema-oscuro hover:bg-dorado-claro/50 flex items-center justify-center text-carbon-principal cursor-pointer">
+        ✕
+      </button>
+
+      <div class="inline-flex items-center gap-2">
+        <span class="block w-6 h-px bg-dorado-base"></span>
+        <span id="modal-eyebrow" class="text-[11px] font-medium tracking-[2.2px] uppercase text-dorado-oscuro">VISTA PREVIA</span>
+      </div>
+
+      <h3 id="modal-title" class="font-serif font-semibold text-[26px] sm:text-[30px] leading-tight text-carbon-principal">
+        Colección Clásica · Champagne
+      </h3>
+
+      <p id="modal-body" class="font-light text-[14px] leading-[1.62] text-carbon-cuerpo">
+        Estáis viendo la combinación seleccionada. Podéis reservar vuestra fecha ahora o escribirnos para recibir el enlace de prueba completo en vuestro móvil.
+      </p>
+
+      <div class="bg-crema-medio rounded-[16px] p-4 border border-crema-oscuro flex flex-col gap-1 text-[13px]">
+        <span class="text-carbon-secundario">Selección actual:</span>
+        <span id="modal-summary" class="font-serif font-semibold text-[16px] text-carbon-principal">Colección Clásica — Paleta Champagne</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 pt-1">
+        <a href="#contacto" onclick="prefillContactFromModal()" class="flex-1 inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-carbon-principal hover:bg-carbon-titulos text-crema-medio text-[14px] font-medium text-center transition-colors">
+          Solicitar esta propuesta
+        </a>
+        <button type="button" onclick="closeModal()" class="px-6 py-3.5 rounded-full border border-gris-claro hover:border-carbon-principal text-carbon-principal text-[14px] font-medium transition-colors cursor-pointer">
+          Seguir explorando
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VANILLA JS: INTERACTIVIDAD COMPLETA
+       ========================================================= -->
+  <script>
+    // 1. Estado global de la aplicación
+    const state = {
+      lang: 'es',
+      collection: 'clasica',
+      palette: 'champagne',
+      quizStep: 0,
+      quizAnswers: [],
+      selectedPack: null
+    };
+
+    // 2. Datos de las 5 Colecciones 2027
+    const collectionsData = {
+      clasica: {
+        num: '01',
+        title: 'Clásica',
+        tagline: 'UN LIBRO DE LOS DE ANTES · FILIGRANA EN ORO',
+        quote: 'Vuestra historia, encuadernada como se merece.',
+        desc: 'Vuestra boda contada como un libro de los de antes: tapa con vuestro monograma en oro, filigrana coronando vuestros nombres, capítulos e índice.',
+        badge: 'CAPÍTULO I · LA BODA',
+        monogram: 'M&J',
+        couple: ['Marta', 'Javier']
+      },
+      editorial: {
+        num: '02',
+        title: 'Editorial',
+        tagline: 'TIPOGRAFÍA DE REVISTA · COMPOSICIÓN LIMPIA',
+        quote: 'Como una edición especial dedicada a vuestro día.',
+        desc: 'Inspirada en las revistas de moda y arquitectura: grandes titulares con contraste, espacios en blanco respirables y una galería fotográfica protagonista.',
+        badge: 'EDICIÓN ESPECIAL · 2027',
+        monogram: 'L&D',
+        couple: ['Lucía', 'Daniel']
+      },
+      moderna: {
+        num: '03',
+        title: 'Moderna',
+        tagline: 'MINIMALISMO CONTEMPORÁNEO · LÍNEAS PURAS',
+        quote: 'Elegancia sin artificios, directa al corazón.',
+        desc: 'Estructura geométrica, microinteracciones fluidas y un diseño depurado pensado para parejas que buscan sobriedad y carácter actual.',
+        badge: 'SAVE THE DATE · 2027',
+        monogram: 'A&P',
+        couple: ['Ana', 'Pablo']
+      },
+      mediterranea: {
+        num: '04',
+        title: 'Mediterránea',
+        tagline: 'LUZ NATURAL · TEXTURAS ORGÁNICAS Y OLIVO',
+        quote: 'El aroma del verano y la calma de celebrar juntos.',
+        desc: 'Tonos cálidos de piedra, lino y botánica sutil para bodas al aire libre, fincas con encanto y celebraciones bañadas por el sol.',
+        badge: 'CELEBRACIÓN AL SOL',
+        monogram: 'S&M',
+        couple: ['Sofía', 'Mateo']
+      },
+      nocturna: {
+        num: '05',
+        title: 'Nocturna',
+        tagline: 'SOFISTICACIÓN DE GALA · CONTRASTE DORADO',
+        quote: 'Cuando cae la noche y empieza la verdadera fiesta.',
+        desc: 'Fondos profundos con destellos dorados y atmósfera íntima, ideal para ceremonias al atardecer y cenas de gala bajo las estrellas.',
+        badge: 'NOCHE DE GALA · 2027',
+        monogram: 'E&L',
+        couple: ['Elena', 'Lucas']
+      }
+    };
+
+    // 3. Datos de las 4 Paletas de Color
+    const palettesData = {
+      champagne: {
+        name: 'Champagne',
+        bg: '#fdfaf6',
+        text: '#2d2d2d',
+        accent: '#c5a880',
+        accentDark: '#86693d',
+        border: 'rgba(197, 168, 128, 0.45)',
+        btnBg: '#2d2d2d',
+        btnText: '#f8f4ee'
+      },
+      salvia: {
+        name: 'Salvia & Lino',
+        bg: '#f4f6f0',
+        text: '#2c362b',
+        accent: '#7d9478',
+        accentDark: '#4a5e46',
+        border: 'rgba(125, 148, 120, 0.45)',
+        btnBg: '#3a4a38',
+        btnText: '#f4f6f0'
+      },
+      arcilla: {
+        name: 'Arcilla & Seda',
+        bg: '#fbf4ef',
+        text: '#3b2822',
+        accent: '#c98a70',
+        accentDark: '#8c4e36',
+        border: 'rgba(201, 138, 112, 0.45)',
+        btnBg: '#6e3f2e',
+        btnText: '#fbf4ef'
+      },
+      medianoche: {
+        name: 'Azul Medianoche',
+        bg: '#1c2434',
+        text: '#f8f4ee',
+        accent: '#c5a880',
+        accentDark: '#d9c4a2',
+        border: 'rgba(197, 168, 128, 0.35)',
+        btnBg: '#c5a880',
+        btnText: '#1c2434'
+      }
+    };
+
+    // 4. Actualizar Vista Previa de Colección + Paleta
+    function updateCollectionPreview() {
+      const col = collectionsData[state.collection];
+      const pal = palettesData[state.palette];
+
+      // Actualizar textos del panel
+      document.getElementById('col-panel-num').textContent = col.num;
+      document.getElementById('col-panel-title').textContent = col.title;
+      document.getElementById('col-panel-tagline').textContent = col.tagline;
+      document.getElementById('col-panel-quote').textContent = col.quote;
+      document.getElementById('col-panel-desc').textContent = col.desc;
+
+      // Actualizar pantalla del móvil
+      const screen = document.getElementById('phone-preview-screen');
+      const innerBorder = document.getElementById('phone-inner-border');
+      const monogram = document.getElementById('phone-monogram');
+      const divider = document.getElementById('phone-divider');
+      const ctaBtn = document.getElementById('phone-cta-btn');
+
+      screen.style.backgroundColor = pal.bg;
+      screen.style.color = pal.text;
+      innerBorder.style.borderColor = pal.border;
+      monogram.style.borderColor = pal.accent;
+      monogram.style.color = pal.accentDark;
+      divider.style.backgroundColor = pal.accent;
+      ctaBtn.style.backgroundColor = pal.btnBg;
+      ctaBtn.style.color = pal.btnText;
+
+      document.getElementById('phone-badge').textContent = col.badge;
+      document.getElementById('phone-monogram').textContent = col.monogram;
+      document.getElementById('phone-style-label').textContent = `Colección ${col.title} · ${pal.name}`;
+      document.getElementById('phone-couple').innerHTML = `${col.couple[0]}<br/><span class="italic font-normal" style="color: ${pal.accent};">&amp;</span><br/>${col.couple[1]}`;
+
+      // Actualizar estilos activos de pestañas
+      document.querySelectorAll('.collection-tab').forEach(tab => {
+        const isActive = tab.dataset.collection === state.collection;
+        const numEl = tab.querySelector('.tab-num');
+        if (isActive) {
+          tab.classList.add('bg-carbon-principal', 'text-crema-medio');
+          tab.classList.remove('text-carbon-principal', 'hover:bg-white/70');
+          numEl.classList.add('text-dorado-claro');
+          numEl.classList.remove('text-dorado-oscuro');
+        } else {
+          tab.classList.remove('bg-carbon-principal', 'text-crema-medio');
+          tab.classList.add('text-carbon-principal', 'hover:bg-white/70');
+          numEl.classList.remove('text-dorado-claro');
+          numEl.classList.add('text-dorado-oscuro');
+        }
+      });
+
+      // Actualizar estilos activos de botones de paleta
+      document.querySelectorAll('.palette-btn').forEach(btn => {
+        const isActive = btn.dataset.palette === state.palette;
+        const badge = btn.querySelector('.palette-active-badge');
+        if (isActive) {
+          btn.classList.remove('bg-white/70', 'border', 'border-gris-claro/70');
+          btn.classList.add('bg-white', 'border-2', 'border-dorado-base', 'shadow-sm');
+          badge.classList.remove('hidden');
+        } else {
+          btn.classList.add('bg-white/70', 'border', 'border-gris-claro/70');
+          btn.classList.remove('bg-white', 'border-2', 'border-dorado-base', 'shadow-sm');
+          badge.classList.add('hidden');
+        }
+      });
+    }
+
+    // Listeners pestañas de colección
+    document.querySelectorAll('.collection-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        state.collection = tab.dataset.collection;
+        updateCollectionPreview();
+      });
+    });
+
+    // Listeners botones de paleta
+    document.querySelectorAll('.palette-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.palette = btn.dataset.palette;
+        updateCollectionPreview();
+      });
+    });
+
+    // 5. Lógica del Test de Estilo Interactivo (3 pasos)
+    const quizQuestions = [
+      {
+        title: '¿A qué hora os casáis?',
+        options: [
+          { label: 'De día', sub: 'Ceremonia por la mañana', gradient: 'from-[#e8dcc8] to-[#fdfaf6]', img: 'https://www.figma.com/api/mcp/asset/f991eab6-9e15-4a32-b926-aac4836ce05c.png' },
+          { label: 'Al atardecer', sub: 'Con la luz dorada', gradient: 'from-[#b57a50] to-[#e6c39c]', img: 'https://www.figma.com/api/mcp/asset/13b8926e-91d4-4919-9f3a-008c4b72e0fc.png' },
+          { label: 'De noche', sub: 'Cena de gala', gradient: 'from-[#1a2234] to-[#4a5778]', img: 'https://www.figma.com/api/mcp/asset/67927fa2-800d-403d-949f-05b0f3b74fd3.png' }
+        ]
+      },
+      {
+        title: '¿Cómo es el lugar de celebración?',
+        options: [
+          { label: 'Finca o jardín', sub: 'Rodeados de naturaleza', gradient: 'from-[#8fa38a] to-[#dfe7dc]', img: '' },
+          { label: 'Palacete o bodega', sub: 'Arquitectura con historia', gradient: 'from-[#c5a880] to-[#f0e8d8]', img: '' },
+          { label: 'Espacio urbano / Hotel', sub: 'Elegancia contemporánea', gradient: 'from-[#2d2d2d] to-[#5a5a5a]', img: '' }
+        ]
+      },
+      {
+        title: '¿Qué sensación queréis transmitir?',
+        options: [
+          { label: 'Romántica y atemporal', sub: 'Detalles cuidados y tradición', gradient: 'from-[#d9c4a2] to-[#fdfaf6]', img: '' },
+          { label: 'Cálida y cercana', sub: 'Naturalidad y emoción', gradient: 'from-[#c98a70] to-[#fbf4ef]', img: '' },
+          { label: 'Sofisticada y editorial', sub: 'Impacto visual desde el primer segundo', gradient: 'from-[#1c2434] to-[#3d4d6b]', img: '' }
+        ]
+      }
+    ];
+
+    function renderQuizStep() {
+      const q = quizQuestions[state.quizStep];
+      document.getElementById('quiz-step-label').textContent = `Paso ${state.quizStep + 1} de ${quizQuestions.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((state.quizStep + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('quiz-question-title').textContent = q.title;
+
+      const list = document.getElementById('quiz-options-list');
+      list.innerHTML = q.options.map((opt, idx) => `
+        <button type="button" onclick="answerQuiz(${idx})" class="group w-full bg-white/15 hover:bg-white/25 border border-crema-medio/15 hover:border-dorado-base/60 rounded-[16px] p-3.5 sm:p-4 flex items-center gap-4 transition-all text-left cursor-pointer">
+          <div class="w-20 sm:w-28 h-16 sm:h-[70px] rounded-[12px] overflow-hidden shrink-0 bg-gradient-to-tr ${opt.gradient} relative">
+            ${opt.img ? `<img src="${opt.img}" alt="${opt.label}" onerror="this.style.display='none'" class="w-full h-full object-cover" />` : ''}
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-serif font-semibold text-[18px] sm:text-[20px] text-crema-medio group-hover:text-dorado-claro transition-colors">${opt.label}</span>
+            <span class="text-[12px] text-crema-medio/65">${opt.sub}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function answerQuiz(optionIndex) {
+      state.quizAnswers[state.quizStep] = optionIndex;
+
+      if (state.quizStep < quizQuestions.length - 1) {
+        state.quizStep++;
+        renderQuizStep();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function showQuizResult() {
+      const [timeAns, venueAns, vibeAns] = state.quizAnswers;
+      let recCol = 'clasica';
+      let recPal = 'champagne';
+      let reason = 'Una combinación equilibrada, luminosa y atemporal que encaja a la perfección con el ritmo de vuestra celebración.';
+
+      if (timeAns === 2 || vibeAns === 2) {
+        recCol = timeAns === 2 ? 'nocturna' : 'editorial';
+        recPal = timeAns === 2 ? 'medianoche' : 'champagne';
+        reason = 'Sofisticada, envolvente y con una presencia visual inolvidable para sorprender a vuestros invitados desde el primer instante.';
+      } else if (venueAns === 0 || timeAns === 0) {
+        recCol = 'mediterranea';
+        recPal = 'salvia';
+        reason = 'Fresca, luminosa y orgánica. Ideal para celebraciones de día o rodeadas de naturaleza con un toque cálido y relajado.';
+      } else if (timeAns === 1 || vibeAns === 1) {
+        recCol = 'editorial';
+        recPal = 'arcilla';
+        reason = 'Cálida y con mucha personalidad, inspirada en los tonos dorados y terracota de la luz del atardecer.';
+      }
+
+      const colObj = collectionsData[recCol];
+      const palObj = palettesData[recPal];
+
+      document.getElementById('quiz-question-container').classList.add('hidden');
+      const resContainer = document.getElementById('quiz-result-container');
+      resContainer.classList.remove('hidden');
+
+      document.getElementById('quiz-result-title').textContent = `Colección ${colObj.title} · ${palObj.name}`;
+      document.getElementById('quiz-result-desc').textContent = reason;
+
+      document.getElementById('quiz-apply-btn').onclick = () => {
+        state.collection = recCol;
+        state.palette = recPal;
+        updateCollectionPreview();
+        document.getElementById('colecciones').scrollIntoView({ behavior: 'smooth' });
+      };
+    }
+
+    function resetQuiz() {
+      state.quizStep = 0;
+      state.quizAnswers = [];
+      document.getElementById('quiz-result-container').classList.add('hidden');
+      document.getElementById('quiz-question-container').classList.remove('hidden');
+      renderQuizStep();
+    }
+
+    // 6. Acordeón FAQ Interactivo
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const content = item.querySelector('.faq-content');
+        const icon = item.querySelector('.faq-icon');
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+        // Cerrar otros ítems abiertos
+        document.querySelectorAll('.faq-item').forEach(other => {
+          if (other !== item) {
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+            other.querySelector('.faq-content').classList.add('hidden');
+            other.querySelector('.faq-icon').classList.remove('rotate-45', 'bg-dorado-base', 'text-crema-claro');
+          }
+        });
+
+        // Alternar el actual
+        trigger.setAttribute('aria-expanded', String(!isOpen));
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-45');
+        icon.classList.toggle('bg-dorado-base');
+        icon.classList.toggle('text-crema-claro');
+      });
+    });
+
+    // 7. Menú Hamburguesa Móvil
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+    const bar1 = document.getElementById('bar-1');
+    const bar2 = document.getElementById('bar-2');
+    const bar3 = document.getElementById('bar-3');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      const nextState = forceClose ? false : !isExpanded;
+      mobileMenuBtn.setAttribute('aria-expanded', String(nextState));
+      mobileMenuDrawer.classList.toggle('hidden', !nextState);
+      bar1.classList.toggle('translate-y-[7px]', nextState);
+      bar1.classList.toggle('rotate-45', nextState);
+      bar2.classList.toggle('opacity-0', nextState);
+      bar3.classList.toggle('-translate-y-[7px]', nextState);
+      bar3.classList.toggle('-rotate-45', nextState);
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // 8. Formulario de Contacto con Validación y Feedback
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      const email = document.getElementById('contact-email').value.trim();
+      const message = document.getElementById('contact-message').value.trim();
+      const feedback = document.getElementById('contact-feedback');
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      feedback.classList.remove('hidden', 'bg-red-950/60', 'text-red-200', 'border-red-500/40', 'bg-dorado-base/20', 'text-crema-medio', 'border-dorado-base/50');
+
+      if (!name || !emailValid || !message) {
+        feedback.textContent = 'Por favor, completad vuestro nombre, un correo electrónico válido y vuestra consulta.';
+        feedback.classList.add('bg-red-950/60', 'text-red-200', 'border', 'border-red-500/40');
+        return;
+      }
+
+      feedback.textContent = `¡Gracias, ${name}! Hemos recibido vuestra consulta y os responderemos a ${email} en menos de 24 horas.`;
+      feedback.classList.add('bg-dorado-base/20', 'text-crema-medio', 'border', 'border-dorado-base/50');
+      this.reset();
+    });
+
+    // 9. Modales de Demo / Configuración de Pack
+    function openDemoModal() {
+      const col = collectionsData[state.collection];
+      const pal = palettesData[state.palette];
+      document.getElementById('modal-eyebrow').textContent = 'DEMO EN VIVO';
+      document.getElementById('modal-title').textContent = `Colección ${col.title} · ${pal.name}`;
+      document.getElementById('modal-body').textContent = 'Estáis previsualizando la combinación elegida. Si queréis probar la experiencia completa con música, mapa interactivo y formulario RSVP en vuestro móvil, solicitad el enlace de muestra.';
+      document.getElementById('modal-summary').textContent = `Colección ${col.title} — Paleta ${pal.name}`;
+      state.selectedPack = null;
+      document.getElementById('invitalier-modal').classList.remove('hidden');
+    }
+
+    function openConfigModal(packName, price) {
+      const col = collectionsData[state.collection];
+      const pal = palettesData[state.palette];
+      state.selectedPack = `${packName} (${price})`;
+      document.getElementById('modal-eyebrow').textContent = 'CONFIGURACIÓN DE PACK';
+      document.getElementById('modal-title').textContent = `Pack ${packName} — ${price}`;
+      document.getElementById('modal-body').textContent = 'Sin pagos por adelantado hasta revisar vuestra idea. Escribidnos vuestros nombres y fecha de boda y preparamos vuestra primera propuesta en 3 días laborables.';
+      document.getElementById('modal-summary').textContent = `Pack ${packName} (${price}) · Colección ${col.title} (${pal.name})`;
+      document.getElementById('invitalier-modal').classList.remove('hidden');
+    }
+
+    function selectCurrentPaletteForOrder() {
+      const col = collectionsData[state.collection];
+      const pal = palettesData[state.palette];
+      const msgArea = document.getElementById('contact-message');
+      if (msgArea) {
+        msgArea.value = `Hola Invitalier, nos encanta la Colección ${col.title} con la paleta ${pal.name}. Nos gustaría empezar con nuestra invitación.`;
+      }
+    }
+
+    function prefillContactFromModal() {
+      const summary = document.getElementById('modal-summary').textContent;
+      const msgArea = document.getElementById('contact-message');
+      if (msgArea) {
+        msgArea.value = `Hola Invitalier, estamos interesados en: ${summary}. Nos gustaría recibir más información.`;
+      }
+      closeModal();
+    }
+
+    function closeModal() {
+      document.getElementById('invitalier-modal').classList.add('hidden');
+    }
+
+    // Cerrar modal al hacer clic fuera
+    document.getElementById('invitalier-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+
+    // 10. Selector de Idioma ES / EN
+    const i18nDict = {
+      es: {
+        nav_ventajas: 'Ventajas',
+        nav_colecciones: 'Colecciones',
+        nav_test: 'Test de estilo',
+        nav_testimonios: 'Testimonios',
+        nav_precios: 'Precios',
+        nav_preguntas: 'Preguntas',
+        nav_contacto: 'Contacto',
+        nav_cta: 'Crear mi invitación',
+        hero_eyebrow: 'INVITACIONES 2027',
+        hero_title_1: 'Invitaciones de boda digitales ',
+        hero_title_2: 'que se viven, no solo se leen',
+        hero_subtitle: 'Diseñamos vuestra invitación de boda digital personalizada y os la entregamos lista para compartir, con su enlace y su código QR.',
+        hero_cta_1: 'Ver Colección 2027',
+        hero_cta_2: '¿Hablamos?',
+        trust_1_title: 'Garantía de propuesta',
+        trust_1_desc: 'Si la primera no os enamora, la rehacemos. Y si tampoco, os devolvemos el dinero.',
+        trust_2_title: 'Sin apps ni registros',
+        trust_2_desc: 'Vuestros invitados la abren con un enlace o el QR, en cualquier móvil.',
+        trust_3_title: 'Trato directo',
+        trust_3_desc: 'Habláis siempre con quien la diseña, y os responde en menos de 24 h.',
+        ben_eyebrow: 'POR QUÉ ELEGIRNOS',
+        ben_title: 'Menos tareas para vosotros, más emoción para ellos',
+        ben_subtitle: 'Nos encargamos de la parte pesada de las invitaciones para que vosotros solo tengáis que elegir cómo queréis que se vea.',
+        ben_1_stat: 'Al instante',
+        ben_1_label: 'cada confirmación, directa a vuestro email',
+        ben_1_heading: 'Ni una llamada para saber quién viene',
+        ben_1_desc: 'Cada invitado confirma desde su móvil con acompañantes, niños, alergias, menú y la canción que no puede faltar.',
+        ben_2_stat: 'desde 119 €',
+        ben_2_label: 'para toda vuestra lista de invitados',
+        ben_2_heading: 'Mucho menos que imprimir y enviar',
+        ben_2_desc: 'Un solo precio para todos vuestros invitados, seáis 60 o 300. Sin imprenta, sin sobres, sin sellos.',
+        ben_3_stat: '3 días',
+        ben_3_label: 'laborables, de vuestras fotos a vuestra primera propuesta',
+        ben_3_heading: 'Lista en pocos días, y cambiable hasta el final',
+        ben_3_desc: 'Nos enviáis textos y fotos, y en 3 días laborables tenéis vuestra primera propuesta.',
+        ben_cta_text: '¿Queréis verlo antes de decidir?',
+        ben_cta_btn: 'Ver los diseños',
+        col_eyebrow: 'COLECCIONES 2027',
+        col_title: 'Elegid el estilo de vuestra historia',
+        col_subtitle: 'Colecciones con personalidad propia, cada una en varias paletas. Elegid la vuestra y probadla en vivo.',
+        price_title: 'Precios claros, pago único'
+      },
+      en: {
+        nav_ventajas: 'Benefits',
+        nav_colecciones: 'Collections',
+        nav_test: 'Style Quiz',
+        nav_testimonios: 'Reviews',
+        nav_precios: 'Pricing',
+        nav_preguntas: 'FAQ',
+        nav_contacto: 'Contact',
+        nav_cta: 'Create my invitation',
+        hero_eyebrow: '2027 INVITATIONS',
+        hero_title_1: 'Digital wedding invitations ',
+        hero_title_2: 'meant to be lived, not just read',
+        hero_subtitle: 'We craft your bespoke digital wedding invitation and deliver it ready to share, complete with your custom link and QR code.',
+        hero_cta_1: 'Explore 2027 Collection',
+        hero_cta_2: 'Let’s talk',
+        trust_1_title: 'Proposal guarantee',
+        trust_1_desc: 'If the first draft doesn’t win you over, we redesign it. If it still doesn’t, we refund you.',
+        trust_2_title: 'No apps or sign-ups',
+        trust_2_desc: 'Your guests open it via a simple link or QR code on any smartphone.',
+        trust_3_title: 'Direct atelier care',
+        trust_3_desc: 'You always speak directly with your designer, with replies in under 24 hours.',
+        ben_eyebrow: 'WHY CHOOSE US',
+        ben_title: 'Less admin for you, more emotion for your guests',
+        ben_subtitle: 'We handle the heavy lifting of invitations so you only have to choose how your story looks.',
+        ben_1_stat: 'Instantly',
+        ben_1_label: 'every RSVP sent straight to your inbox',
+        ben_1_heading: 'Not a single call to track attendance',
+        ben_1_desc: 'Guests confirm from their phone with plus-ones, children, allergies, menu choices, and must-play songs.',
+        ben_2_stat: 'from €119',
+        ben_2_label: 'for your entire guest list',
+        ben_2_heading: 'Far less than printing and postage',
+        ben_2_desc: 'One flat fee for all your guests, whether 60 or 300. No print shops, envelopes, or stamps.',
+        ben_3_stat: '3 days',
+        ben_3_label: 'working days from your photos to your first draft',
+        ben_3_heading: 'Ready in days, editable until the wedding',
+        ben_3_desc: 'Send us your details and photos, and receive your first custom proposal within 3 business days.',
+        ben_cta_text: 'Want to see them before deciding?',
+        ben_cta_btn: 'Browse designs',
+        col_eyebrow: '2027 COLLECTIONS',
+        col_title: 'Choose the style of your story',
+        col_subtitle: 'Distinctive collections, each available in curated color palettes. Pick yours and preview it live.',
+        price_title: 'Clear pricing, one-time payment'
+      }
+    };
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+
+      // Actualizar botones de idioma (Desktop + Móvil)
+      const pairs = [
+        ['btn-lang-es', 'btn-lang-en'],
+        ['btn-lang-es-m', 'btn-lang-en-m']
+      ];
+
+      pairs.forEach(([esId, enId]) => {
+        const esBtn = document.getElementById(esId);
+        const enBtn = document.getElementById(enId);
+        if (lang === 'es') {
+          esBtn.className = esBtn.className.replace('text-carbon-cuerpo', 'bg-carbon-principal text-crema-medio font-semibold');
+          enBtn.className = enBtn.className.replace('bg-carbon-principal text-crema-medio font-semibold', 'text-carbon-cuerpo font-medium');
+        } else {
+          enBtn.className = enBtn.className.replace('text-carbon-cuerpo', 'bg-carbon-principal text-crema-medio font-semibold');
+          esBtn.className = esBtn.className.replace('bg-carbon-principal text-crema-medio font-semibold', 'text-carbon-cuerpo font-medium');
+        }
+      });
+
+      // Traducir elementos marcados con data-i18n
+      const dict = i18nDict[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    // Inicializar estado visual al cargar
+    updateCollectionPreview();
+  </script>
+</body>
+</html>
