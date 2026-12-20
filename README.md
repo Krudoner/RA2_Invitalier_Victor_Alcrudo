@@ -26,28 +26,34 @@ docs/referencia-ia/   Versiones HTML intermedias generadas con Gemini
 ---
 
 ## 1. Usuario y contexto
-_(Revisar y completar.)_ Invitalier vende invitaciones de boda digitales. Los usuarios son parejas que preparan su boda. La mayoría llega desde el **móvil**, a menudo desde un enlace compartido o una red social, y en ratos cortos. Lo primero que necesitan encontrar es:
+Invitalier vende invitaciones de boda digitales. Los usuarios son parejas que preparan su boda. La mayoría llega desde el **móvil**, a menudo desde un enlace compartido o una red social, y en ratos cortos. Lo primero que necesitan encontrar es:
 1. Qué es el producto y cuánto cuesta.
 2. Las colecciones, para ver si el estilo les encaja.
 3. Un camino claro para empezar: el configurador.
 
 ---
 
-## 2. Uso de herramientas de IA
+## 2. Proceso de trabajo
+Resumen de cómo se ha construido la web, en orden. Las decisiones que cambié a medio camino están explicadas aquí, y el historial de commits sigue los mismos pasos.
 
-### Qué pasó, en orden
-1. **Exportación con Claude + Figma MCP.** Conecté el Figma MCP y le pedí a Claude que generara el código de cada frame. Me lo devolvió en **React con Tailwind**: 20 archivos `.jsx`, uno por frame y tamaño. Es lo que está guardado sin tocar en `/mcp-export`.
-2. **De React a HTML con Gemini.** Una web en React no se puede publicar tal cual en GitHub Pages sin compilar, así que le pasé esos `.jsx` a **Gemini**. Me los devolvió como páginas **HTML con Tailwind**. Están en `docs/referencia-ia/` como referencia: no forman parte de la web final.
-3. **El problema de Tailwind.** El profesor nos dejó usar Tailwind en lugar de Bootstrap. Pero instalarlo con npm obliga a compilar el CSS, y la práctica pide una web estática sin ningún proceso de compilación. Además, el código generado tenía los colores y espaciados escritos a mano en cada clase (`text-[#2d2d2d]`, `px-[20px]`), y eso incumple el requisito de no tener valores fuera de los tokens. Tenía dos opciones:
-   - Cargar Tailwind por CDN y dejar el código generado tal cual.
-   - Pasar el layout y los componentes a **CSS propio con tokens**, y dejar Tailwind (por CDN, sin compilar) solo para lo que haría Bootstrap: los campos de formulario.
-4. **Elegí la segunda**, y la hice con ayuda de **Claude**. Con él saqué del Figma los valores reales (tamaños de letra, espaciados, colores), comprobé el contraste y reescribí las páginas en HTML semántico con CSS propio. Revisé cada parte para poder explicar y modificar el código.
+| Paso | Qué hice | Resultado | Commits |
+|---|---|---|---|
+| 1 | **Exporté el diseño con el Figma MCP**, usando Claude como asistente | 20 archivos **React + Tailwind** (`.jsx`), uno por frame | `first commit` (solo `/mcp-export`) |
+| 2 | Pasé esos `.jsx` a **Gemini** para tenerlos en HTML | 2 páginas **HTML + Tailwind** | Guardadas en `docs/referencia-ia/` |
+| 3 | Empecé a adaptar ese HTML con **Tailwind instalado por npm** | No servía, por dos motivos: Tailwind instalado necesita **compilar** (la práctica lo prohíbe), y el código traía los valores escritos a mano en cada clase (`bg-[#2d2d2d]`, `px-[20px]`), lo que incumple los tokens | Descartado, sin commit |
+| 4 | **Reescribí la web en HTML semántico + CSS propio con tokens**, con ayuda de Claude. Para los formularios y el menú móvil usé **Bootstrap**, que es la opción por defecto del enunciado | Sistema de diseño, 3 páginas, Grid y Flexbox | `Fase 1: …` y `Fase 2: …` |
+| 5 | **Cambié Bootstrap por Tailwind por CDN** | El mismo papel limitado (solo campos de formulario), pero tematizado del todo con mis tokens. El menú pasa a `js/menu.js` | `Sustituye Bootstrap por Tailwind…` |
 
-| Herramienta | Para qué | Dónde se nota |
-|---|---|---|
-| Claude + Figma MCP | Primera exportación del diseño a código | `/mcp-export` |
-| Gemini | Convertir los `.jsx` a HTML | `docs/referencia-ia/` (solo referencia) |
-| Claude | Extraer los valores del Figma, comprobar el contraste, reescribir a HTML semántico + CSS con tokens, y redactar la memoria conmigo | Todo el código final y este README |
+### Por qué cambié Bootstrap por Tailwind
+- **El profesor permitía Tailwind en lugar de Bootstrap**, y el proyecto ya venía de Tailwind (el MCP y Gemini lo generaron así).
+- **Por CDN no hay que compilar nada**, así que cumple el requisito de web estática.
+- **Se tematiza mejor.** En Bootstrap, cambiar `--bs-primary` no bastaba: los botones, el foco de los campos y las casillas marcadas seguían en azul, porque Bootstrap compila esos colores dentro de cada componente, y había que sobrescribirlos uno a uno. En Tailwind sustituyo su tema entero por mis tokens (`js/tailwind.config.js`): los únicos colores y espaciados que existen son los míos, así que es imposible saltarse el sistema.
+- **Menos dependencia.** El menú móvil lo hacía el JavaScript de Bootstrap (≈ 80 KB). Ahora son unas 30 líneas propias que además cierran el menú con Escape.
+
+### Lo que no cambia
+En los dos casos la librería tiene un papel **mínimo**: el layout, los componentes y los estados son CSS propio en `styles.css`, como pide la práctica.
+
+---
 
 ## 3. Informe de revisión del código del MCP
 Comparación entre `/mcp-export` y el código final.
@@ -135,7 +141,7 @@ Interlineados: `--leading-tight` 1.1 (titulares), `--leading-snug` 1.25 (h2/h3),
 | `--space-11` | 6 | 96 |
 
 ### Tailwind tematizado
-Tailwind se carga por CDN (sin compilar) y se configura en `js/tailwind.config.js`. La configuración **sustituye** el tema por defecto en lugar de ampliarlo:
+Tailwind se carga por CDN y se configura en `js/tailwind.config.js` (el motivo del cambio desde Bootstrap está en el apartado 2). La configuración **sustituye** el tema por defecto en lugar de ampliarlo:
 - Los únicos colores que existen son mis roles: `bg-superficie`, `text-texto`, `border-borde-campo`… No existe `bg-blue-500`.
 - El espaciado de Tailwind apunta a mis `--space-*`: `px-4` = `var(--space-4)`.
 - Los radios, las sombras de foco y la altura táctil mínima (`min-h-tactil`) también salen de los tokens.
@@ -192,11 +198,13 @@ Uso un BEM sencillo en castellano: bloque (`.plan`), elemento (`.plan__precio`) 
 ### Uso de Tailwind y JavaScript
 | Qué | Por qué |
 |---|---|
-| Utilidades de Tailwind **solo en los campos de formulario** (inputs, select, textarea, casillas) | Es el mismo papel que la práctica deja a Bootstrap. Las utilidades están tematizadas con mis tokens |
+| Utilidades de Tailwind **solo en los campos de formulario** (inputs, select, textarea, casillas) | Es el mismo papel que la práctica reserva a Bootstrap. Las utilidades están tematizadas con mis tokens |
 | Interruptores del configurador en CSS propio | Tailwind no tiene un componente de switch. Es una casilla con `appearance: none` y un `::after` |
 | `js/menu.js` (unas 30 líneas) | Abre y cierra el menú móvil, actualiza `aria-expanded` y `aria-label`, cierra con Escape y devuelve el foco al botón. Si JavaScript falla, el menú se queda visible (clase `.js` en `<html>`) |
 
-**No uso** Tailwind para el layout ni para los componentes: secciones, cards, navbar, botones y grid son CSS propio en `styles.css`, como pide la práctica.
+**No uso** Tailwind para el layout ni para los componentes: secciones, cards, navbar, botones y grid son CSS propio en `styles.css`.
+
+---
 
 ## 6. Decisiones de layout
 
@@ -214,14 +222,22 @@ Uso un BEM sencillo en castellano: bloque (`.plan`), elemento (`.plan__precio`) 
 
 La regla que he seguido: si el elemento se organiza en filas **y** columnas a la vez, uso Grid. Si solo va en una dirección, Flexbox.
 
+---
+
 ## 7. Decisiones responsive
 _(Fase 3)_
+
+---
 
 ## 8. Estados e interacción
 _(Fase 4)_
 
+---
+
 ## 9. Accesibilidad
 _(Fase 4)_
+
+---
 
 ## 10. Cambios respecto a Figma
 - Escala tipográfica reducida de 20 a 9 tamaños, y mínimo de 12 px.
@@ -234,5 +250,20 @@ _(Fase 4)_
 - **Botones "Ver demo en vivo" eliminados.** Todavía no existen las demos, y un enlace a `#` confunde al usuario.
 - **Placeholders con datos de ejemplo eliminados** en el configurador ("Lucía y Martín"). Parecían campos ya rellenados.
 
+---
+
 ## 11. Autocrítica
 _(Al final.)_ Una de las mejoras ya identificadas: Tailwind avisa de que su CDN es para desarrollo, no para producción, porque genera el CSS en el navegador de cada visitante. En un proyecto real lo compilaría una vez y serviría un `.css` estático, o lo quitaría del todo, ya que solo estila los campos del formulario.
+
+---
+
+## 12. Uso de herramientas de IA
+El proceso completo está en el apartado 2. Aquí resumo qué herramienta usé para qué:
+
+| Herramienta | Para qué la usé | Dónde se ve |
+|---|---|---|
+| **Claude + Figma MCP** | Generar la primera versión del código a partir de los frames de Figma | `/mcp-export` (sin tocar) |
+| **Gemini** | Convertir los `.jsx` de React a páginas HTML | `docs/referencia-ia/` (solo como referencia) |
+| **Claude** | Extraer los valores reales del Figma (tamaños, espaciados, colores), comprobar el contraste, reescribir las páginas en HTML semántico + CSS con tokens, hacer el cambio de Bootstrap a Tailwind y redactar esta memoria conmigo | Todo el código final y este README |
+
+He revisado todo el código generado para poder explicarlo y modificarlo: cada token, cada `grid-template-areas` y cada media query.
