@@ -17,12 +17,12 @@
   --paleta-carbon-medio:  #5a5a5a; /* Figma: Texto cuerpo / Carbón medio     */
   --paleta-gris-oscuro:   #6e6e6e; /* Figma: Texto secundario / Gris oscuro  */
   --paleta-gris-medio:    #a8a8a8; /* Figma: Bordes y líneas / Gris medio    */
-  --paleta-gris-campo:    #8a8a8a; /* NUEVO: borde de campos (3,4:1 sobre blanco) */
+  --paleta-gris-campo:    #8a8a8a; /* Figma: Bordes y líneas / Gris campo (3,4:1 sobre blanco) */
   --paleta-oro-base:      #c5a880; /* Figma: Acento dorado / Oro base        */
   --paleta-oro-claro:     #d9c4a2; /* Figma: Dorado claro / Hover y fondos   */
   --paleta-oro-oscuro:    #86693d; /* Figma: Dorado oscuro / Logo y acentos  */
   --paleta-salvia:        #4a5d4e; /* Figma: Verde salvia / Base             */
-  --paleta-rojo:          #9b2c2c; /* NUEVO: no existía error en Figma (7,2:1) */
+  --paleta-rojo:          #b91c1c; /* Figma: Error / Rojo alerta (6,2:1 sobre fondo) */
 
   /* ---------- COLOR · roles (lo que usa styles.css) ---------- */
   /* Fondos */
