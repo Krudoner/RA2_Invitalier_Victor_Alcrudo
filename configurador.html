@@ -59,7 +59,7 @@
     <form class="configurador__form" id="form-configurador" action="#" method="post" novalidate>
 
       <fieldset class="paso" id="paso-pack">
-        <legend><span class="paso__num">Paso 1</span> Elegid vuestro pack</legend>
+        <legend><span class="paso__num">Paso 1 de 7 · Pack</span> Elegid vuestro pack</legend>
         <p class="paso__ayuda">Cada pack incluye un nivel de personalización diferente. Siempre podéis añadir extras después.</p>
         <div class="packs">
             <label class="opcion-pack" for="pack-promesa">
@@ -87,10 +87,14 @@
               <span class="opcion-pack__nota"><strong>Cómo funciona</strong> Diseñamos vuestra invitación desde una página en blanco, con un estilo completamente vuestro.</span>
             </label>
         </div>
+        <div class="paso__nav">
+          <a class="boton boton--secundario" href="colecciones.html"><span aria-hidden="true">←</span> Ver colecciones</a>
+          <a class="boton boton--primario" href="#paso-estetica">Continuar <span aria-hidden="true">→</span></a>
+        </div>
       </fieldset>
 
       <fieldset class="paso" id="paso-estetica">
-        <legend><span class="paso__num">Paso 2</span> Elegid vuestra estética</legend>
+        <legend><span class="paso__num">Paso 2 de 7 · Estética</span> Elegid vuestra estética</legend>
         <p class="paso__ayuda">Primero la colección y después la paleta. <a href="colecciones.html">Ver todas las colecciones</a></p>
         <div class="chips" role="radiogroup" aria-label="Colección">
               <div class="check chip">
@@ -144,74 +148,78 @@
                 </optgroup>
           </select>
         </div>
+        <div class="paso__nav">
+          <a class="boton boton--secundario" href="#paso-pack"><span aria-hidden="true">←</span> Atrás</a>
+          <a class="boton boton--primario" href="#paso-idea">Continuar <span aria-hidden="true">→</span></a>
+        </div>
       </fieldset>
 
       <fieldset class="paso" id="paso-idea">
-        <legend><span class="paso__num">Paso 3</span> ¿Tenéis algo en mente?</legend>
+        <legend><span class="paso__num">Paso 3 de 7 · Idea</span> ¿Tenéis algo en mente?</legend>
         <p class="paso__ayuda">Si tenéis una idea, una referencia o un detalle que queráis que incluyamos, contádnoslo. Si no, empezamos desde vuestra estética.</p>
         <div class="campo">
           <label class="text-sm font-medium text-texto" for="idea">Vuestra idea <span class="opcional">(opcional)</span></label>
           <textarea class="w-full min-h-tactil px-4 py-2 border border-solid border-borde-campo rounded-md bg-superficie text-texto text-base placeholder:text-placeholder focus:outline-none focus:border-foco focus:shadow-foco resize-y" id="idea" name="idea" rows="4" placeholder="Un estilo, unos colores, una referencia de otra boda…"></textarea>
         </div>
+        <div class="paso__nav">
+          <a class="boton boton--secundario" href="#paso-estetica"><span aria-hidden="true">←</span> Atrás</a>
+          <a class="boton boton--primario" href="#paso-secciones">Continuar <span aria-hidden="true">→</span></a>
+        </div>
       </fieldset>
 
       <fieldset class="paso" id="paso-secciones">
-        <legend><span class="paso__num">Paso 4</span> ¿Qué secciones queréis?</legend>
-        <p class="paso__ayuda">Con el pack Promesa tenéis 5 secciones incluidas. Las adicionales cuestan 9 € cada una.</p>
-        <div class="grupos">
-          <div class="grupo">
-            <h2 class="grupo__titulo" id="antes">Antes de la boda</h2>
-            <div class="grupo__opciones" role="group" aria-labelledby="antes">
-              <div class="check">
+        <legend><span class="paso__num">Paso 4 de 7 · Secciones</span> ¿Qué secciones queréis?</legend>
+        <p class="paso__ayuda">Con el pack Promesa tenéis 5 secciones incluidas y las adicionales cuestan 9 € cada una. Con Brindis y Gala son ilimitadas.</p>
+        <div class="secciones">
+          <h2 class="grupo__titulo">Antes de la boda</h2>
+          <div class="check">
                 <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-programa" value="programa" checked>
                 <label class="cursor-pointer" for="secciones-programa">Programa</label>
               </div>
-              <div class="check">
+          <div class="check">
                 <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-ceremonia" value="ceremonia" checked>
                 <label class="cursor-pointer" for="secciones-ceremonia">Ceremonia</label>
               </div>
-              <div class="check">
+          <div class="check">
                 <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-dress-code" value="dress-code" checked>
                 <label class="cursor-pointer" for="secciones-dress-code">Dress code</label>
               </div>
-              <div class="check">
+          <div class="check">
                 <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-alojamiento" value="alojamiento">
                 <label class="cursor-pointer" for="secciones-alojamiento">Alojamiento</label>
               </div>
-              <div class="check">
+          <div class="check">
                 <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-mesa-de-regalos" value="mesa-de-regalos">
                 <label class="cursor-pointer" for="secciones-mesa-de-regalos">Mesa de regalos</label>
               </div>
-            </div>
-          </div>
-          <div class="grupo">
-            <h2 class="grupo__titulo" id="durante">Durante la boda</h2>
-            <div class="grupo__opciones" role="group" aria-labelledby="durante">
-              <div class="check">
+          <h2 class="grupo__titulo">Durante la boda</h2>
+          <div class="check">
                 <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-canciones" value="canciones">
                 <label class="cursor-pointer" for="secciones-canciones">Canciones</label>
               </div>
-              <div class="check">
+          <div class="check">
                 <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-in-memoriam" value="in-memoriam">
                 <label class="cursor-pointer" for="secciones-in-memoriam">In memoriam</label>
               </div>
-              <div class="check">
+          <div class="check">
                 <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-menu" value="menu">
                 <label class="cursor-pointer" for="secciones-menu">Menú</label>
               </div>
-              <div class="check">
+          <div class="check">
                 <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="secciones" id="secciones-fotos" value="fotos">
                 <label class="cursor-pointer" for="secciones-fotos">Fotos</label>
               </div>
-            </div>
-          </div>
+        </div>
+        <div class="paso__nav">
+          <a class="boton boton--secundario" href="#paso-idea"><span aria-hidden="true">←</span> Atrás</a>
+          <a class="boton boton--primario" href="#paso-idiomas">Continuar <span aria-hidden="true">→</span></a>
         </div>
       </fieldset>
 
       <fieldset class="paso" id="paso-idiomas">
-        <legend><span class="paso__num">Paso 5</span> ¿En qué idiomas la queréis?</legend>
-        <p class="paso__ayuda">Tenéis 2 idiomas incluidos. Los adicionales cuestan 19 € cada uno.</p>
-        <div class="chips">
+        <legend><span class="paso__num">Paso 5 de 7 · Idiomas</span> ¿En qué idiomas la queréis?</legend>
+        <p class="paso__ayuda">Con el pack Promesa tenéis 2 idiomas incluidos y los adicionales cuestan 19 € cada uno. Con Brindis y Gala son ilimitados.</p>
+        <div class="chips idiomas">
               <div class="check chip">
                 <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" name="idiomas" id="idiomas-es" value="es" checked>
                 <label class="cursor-pointer" for="idiomas-es">Español</label>
@@ -237,10 +245,14 @@
                 <label class="cursor-pointer" for="idiomas-de">Deutsch</label>
               </div>
         </div>
+        <div class="paso__nav">
+          <a class="boton boton--secundario" href="#paso-secciones"><span aria-hidden="true">←</span> Atrás</a>
+          <a class="boton boton--primario" href="#paso-extras">Continuar <span aria-hidden="true">→</span></a>
+        </div>
       </fieldset>
 
       <fieldset class="paso" id="paso-extras">
-        <legend><span class="paso__num">Paso 6</span> ¿Queréis añadir algo más?</legend>
+        <legend><span class="paso__num">Paso 6 de 7 · Extras</span> ¿Queréis añadir algo más?</legend>
         <p class="paso__ayuda">Cada extra suma 19 € al precio del pack. Podéis añadirlos o quitarlos cuando queráis.</p>
         <div class="grupo__opciones">
               <div class="check check--interruptor">
@@ -268,10 +280,14 @@
                 <label class="cursor-pointer" for="extras-quiz">Quiz de la pareja</label>
               </div>
         </div>
+        <div class="paso__nav">
+          <a class="boton boton--secundario" href="#paso-idiomas"><span aria-hidden="true">←</span> Atrás</a>
+          <a class="boton boton--primario" href="#paso-vosotros">Continuar <span aria-hidden="true">→</span></a>
+        </div>
       </fieldset>
 
       <fieldset class="paso" id="paso-vosotros">
-        <legend><span class="paso__num">Paso 7</span> Contadnos sobre vosotros</legend>
+        <legend><span class="paso__num">Paso 7 de 7 · Vosotros</span> Contadnos sobre vosotros</legend>
         <p class="paso__ayuda">Estos datos sirven para personalizar la invitación y para el pago. Los campos con * son obligatorios.</p>
         <div class="formulario">
           <div class="campo">
@@ -299,11 +315,12 @@
             <label class="cursor-pointer" for="privacidad">Acepto que Invitalier use estos datos para preparar mi pedido. <span aria-hidden="true">*</span></label>
           </div>
         </div>
+        <div class="paso__nav">
+          <a class="boton boton--secundario" href="#paso-extras"><span aria-hidden="true">←</span> Atrás</a>
+          <button class="boton boton--primario" type="submit">Revisar y pagar <span aria-hidden="true">→</span></button>
+        </div>
       </fieldset>
 
-      <div class="configurador__enviar">
-        <button class="boton boton--primario" type="submit">Revisar y pagar <span aria-hidden="true">→</span></button>
-      </div>
     </form>
 
     <!-- Resumen del pedido: el precio cambia con :has(), sin JavaScript -->
@@ -315,14 +332,16 @@
           <dt>Pack</dt>
           <dd><span data-pack="promesa">Promesa</span><span data-pack="brindis">Brindis</span><span data-pack="gala">Gala</span></dd>
         </div>
-        <div><dt>Incluye</dt><dd>Colección y paleta</dd></div>
-        <div><dt>Extras</dt><dd>19 € cada uno</dd></div>
+        <div><dt>Secciones</dt><dd class="contador contador--secciones"></dd></div>
+        <div><dt>Idiomas</dt><dd class="contador contador--idiomas"></dd></div>
+        <div><dt>Extras</dt><dd class="contador contador--extras"></dd></div>
       </dl>
       <p class="pedido__total">
-        <span>Total desde</span>
-        <strong><span data-pack="promesa">119 €</span><span data-pack="brindis">199 €</span><span data-pack="gala">379 €</span></strong>
+        <span>Total</span>
+        <strong class="pedido__importe"></strong>
       </p>
       <p class="pedido__nota">IVA incluido · Pago único</p>
+      <p class="visually-hidden">Cómo se calcula el total: precio del pack (Promesa 119 €, Brindis 199 €, Gala 379 €) más 19 € por cada extra. Con Promesa, además, 9 € por cada sección a partir de la sexta y 19 € por cada idioma a partir del tercero.</p>
       <ul class="pedido__garantias">
         <li>Pago seguro con Stripe</li>
         <li>Garantía de propuesta</li>

@@ -56,6 +56,12 @@
   --color-foco:             var(--paleta-oro-oscuro);
   --anillo-foco:            0 0 0 var(--space-1) rgb(134 105 61 / 0.35);
   --color-error:            var(--paleta-rojo);
+
+  /* Transparencias sobre fondo oscuro (blanco con opacidad) */
+  --color-linea-inversa:      rgb(255 255 255 / 0.1);
+  --color-borde-inverso:      rgb(255 255 255 / 0.15);
+  --color-superficie-inversa: rgb(255 255 255 / 0.05);
+  --color-superficie-inversa-fuerte: rgb(255 255 255 / 0.08);
   --color-exito:            var(--paleta-salvia);
 
   /* ---------- TIPOGRAFÍA ---------- */
@@ -110,16 +116,18 @@
 
   --sombra-suave:  0 4px 24px rgb(0 0 0 / 0.06);
   --sombra-elevada: 0 8px 40px rgb(0 0 0 / 0.08);
+  --sombra-barra:   0 -4px 24px rgb(0 0 0 / 0.15); /* barra inferior del configurador */
 
   --ancho-max:     75rem; /* 1200 px */
-  --ancho-texto:   40rem; /* línea de lectura cómoda */
+  --ancho-texto:   36rem; /* ≈ 65-75 caracteres por línea */
   --ancho-estrecho: 50rem; /* FAQ */
   --area-tactil:   2.75rem; /* 44 px */
+  --boton-flotante: 3.5rem;  /* 56 px · botón de WhatsApp en móvil */
   --alto-cabecera: 4.5rem;  /* 72 px */
   --ancho-pedido:  23.75rem; /* 380 px · columna "Vuestro pedido" del configurador */
 
   /* Maqueta de móvil (las capturas son 780×1688, proporción 9:19.5) */
-  --movil-ancho:   7.5rem;  /* 120 px en móvil; crece en los breakpoints */
+  --movil-ancho:   clamp(7.5rem, 13vw, 11rem); /* fluido: 120 px en móvil → 176 px máx. */
   --movil-marco:   0.3rem;
   --movil-radio:   1.25rem;
   --movil-giro:    8deg;

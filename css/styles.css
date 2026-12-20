@@ -94,6 +94,16 @@ a {
   color: var(--color-acento-texto);
 }
 
+/* Oculto a la vista, disponible para lectores de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Texto en cursiva dorada de los titulares ("que se viven") */
 .destacado {
   color: var(--color-acento-texto);
@@ -217,6 +227,9 @@ a {
 
 /* Enlace "saltar al contenido": visible solo al recibir el foco */
 .saltar {
+  display: flex;
+  align-items: center;
+  min-height: var(--area-tactil);
   position: absolute;
   top: var(--space-2);
   left: var(--space-2);
@@ -233,6 +246,9 @@ a {
 
 /* Logo en texto (antes un <div> con <p> en el MCP) */
 .logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--area-tactil);
   color: var(--color-texto);
   font-family: var(--font-titulo);
   font-size: var(--text-2xl);
@@ -308,6 +324,12 @@ a {
 /* Con JavaScript, el menú empieza cerrado en móvil y se abre con el botón */
 .js .nav-principal { display: none; }
 .js .nav-principal--abierta { display: block; }
+
+/* Menú abierto en móvil: enlaces grandes y botón a todo el ancho */
+.nav-principal .boton {
+  width: 100%;
+  margin-top: var(--space-3);
+}
 
 /* Sin JavaScript no hace falta el botón: el menú se ve siempre */
 html:not(.js) .cabecera__menu { display: none; }
@@ -406,6 +428,13 @@ html:not(.js) .cabecera__menu { display: none; }
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: var(--area-tactil);
+}
+
+.enlace-tactil {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--area-tactil);
 }
 
 /* Interruptor: una casilla con appearance: none dibujada como un switch */
@@ -464,6 +493,7 @@ html:not(.js) .cabecera__menu { display: none; }
 .hero__intro     { grid-area: intro; display: flex; flex-direction: column; gap: var(--space-5); }
 .hero__moviles   { grid-area: moviles; }
 .hero__garantias { grid-area: garantias; }
+.hero .hero__garantias { display: none; } /* en móvil se ocultan (como en Figma): se ven desde 40em */
 
 .hero__texto {
   max-width: var(--ancho-texto);
@@ -524,6 +554,10 @@ html:not(.js) .cabecera__menu { display: none; }
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
 }
+
+/* En móvil la card muestra solo la cifra (Figma móvil); el detalle aparece desde 40em */
+.ventaja__titulo,
+.ventaja__texto { display: none; }
 
 .ventaja__titulo {
   margin-top: var(--space-4);
@@ -636,9 +670,9 @@ html:not(.js) .cabecera__menu { display: none; }
   flex-direction: column;
   min-height: var(--area-tactil);
   padding: var(--space-4) var(--space-5);
-  border: 1px solid rgb(255 255 255 / 0.15);
+  border: 1px solid var(--color-borde-inverso);
   border-radius: var(--radio-md);
-  background-color: rgb(255 255 255 / 0.08);
+  background-color: var(--color-superficie-inversa-fuerte);
   color: var(--color-texto-inverso);
   font-size: var(--text-sm);
   text-decoration: none;
@@ -686,6 +720,7 @@ html:not(.js) .cabecera__menu { display: none; }
 }
 
 .plan--destacado {
+  order: -1; /* en móvil, el recomendado va primero: se ve sin hacer scroll por los otros dos */
   background-color: var(--color-fondo-oscuro);
   color: var(--color-texto-inverso);
   box-shadow: var(--sombra-elevada);
@@ -784,8 +819,8 @@ html:not(.js) .cabecera__menu { display: none; }
   display: grid;
   grid-template-areas:
     "intro"
-    "form"
-    "directo";
+    "directo"
+    "form";  /* en móvil, WhatsApp/email suben: un toque es más rápido que escribir */
   gap: var(--space-7);
 }
 
@@ -817,6 +852,23 @@ html:not(.js) .cabecera__menu { display: none; }
   align-items: center;
   min-height: var(--area-tactil);
   color: var(--color-acento-texto-inverso);
+}
+
+/* ---------- Botón flotante de WhatsApp (móvil y tablet) ---------- */
+.whatsapp {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--boton-flotante);
+  height: var(--boton-flotante);
+  border-radius: 50%;
+  background-color: var(--color-secundario);
+  color: var(--color-texto-inverso);
+  box-shadow: var(--sombra-elevada);
 }
 
 /* ---------- PIE (todas las páginas) ---------- */
@@ -862,14 +914,47 @@ html:not(.js) .cabecera__menu { display: none; }
 }
 
 /* =========================================================
+   6b. TABLET (min-width: 40em = 640 px)
+   Por debajo, el texto de las cards de ventajas ocupa todo el ancho;
+   a 640 px ya pasa de 70 caracteres por línea y cuesta leerlo.
+   Aquí hay sitio para poner cifra y explicación en dos columnas.
+   ========================================================= */
+@media (min-width: 40em) {
+  h1 { font-size: var(--text-4xl); }
+
+  .hero .hero__garantias { display: grid; }
+  .garantias { grid-template-columns: repeat(3, 1fr); }
+
+  /* Card de ventaja en dos columnas: cifra | explicación */
+  .ventaja {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    grid-template-areas:
+      "num     titulo"
+      "cifra   titulo"
+      "etiqueta texto";
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+
+  .ventaja__num      { grid-area: num; }
+  .ventaja__cifra    { grid-area: cifra; }
+  .ventaja__etiqueta { grid-area: etiqueta; }
+  .ventaja__titulo   { grid-area: titulo; display: block; margin-top: 0; align-self: end; }
+  .ventaja__texto    { grid-area: texto; display: block; }
+
+  .testimonios { grid-template-columns: repeat(2, 1fr); }
+
+  .formulario { grid-template-columns: 1fr 1fr; }
+  .campo--ancho { grid-column: 1 / -1; }
+}
+
+/* =========================================================
    7. ESCRITORIO (min-width: 64em = 1024 px)
    A partir de aquí cabe la navegación completa en una línea
    y el hero puede repartirse en dos columnas.
    ========================================================= */
 @media (min-width: 64em) {
-  :root { --movil-ancho: 11rem; }
-
-  h1 { font-size: var(--text-4xl); }
   h2 { font-size: var(--text-3xl); }
 
   .seccion { padding-block: var(--space-10); }
@@ -891,6 +976,10 @@ html:not(.js) .cabecera__menu { display: none; }
     gap: var(--space-6);
   }
 
+  .nav-principal .boton { width: auto; margin-top: 0; }
+
+  .whatsapp { display: none; } /* en escritorio el contacto está en la navegación y en el pie */
+
   /* Hero: texto a la izquierda, móviles a la derecha ocupando las dos filas */
   .hero__grid {
     grid-template-columns: 1.1fr 1fr;
@@ -903,7 +992,15 @@ html:not(.js) .cabecera__menu { display: none; }
 
   .garantias { grid-template-columns: repeat(3, 1fr); }
 
+  /* Tres cards en fila: vuelven a apilar su contenido */
   .ventajas { grid-template-columns: repeat(3, 1fr); }
+
+  .ventaja {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ventaja__titulo { margin-top: var(--space-4); }
 
   .test {
     grid-template-columns: 1fr 1fr;
@@ -912,9 +1009,7 @@ html:not(.js) .cabecera__menu { display: none; }
   }
 
   .planes { grid-template-columns: repeat(3, 1fr); }
-  .plan--destacado { transform: translateY(calc(var(--space-4) * -1)); }
-
-  .testimonios { grid-template-columns: repeat(2, 1fr); }
+  .plan--destacado { order: 0; transform: translateY(calc(var(--space-4) * -1)); }
 
   /* Contacto: intro y formulario a la izquierda, contacto directo a la derecha */
   .contacto {
@@ -924,9 +1019,6 @@ html:not(.js) .cabecera__menu { display: none; }
       "form  directo";
     column-gap: var(--space-9);
   }
-
-  .formulario { grid-template-columns: 1fr 1fr; }
-  .campo--ancho { grid-column: 1 / -1; }
 
   .pie__copy { margin-left: auto; }
 }
@@ -1069,8 +1161,8 @@ html:not(.js) .cabecera__menu { display: none; }
 
 /* Packs sobre fondo oscuro */
 .planes--oscuro .plan {
-  border-color: rgb(255 255 255 / 0.1);
-  background-color: rgb(255 255 255 / 0.05);
+  border-color: var(--color-linea-inversa);
+  background-color: var(--color-superficie-inversa);
   color: var(--color-texto-inverso);
 }
 
@@ -1116,6 +1208,11 @@ html:not(.js) .cabecera__menu { display: none; }
   box-shadow: var(--sombra-elevada);
 }
 
+@media (min-width: 40em) {
+  /* Las dos listas caben lado a lado sin cortar cada línea en dos */
+  .coleccion__listas { grid-template-columns: 1fr 1fr; }
+}
+
 @media (min-width: 64em) {
   /* Móviles a un lado; título y detalle apilados al otro */
   .coleccion__grid {
@@ -1133,8 +1230,6 @@ html:not(.js) .cabecera__menu { display: none; }
       "titulo  moviles"
       "detalle moviles";
   }
-
-  .coleccion__listas { grid-template-columns: 1fr 1fr; }
 
   .incluido {
     grid-template-columns: 2fr 1fr;
@@ -1298,7 +1393,7 @@ html:not(.js) .cabecera__menu { display: none; }
 
 .opcion-pack__lista {
   grid-area: lista;
-  display: flex;
+  display: none; /* en móvil solo se despliega en el pack elegido */
   flex-direction: column;
   gap: var(--space-1);
   font-size: var(--text-sm);
@@ -1309,8 +1404,11 @@ html:not(.js) .cabecera__menu { display: none; }
   color: var(--color-acento-texto);
 }
 
+.opcion-pack:has(:checked) .opcion-pack__lista { display: flex; }
+
 .opcion-pack__nota {
   grid-area: nota;
+  display: none; /* "Cómo funciona" aparece desde 40em, como en Figma móvil */
   margin-top: var(--space-3);
   padding: var(--space-4);
   border-radius: var(--radio-md);
@@ -1351,16 +1449,12 @@ html:not(.js) .cabecera__menu { display: none; }
   background-color: var(--color-superficie-alt);
 }
 
-.grupos {
+.secciones {
   display: grid;
-  gap: var(--space-6);
+  column-gap: var(--space-7);
 }
 
-.grupo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
+.secciones .grupo__titulo { margin-block: var(--space-4) var(--space-2); }
 
 .grupo__titulo {
   color: var(--color-texto-suave);
@@ -1389,7 +1483,11 @@ html:not(.js) .cabecera__menu { display: none; }
 /* Resumen del pedido */
 .pedido {
   grid-area: pedido;
-  padding: var(--space-7) var(--space-5);
+  position: sticky; /* móvil y tablet: barra con el total siempre a la vista */
+  bottom: 0;
+  z-index: 5;
+  padding: var(--space-3) var(--space-5);
+  box-shadow: var(--sombra-barra);
   background-color: var(--color-fondo-oscuro);
   color: var(--color-texto-inverso);
 }
@@ -1410,7 +1508,7 @@ html:not(.js) .cabecera__menu { display: none; }
   justify-content: space-between;
   gap: var(--space-4);
   padding-block: var(--space-3);
-  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  border-bottom: 1px solid var(--color-linea-inversa);
   font-size: var(--text-sm);
 }
 
@@ -1437,7 +1535,7 @@ html:not(.js) .cabecera__menu { display: none; }
   gap: var(--space-2);
   margin: 0;
   padding: var(--space-5) 0 0;
-  border-top: 1px solid rgb(255 255 255 / 0.1);
+  border-top: 1px solid var(--color-linea-inversa);
   list-style: none;
   font-size: var(--text-sm);
 }
@@ -1447,7 +1545,16 @@ html:not(.js) .cabecera__menu { display: none; }
   color: var(--color-acento);
 }
 
-/* El pack elegido se refleja en el pedido con :has() */
+/* En la barra móvil solo se ve el total */
+.pedido__titulo,
+.pedido__lineas,
+.pedido__nota,
+.pedido__garantias { display: none; }
+
+.pedido__total { margin: 0; }
+.pedido__total strong { font-size: var(--text-2xl); }
+
+/* El nombre del pack elegido se refleja en el pedido con :has() */
 [data-pack] { display: none; }
 
 .configurador:has(#pack-promesa:checked) [data-pack="promesa"],
@@ -1456,10 +1563,34 @@ html:not(.js) .cabecera__menu { display: none; }
   display: inline;
 }
 
+@media (min-width: 40em) {
+  /* Cabe la tarjeta de pack en dos columnas con "Cómo funciona" al lado */
+  .opcion-pack {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "num    nota"
+      "nombre nota"
+      "precio nota"
+      "lista  nota";
+    column-gap: var(--space-7);
+  }
+
+  .opcion-pack__lista { display: flex; }
+  .opcion-pack__nota { display: block; align-self: start; margin-top: 0; }
+
+  /* Dos columnas: "Antes" (título + 5) y "Durante" (título + 4) */
+  .secciones {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(6, auto);
+    grid-auto-flow: column;
+  }
+}
+
 @media (min-width: 64em) {
   /* Dos columnas: contenido a la izquierda, pedido fijo a la derecha
      ocupando todas las filas (como la columna oscura de Figma) */
   .configurador {
+    min-height: calc(100vh - var(--alto-cabecera)); /* el pie no sube a media pantalla con pasos cortos */
     grid-template-columns: 1fr var(--ancho-pedido);
     grid-template-areas:
       "cabecera pedido"
@@ -1475,27 +1606,111 @@ html:not(.js) .cabecera__menu { display: none; }
 
   /* La columna oscura ocupa todo el alto; su contenido se queda fijo al hacer scroll */
   .pedido {
+    position: static;
     align-self: stretch;
     padding: var(--space-8) var(--space-7);
+    box-shadow: none;
   }
+
+  .pedido__titulo { display: flex; }
+  .pedido__lineas { display: block; }
+  .pedido__garantias { display: flex; }
+  .pedido__nota { display: block; }
+  .pedido__total strong { font-size: var(--text-3xl); }
 
   .pedido__interior {
     position: sticky;
     top: calc(var(--alto-cabecera) + var(--space-8));
   }
 
-  .opcion-pack {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "num    nota"
-      "nombre nota"
-      "precio nota"
-      "lista  nota";
-    column-gap: var(--space-7);
-  }
-
-  .opcion-pack__nota { align-self: start; margin-top: 0; }
-  .opcion-pack__radio { grid-area: num; }
-
-  .grupos { grid-template-columns: 1fr 1fr; }
 }
+
+/* =========================================================
+   10. CONFIGURADOR · PASO A PASO Y PRECIO (solo CSS)
+   ========================================================= */
+
+/* --- Asistente con :target ---
+   Cada "Continuar" es un enlace a #paso-xxx. Solo se ve el paso
+   al que apunta la URL; sin ancla, se ve el primero.
+   Los pasos ocultos usan visibility (no display: none) para que
+   sus casillas sigan contando en el precio. */
+.configurador__form { position: relative; }
+
+.configurador__form:has(.paso:target) .paso:not(:target),
+.configurador__form:not(:has(.paso:target)) .paso:not(#paso-pack) {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.paso__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* Paso actual marcado en la barra de pasos */
+.configurador:not(:has(.paso:target)) .pasos a[href="#paso-pack"],
+.configurador:has(#paso-pack:target) .pasos a[href="#paso-pack"],
+.configurador:has(#paso-estetica:target) .pasos a[href="#paso-estetica"],
+.configurador:has(#paso-idea:target) .pasos a[href="#paso-idea"],
+.configurador:has(#paso-secciones:target) .pasos a[href="#paso-secciones"],
+.configurador:has(#paso-idiomas:target) .pasos a[href="#paso-idiomas"],
+.configurador:has(#paso-extras:target) .pasos a[href="#paso-extras"],
+.configurador:has(#paso-vosotros:target) .pasos a[href="#paso-vosotros"] {
+  color: var(--color-texto);
+  font-weight: var(--peso-semibold);
+}
+
+.configurador:not(:has(.paso:target)) .pasos a[href="#paso-pack"] .pasos__num,
+.configurador:has(#paso-pack:target) .pasos a[href="#paso-pack"] .pasos__num,
+.configurador:has(#paso-estetica:target) .pasos a[href="#paso-estetica"] .pasos__num,
+.configurador:has(#paso-idea:target) .pasos a[href="#paso-idea"] .pasos__num,
+.configurador:has(#paso-secciones:target) .pasos a[href="#paso-secciones"] .pasos__num,
+.configurador:has(#paso-idiomas:target) .pasos a[href="#paso-idiomas"] .pasos__num,
+.configurador:has(#paso-extras:target) .pasos a[href="#paso-extras"] .pasos__num,
+.configurador:has(#paso-vosotros:target) .pasos a[href="#paso-vosotros"] .pasos__num {
+  border-color: var(--color-acento);
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+}
+
+/* --- Precio con contadores CSS ---
+   Cada casilla marcada suma su importe al contador "total";
+   el pedido (que va después en el HTML) muestra la suma. */
+.configurador { counter-reset: total secciones idiomas extras; }
+
+#pack-promesa:checked { counter-increment: total 119; }
+#pack-brindis:checked { counter-increment: total 199; }
+#pack-gala:checked    { counter-increment: total 379; }
+
+/* Extras: +19 € cada uno con cualquier pack */
+#paso-extras .check__input:checked { counter-increment: total 19 extras 1; }
+
+/* Secciones e idiomas: se cuentan siempre */
+#paso-secciones .check__input:checked { counter-increment: secciones 1; }
+#paso-idiomas .check__input:checked   { counter-increment: idiomas 1; }
+
+/* Con Promesa solo se pagan las que pasan de lo incluido.
+   Cada ".check:has(:checked) ~ .check:has(:checked)" avanza una casilla marcada: la cadena de 3
+   selecciona el 3.er idioma marcado (y los siguientes); la de 6,
+   la 6.ª sección. Esa casilla suma su precio al total.
+   Brindis y Gala no entran en estas reglas: son ilimitados. */
+.configurador:has(#pack-promesa:checked) .idiomas .check:has(:checked) ~ .check:has(:checked) ~ .check:has(:checked) {
+  counter-increment: total 19;
+}
+
+.configurador:has(#pack-promesa:checked) .secciones .check:has(:checked) ~ .check:has(:checked) ~ .check:has(:checked) ~ .check:has(:checked) ~ .check:has(:checked) ~ .check:has(:checked) {
+  counter-increment: total 9;
+}
+
+/* Mostrar los resultados */
+.pedido__importe::before      { content: counter(total) " €"; }
+.contador--secciones::before  { content: counter(secciones); }
+.contador--idiomas::before    { content: counter(idiomas); }
+.contador--extras::before     { content: counter(extras); }
