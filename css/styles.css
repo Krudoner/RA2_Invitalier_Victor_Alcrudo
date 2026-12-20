@@ -356,6 +356,50 @@ html:not(.js) .cabecera__menu { display: none; }
   color: var(--color-acento-texto);
 }
 
+/* Selector de idioma: ES activo, EN desactivado ("Próximamente") */
+.idioma {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.idioma__opcion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--area-tactil);
+  min-height: var(--area-tactil);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio-pill);
+  background: none;
+  color: var(--color-texto);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-semibold);
+  letter-spacing: var(--tracking-wide);
+}
+
+.idioma__opcion--actual {
+  border-color: var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-texto-inverso);
+}
+
+/* Estado desactivado: no solo más claro (también borde discontinuo
+   y cursor "no permitido"), para quien no distingue bien los tonos */
+.idioma__opcion:disabled {
+  border-style: dashed;
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+}
+
+.idioma__pronto {
+  color: var(--color-texto-suave);
+  font-size: var(--text-xs);
+  font-style: italic;
+}
+
 /* Maqueta de teléfono: marco oscuro + captura real de la invitación */
 .movil {
   width: var(--movil-ancho);
@@ -967,16 +1011,29 @@ html:not(.js) .cabecera__menu { display: none; }
     display: flex;
     flex-basis: auto;
     align-items: center;
-    gap: var(--space-7);
+    gap: var(--space-5);
     padding-bottom: 0;
   }
 
   .nav-principal__lista {
     flex-direction: row;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
   .nav-principal .boton { width: auto; margin-top: 0; }
+
+  .idioma { margin-top: 0; }
+
+  /* Entre 1024 y 1280 px la cabecera no cabe en una línea con "Próximamente":
+     se oculta a la vista (los lectores de pantalla lo siguen leyendo con aria-describedby) */
+  .idioma__pronto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 
   .whatsapp { display: none; } /* en escritorio el contacto está en la navegación y en el pie */
 
@@ -1021,6 +1078,22 @@ html:not(.js) .cabecera__menu { display: none; }
   }
 
   .pie__copy { margin-left: auto; }
+}
+
+/* Cabecera ancha (min-width: 80em = 1280 px): ya cabe "Próximamente" junto a EN */
+@media (min-width: 80em) {
+  .idioma__pronto {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .nav-principal,
+  .js .nav-principal { gap: var(--space-7); }
+
+  .nav-principal__lista { gap: var(--space-6); }
 }
 
 /* =========================================================

@@ -246,12 +246,13 @@ Lo he comprobado con 9 combinaciones, por ejemplo Promesa con 3 idiomas y 2 extr
 ## 7. Decisiones responsive
 
 ### Puntos de corte
-Escribo el CSS **mobile-first**: los estilos base son los del móvil, y los `@media (min-width: …)` van añadiendo cosas. Los dos puntos de corte salen de dónde fallaba el contenido al ensanchar la ventana poco a poco, no de tamaños de dispositivo:
+Hay dos puntos de corte principales (40em y 64em) y uno pequeño solo para la cabecera (80em). Escribo el CSS **mobile-first**: los estilos base son los del móvil, y los `@media (min-width: …)` van añadiendo cosas. Los puntos de corte salen de dónde fallaba el contenido al ensanchar la ventana poco a poco, no de tamaños de dispositivo:
 
 | Punto de corte | Qué fallaba justo antes | Qué cambia |
 |---|---|---|
 | **40em (640 px)** | Con una sola columna, los textos de las cards de ventajas pasaban de **70 caracteres por línea** (89 a 800 px) y costaba seguirlos. Las dos listas de cada colección se cortaban en líneas de dos palabras | Card de ventaja en dos columnas (cifra · explicación), formulario en 2 columnas, testimonios lado a lado, garantías del hero visibles, tarjeta de pack con "Cómo funciona" al lado |
-| **64em (1024 px)** | Por debajo, el menú (5 enlaces + botón) no cabe en una línea junto al logo, y el hero en dos columnas deja el titular en líneas de 2 palabras | Menú horizontal sin botón ☰, hero en 2 columnas, precios en 3 columnas, zigzag de colecciones, configurador con la columna del pedido a la derecha |
+| **64em (1024 px)** | Por debajo, el menú (5 enlaces + idioma + botón) no cabe en una línea junto al logo, y el hero en dos columnas deja el titular en líneas de 2 palabras | Menú horizontal sin botón ☰, hero en 2 columnas, precios en 3 columnas, zigzag de colecciones, configurador con la columna del pedido a la derecha |
+| **80em (1280 px)**, solo cabecera | Al volver a poner el selector ES/EN, entre 1024 y 1280 px la cabecera pasaba a **dos líneas** (92 px en vez de 73 px) por culpa del texto "Próximamente" | Por debajo de 80em, "Próximamente" se oculta a la vista (sigue enlazado al botón para los lectores de pantalla) y los enlaces se juntan un poco. Desde 80em se ve todo |
 
 Al ensanchar encontré también un fallo **justo en 1024 px**: el tercer móvil del abanico del hero, al girarse, sobresalía 5 px y provocaba scroll horizontal. Lo arreglé haciendo fluido el tamaño de los móviles: `--movil-ancho: clamp(7.5rem, 13vw, 11rem)`.
 
@@ -310,7 +311,7 @@ _(Fase 4)_
 - **Test de estilo:** de 3 preguntas a una, con enlaces directos a la colección recomendada. Funciona sin JavaScript.
 - **Configurador:** 7 pasos en vez de 8. El paso "Resumen" de Figma ya está siempre a la vista en la columna "Vuestro pedido" (o en la barra inferior, en móvil). Los pasos se recorren uno a uno como en Figma, con "Continuar" y "Atrás".
 - **Total del pedido calculado:** en Figma el total estaba escrito (`119 €`). Aquí suma los extras, los idiomas y las secciones de más.
-- **Selector ES/EN eliminado.** La web no tiene versión en inglés, así que el botón no haría nada.
+- **Selector ES/EN: EN desactivado y marcado como "Próximamente".** La web todavía no tiene versión en inglés. En lugar de quitar el selector de Figma o dejar un botón que no hace nada, EN es un `<button disabled>` real, con borde discontinuo, cursor "no permitido" y el texto "Próximamente" asociado con `aria-describedby`, para que el lector de pantalla también lo anuncie.
 - **Botones "Ver demo en vivo" eliminados.** Todavía no existen las demos, y un enlace a `#` confunde al usuario.
 - **Placeholders con datos de ejemplo eliminados** en el configurador ("Lucía y Martín"). Parecían campos ya rellenados.
 
