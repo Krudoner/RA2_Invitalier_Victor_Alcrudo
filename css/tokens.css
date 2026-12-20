@@ -1,0 +1,147 @@
+/* =========================================================
+   TOKENS — Invitalier
+   Solo custom properties. Cada token se nombra por su ROL,
+   no por su color: si mañana el dorado pasa a ser verde,
+   --color-acento sigue teniendo sentido.
+   Se carga DESPUÉS de Bootstrap para que nuestros valores ganen.
+   ========================================================= */
+
+:root {
+  /* ---------- COLOR · paleta base (variables de Figma) ---------- */
+  /* Se usan solo dentro de este archivo, para definir los roles. */
+  --paleta-crema-claro:   #fdfaf6; /* Figma: Fondo principal / Crema claro   */
+  --paleta-crema-medio:   #f8f4ee; /* Figma: Fondo secciones / Crema medio   */
+  --paleta-crema-oscuro:  #f0e8d8; /* Figma: Fondo tarjetas / Crema oscuro   */
+  --paleta-blanco:        #ffffff; /* Figma: Blanco puro                     */
+  --paleta-negro-carbon:  #2d2d2d; /* Figma: Texto principal / Negro carbón  */
+  --paleta-carbon-oscuro: #3d3d3d; /* Figma: Texto títulos / Carbón oscuro   */
+  --paleta-carbon-medio:  #5a5a5a; /* Figma: Texto cuerpo / Carbón medio     */
+  --paleta-gris-oscuro:   #6e6e6e; /* Figma: Texto secundario / Gris oscuro  */
+  --paleta-gris-medio:    #a8a8a8; /* Figma: Bordes y líneas / Gris medio    */
+  --paleta-gris-campo:    #8a8a8a; /* NUEVO: borde de campos (3,4:1 sobre blanco) */
+  --paleta-oro-base:      #c5a880; /* Figma: Acento dorado / Oro base        */
+  --paleta-oro-claro:     #d9c4a2; /* Figma: Dorado claro / Hover y fondos   */
+  --paleta-oro-oscuro:    #86693d; /* Figma: Dorado oscuro / Logo y acentos  */
+  --paleta-salvia:        #4a5d4e; /* Figma: Verde salvia / Base             */
+  --paleta-rojo:          #9b2c2c; /* NUEVO: no existía error en Figma (7,2:1) */
+
+  /* ---------- COLOR · roles (lo que usa styles.css) ---------- */
+  /* Fondos */
+  --color-fondo:            var(--paleta-crema-claro);
+  --color-fondo-alt:        var(--paleta-crema-medio);
+  --color-fondo-oscuro:     var(--paleta-negro-carbon);
+  --color-superficie:       var(--paleta-blanco);
+  --color-superficie-alt:   var(--paleta-crema-oscuro);
+
+  /* Texto */
+  --color-texto:            var(--paleta-negro-carbon);  /* 13,2:1 sobre fondo */
+  --color-texto-titulos:    var(--paleta-carbon-oscuro);
+  --color-texto-cuerpo:     var(--paleta-carbon-medio);  /* 6,6:1 */
+  --color-texto-suave:      var(--paleta-gris-oscuro);   /* 4,9:1 */
+  --color-texto-inverso:    var(--paleta-crema-medio);   /* 12,6:1 sobre oscuro */
+
+  /* Marca */
+  --color-primario:         var(--paleta-negro-carbon);  /* botón principal */
+  --color-primario-hover:   var(--paleta-carbon-oscuro);
+  --color-acento:           var(--paleta-oro-base);      /* SOLO fondos y líneas: 2,2:1 como texto */
+  --color-acento-hover:     var(--paleta-oro-claro);
+  --color-acento-texto:     var(--paleta-oro-oscuro);    /* texto dorado sobre claro: 4,9:1 */
+  --color-acento-texto-inverso: var(--paleta-oro-claro); /* texto dorado sobre oscuro: 8,1:1 */
+  --color-secundario:       var(--paleta-salvia);
+
+  /* UI */
+  --color-borde:            var(--paleta-gris-medio);    /* decorativo */
+  --color-borde-suave:      rgb(197 168 128 / 0.2);      /* borde de cards (oro al 20 %) */
+  --color-borde-campo:      var(--paleta-gris-campo);    /* inputs: mínimo 3:1 */
+  --color-placeholder:      var(--paleta-gris-oscuro);   /* Figma usaba #c4c4c4 (1,7:1) */
+  --color-foco:             var(--paleta-oro-oscuro);
+  --color-error:            var(--paleta-rojo);
+  --color-exito:            var(--paleta-salvia);
+
+  /* ---------- TIPOGRAFÍA ---------- */
+  --font-titulo: 'Playfair Display', Georgia, serif;
+  --font-cuerpo: 'Montserrat', system-ui, sans-serif;
+
+  /* Escala (rem, base 16 px). Figma usaba 20 tamaños; se agrupan así:
+     10-11-12 → xs · 13-14 → sm · 15-16 → base · 18-20 → lg
+     22-24 → xl · 26-28 → 2xl · 32-36 → 3xl · 40-48 → 4xl · 52-64 → 5xl */
+  --text-xs:   0.75rem;  /* 12 px · eyebrows, etiquetas */
+  --text-sm:   0.875rem; /* 14 px · botones, texto secundario */
+  --text-base: 1rem;     /* 16 px · cuerpo */
+  --text-lg:   1.25rem;  /* 20 px · subtítulos */
+  --text-xl:   1.5rem;   /* 24 px · h3 */
+  --text-2xl:  1.75rem;  /* 28 px · h2 móvil, logo */
+  --text-3xl:  2.25rem;  /* 36 px · h1 móvil, cifras */
+  --text-4xl:  3rem;     /* 48 px · h1 tablet */
+  --text-5xl:  4rem;     /* 64 px · h1 escritorio */
+
+  --leading-tight:   1.1;  /* titulares grandes */
+  --leading-snug:    1.25; /* h2, h3 */
+  --leading-normal:  1.5;  /* interfaz */
+  --leading-relaxed: 1.62; /* párrafos largos */
+
+  --tracking-wide:   0.025em; /* botones (0,35 px / 14 px) */
+  --tracking-eyebrow: 0.2em;  /* eyebrows (2,4 px / 12 px) */
+
+  --peso-light:    300;
+  --peso-medium:   500;
+  --peso-semibold: 600;
+  --peso-bold:     700;
+
+  /* ---------- ESPACIADO (base 4 px, en rem) ---------- */
+  --space-1:  0.25rem; /*  4 px */
+  --space-2:  0.5rem;  /*  8 px */
+  --space-3:  0.75rem; /* 12 px */
+  --space-4:  1rem;    /* 16 px */
+  --space-5:  1.25rem; /* 20 px */
+  --space-6:  1.5rem;  /* 24 px */
+  --space-7:  2rem;    /* 32 px */
+  --space-8:  3rem;    /* 48 px */
+  --space-9:  4rem;    /* 64 px */
+  --space-10: 5rem;    /* 80 px */
+  --space-11: 6rem;    /* 96 px */
+
+  /* ---------- FORMA ---------- */
+  --radio-sm:   0.25rem; /*  4 px · etiquetas */
+  --radio-md:   1rem;    /* 16 px · campos, miniaturas (Figma: 12-14-16) */
+  --radio-lg:   1.25rem; /* 20 px · cards */
+  --radio-xl:   1.5rem;  /* 24 px · bloques grandes */
+  --radio-pill: 999px;   /* botones */
+
+  --sombra-suave:  0 4px 24px rgb(0 0 0 / 0.06);
+  --sombra-elevada: 0 8px 40px rgb(0 0 0 / 0.08);
+
+  --ancho-max:     75rem; /* 1200 px */
+  --ancho-texto:   40rem; /* línea de lectura cómoda */
+  --area-tactil:   2.75rem; /* 44 px */
+
+  /* ---------- MOVIMIENTO ---------- */
+  --duracion-rapida: 150ms;
+  --duracion-media:  250ms;
+  --duracion-lenta:  400ms;
+  --curva-salida:    cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* ---------- BOOTSTRAP TEMATIZADO ---------- */
+  /* Bootstrap lee estas variables en tiempo de ejecución. */
+  --bs-body-bg:          var(--color-fondo);
+  --bs-body-color:       var(--color-texto-cuerpo);
+  --bs-body-font-family: var(--font-cuerpo);
+  --bs-body-font-size:   var(--text-base);
+  --bs-body-line-height: var(--leading-normal);
+  --bs-heading-color:    var(--color-texto);
+  --bs-primary:          var(--color-primario);
+  --bs-primary-rgb:      45, 45, 45;
+  --bs-secondary:        var(--color-secundario);
+  --bs-link-color:       var(--color-acento-texto);
+  --bs-link-color-rgb:   134, 105, 61;
+  --bs-link-hover-color: var(--color-texto);
+  --bs-border-color:     var(--color-borde-campo);
+  --bs-border-radius:    var(--radio-md);
+  --bs-border-radius-lg: var(--radio-lg);
+  --bs-border-radius-pill: var(--radio-pill);
+  --bs-focus-ring-color: rgb(134 105 61 / 0.35);
+  --bs-form-invalid-color:        var(--color-error);
+  --bs-form-invalid-border-color: var(--color-error);
+  --bs-form-valid-color:          var(--color-exito);
+  --bs-form-valid-border-color:   var(--color-exito);
+}
