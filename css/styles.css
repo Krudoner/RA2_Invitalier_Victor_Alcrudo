@@ -1787,3 +1787,372 @@ html:not(.js) .cabecera__menu { display: none; }
 .contador--secciones::before  { content: counter(secciones); }
 .contador--idiomas::before    { content: counter(idiomas); }
 .contador--extras::before     { content: counter(extras); }
+
+/* =========================================================
+   11. ESTADOS E INTERACCIÓN
+   Orden en cada componente: normal → hover → focus-visible
+   → active → disabled. Ningún estado depende solo del color:
+   siempre cambia también la forma, el borde o la posición.
+   ========================================================= */
+
+/* --- Foco visible en toda la web ---
+   :focus-visible (no :focus) → el anillo sale al navegar con teclado,
+   pero no al hacer clic con el ratón. */
+:focus-visible {
+  outline: var(--grosor-foco) solid var(--color-foco);
+  outline-offset: var(--separacion-foco);
+}
+
+.seccion--oscura :focus-visible,
+.test :focus-visible,
+.pie :focus-visible,
+.pedido :focus-visible,
+.plan--destacado :focus-visible {
+  outline-color: var(--color-acento-texto-inverso);
+}
+
+/* En chips y tarjetas de pack el anillo rodea toda la tarjeta (lo que se pulsa),
+   no solo la casilla pequeña de dentro */
+.chip:has(:focus-visible),
+.opcion-pack:has(:focus-visible) {
+  outline: var(--grosor-foco) solid var(--color-foco);
+  outline-offset: var(--separacion-foco);
+}
+
+.chip :focus-visible,
+.opcion-pack :focus-visible { outline: none; }
+
+/* --- Botones --- */
+.boton {
+  transition:
+    background-color var(--duracion-rapida) var(--curva-salida),
+    border-color var(--duracion-rapida) var(--curva-salida),
+    color var(--duracion-rapida) var(--curva-salida),
+    box-shadow var(--duracion-media) var(--curva-salida),
+    transform var(--duracion-rapida) var(--curva-salida);
+}
+
+.boton:hover {
+  transform: translateY(calc(var(--space-1) * -0.5)); /* sube 2 px: "se puede pulsar" */
+  box-shadow: var(--sombra-suave);
+}
+
+.boton--primario:hover   { background-color: var(--color-primario-hover); }
+.boton--dorado:hover     { background-color: var(--color-acento-hover); } /* Figma: "Dorado claro / Hover y fondos" */
+.boton--secundario:hover {
+  border-color: var(--color-texto);
+  background-color: var(--color-superficie-alt);
+}
+
+.planes--oscuro .boton--secundario:hover {
+  background-color: var(--color-texto-inverso);
+  color: var(--color-texto);
+}
+
+/* Activo: se hunde, como un botón físico */
+.boton:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+.boton:disabled,
+.boton[aria-disabled="true"] {
+  border-color: var(--color-borde);
+  border-style: dashed;
+  background-color: transparent;
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* La flecha de los botones avanza un poco al pasar por encima */
+.boton span[aria-hidden="true"] {
+  transition: transform var(--duracion-media) var(--curva-salida);
+}
+
+.boton:hover span[aria-hidden="true"] { transform: translateX(var(--space-1)); }
+
+/* --- Enlaces de la navegación: subrayado que crece desde el centro --- */
+.nav-principal__enlace {
+  position: relative;
+  transition: color var(--duracion-rapida) var(--curva-salida);
+}
+
+.nav-principal__enlace::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-2);
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transition: transform var(--duracion-media) var(--curva-salida);
+}
+
+.nav-principal__enlace:hover { color: var(--color-acento-texto); }
+.nav-principal__enlace:hover::after,
+.nav-principal__enlace[aria-current="page"]::after { transform: scaleX(1); }
+.nav-principal__enlace:active { color: var(--color-texto); }
+
+/* Enlaces del pie y de contacto */
+.pie__enlaces a,
+.contacto__lista a {
+  text-underline-offset: var(--space-1);
+  transition: color var(--duracion-rapida) var(--curva-salida);
+}
+
+.pie__enlaces a:hover { color: var(--color-acento-texto-inverso); text-decoration: underline; }
+
+/* --- Cards que son enlace (galería, índice, opciones del test) --- */
+.coleccion-card,
+.indice__enlace,
+.opcion {
+  transition:
+    transform var(--duracion-media) var(--curva-salida),
+    box-shadow var(--duracion-media) var(--curva-salida),
+    background-color var(--duracion-rapida) var(--curva-salida),
+    border-color var(--duracion-rapida) var(--curva-salida);
+}
+
+.coleccion-card:hover {
+  transform: translateY(var(--elevacion-hover));
+  box-shadow: var(--sombra-elevada);
+}
+
+.coleccion-card:hover .coleccion-card__nombre { color: var(--color-acento-texto); }
+
+.coleccion-card img { transition: transform var(--duracion-lenta) var(--curva-salida); }
+.coleccion-card:hover img { transform: scale(1.03); }
+
+.indice__enlace:hover { background-color: var(--color-fondo-alt); }
+
+.opcion:hover {
+  border-color: var(--color-acento-texto-inverso);
+  background-color: var(--color-borde-inverso);
+}
+
+.coleccion-card:active,
+.indice__enlace:active,
+.opcion:active { transform: scale(0.98); }
+
+/* Las cards que NO son enlace (ventajas, planes, testimonios) no reaccionan al
+   ratón a propósito: si se movieran parecería que se pueden pulsar. */
+
+/* --- Tarjetas de pack y chips (opciones del configurador) --- */
+.opcion-pack,
+.chip {
+  transition:
+    border-color var(--duracion-rapida) var(--curva-salida),
+    background-color var(--duracion-rapida) var(--curva-salida),
+    box-shadow var(--duracion-media) var(--curva-salida);
+}
+
+.opcion-pack:hover { border-color: var(--color-acento-hover); }
+.chip:hover { border-color: var(--color-texto); }
+
+/* --- Preguntas frecuentes --- */
+.faq details {
+  transition: border-color var(--duracion-rapida) var(--curva-salida);
+}
+
+.faq details:hover,
+.faq details[open] { border-color: var(--color-acento); }
+
+.faq summary::after {
+  transition: transform var(--duracion-media) var(--curva-salida);
+}
+
+.faq details[open] summary::after {
+  content: "+";
+  transform: rotate(45deg); /* el + gira y se convierte en × */
+}
+
+.faq details[open] p {
+  animation: aparecer var(--duracion-media) var(--curva-salida);
+}
+
+/* --- Selector de idioma (ES activo, EN desactivado) ---
+   :disabled ya definido en el componente: borde discontinuo + cursor. */
+.idioma__opcion:not(:disabled):not(.idioma__opcion--actual):hover {
+  border-color: var(--color-texto);
+}
+
+/* --- Botón del menú: las tres rayas se convierten en una X --- */
+.hamburguesa,
+.hamburguesa::before,
+.hamburguesa::after {
+  transition:
+    transform var(--duracion-media) var(--curva-salida),
+    top var(--duracion-media) var(--curva-salida),
+    background-color var(--duracion-rapida);
+}
+
+.cabecera__menu[aria-expanded="true"] .hamburguesa { background-color: transparent; }
+.cabecera__menu[aria-expanded="true"] .hamburguesa::before { top: 0; transform: rotate(45deg); }
+.cabecera__menu[aria-expanded="true"] .hamburguesa::after  { top: 0; transform: rotate(-45deg); }
+
+/* Apertura del menú móvil: baja y aparece (indica de dónde sale) */
+.js .nav-principal--abierta {
+  animation: desplegar var(--duracion-media) var(--curva-salida);
+}
+
+/* --- WhatsApp flotante --- */
+.whatsapp {
+  transition: transform var(--duracion-rapida) var(--curva-salida);
+}
+
+.whatsapp:hover  { transform: scale(1.08); }
+.whatsapp:active { transform: scale(0.95); }
+
+/* --- Campos de formulario: hover y error ---
+   :user-invalid (no :invalid) → el error sale cuando el usuario ya ha
+   tocado el campo o ha intentado enviar, no nada más cargar la página. */
+.campo input:hover,
+.campo textarea:hover,
+.campo select:hover { border-color: var(--color-texto-suave); }
+
+.campo__error {
+  display: none;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-error);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-medium);
+}
+
+/* Icono "!" en un círculo: el error se reconoce por la forma, no solo por el rojo */
+.campo__error::before {
+  content: "!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: 50%;
+  background-color: var(--color-error);
+  color: var(--color-superficie);
+  font-size: var(--text-xs);
+  font-weight: var(--peso-bold);
+}
+
+.campo:has(:user-invalid) .campo__error,
+.check:has(:user-invalid) .campo__error {
+  display: flex;
+  animation: aparecer var(--duracion-rapida) var(--curva-salida);
+}
+
+.campo input:user-invalid,
+.campo textarea:user-invalid {
+  border-color: var(--color-error);
+  border-width: var(--grosor-foco); /* más grueso: se nota sin distinguir el rojo */
+}
+
+.campo:has(:user-invalid) label { color: var(--color-error); }
+
+/* Sobre fondo oscuro el rojo no se lee: el mensaje va en una "etiqueta" clara */
+.seccion--oscura .campo__error {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radio-md);
+  background-color: var(--color-superficie);
+}
+
+.seccion--oscura .campo:has(:user-invalid) label { color: var(--color-texto-inverso); }
+
+.check:has(.campo__error) { flex-wrap: wrap; }
+.check .campo__error { flex-basis: 100%; }
+
+/* =========================================================
+   12. ANIMACIONES
+   ========================================================= */
+/* Se anima "translate" (no "transform") para no pisar otros
+   transform del elemento, como la elevación del plan destacado. */
+@keyframes aparecer {
+  from { opacity: 0; translate: 0 var(--space-2); }
+  to   { opacity: 1; translate: none; }
+}
+
+@keyframes desplegar {
+  from { opacity: 0; translate: 0 calc(var(--space-3) * -1); }
+  to   { opacity: 1; translate: none; }
+}
+
+/* Entrada escalonada de las cards: aparecen una detrás de otra.
+   Función: guiar la vista en orden (01 → 02 → 03) y mostrar que son
+   un grupo de elementos del mismo tipo. */
+.ventaja,
+.galeria > li,
+.plan,
+.testimonio {
+  animation: aparecer var(--duracion-lenta) var(--curva-salida) both;
+}
+
+.ventaja:nth-child(2),
+.galeria > li:nth-child(2),
+.plan:nth-child(2),
+.testimonio:nth-child(2) { animation-delay: var(--escalon); }
+
+.ventaja:nth-child(3),
+.galeria > li:nth-child(3),
+.plan:nth-child(3) { animation-delay: calc(var(--escalon) * 2); }
+
+.galeria > li:nth-child(4) { animation-delay: calc(var(--escalon) * 3); }
+.galeria > li:nth-child(5) { animation-delay: calc(var(--escalon) * 4); }
+
+/* Donde el navegador lo permite, la entrada se dispara al llegar a la
+   sección haciendo scroll (y no al cargar, cuando aún no se ve). */
+@supports (animation-timeline: view()) {
+  .ventaja,
+  .galeria > li,
+  .plan,
+  .testimonio {
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+    animation-delay: 0s;
+  }
+
+  .ventaja:nth-child(2), .galeria > li:nth-child(2), .plan:nth-child(2), .testimonio:nth-child(2) { animation-range: entry 10% entry 70%; }
+  .ventaja:nth-child(3), .galeria > li:nth-child(3), .plan:nth-child(3) { animation-range: entry 20% entry 80%; }
+  .galeria > li:nth-child(4) { animation-range: entry 30% entry 90%; }
+  .galeria > li:nth-child(5) { animation-range: entry 40% entry 100%; }
+}
+
+/* =========================================================
+   13. MOVIMIENTO REDUCIDO
+   Si el usuario lo ha pedido en su sistema, se quitan las
+   animaciones y los desplazamientos; los cambios de color se
+   mantienen (no mueven nada y siguen indicando el estado).
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Las cards aparecen directamente, sin entrada */
+  .ventaja,
+  .galeria > li,
+  .plan,
+  .testimonio {
+    animation: none !important;
+  }
+
+  .boton:hover,
+  .boton:active,
+  .boton:hover span[aria-hidden="true"],
+  .coleccion-card:hover,
+  .coleccion-card:hover img,
+  .coleccion-card:active,
+  .indice__enlace:active,
+  .opcion:active,
+  .whatsapp:hover,
+  .whatsapp:active {
+    transform: none;
+  }
+}

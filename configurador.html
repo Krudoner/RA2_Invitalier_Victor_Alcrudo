@@ -61,7 +61,7 @@
       </ol>
     </nav>
 
-    <form class="configurador__form" id="form-configurador" action="#" method="post" novalidate>
+    <form class="configurador__form" id="form-configurador" action="#" method="post">
 
       <fieldset class="paso" id="paso-pack">
         <legend><span class="paso__num">Paso 1 de 7 · Pack</span> Elegid vuestro pack</legend>
@@ -298,10 +298,12 @@
           <div class="campo">
             <label class="text-sm font-medium text-texto" for="nombres">Nombre de la pareja <span aria-hidden="true">*</span></label>
             <input class="w-full min-h-tactil px-4 py-2 border border-solid border-borde-campo rounded-md bg-superficie text-texto text-base placeholder:text-placeholder focus:outline-none focus:border-foco focus:shadow-foco" id="nombres" name="nombres" type="text" required>
+            <p class="campo__error">Escribid vuestros nombres.</p>
           </div>
           <div class="campo">
             <label class="text-sm font-medium text-texto" for="email">Email <span aria-hidden="true">*</span></label>
             <input class="w-full min-h-tactil px-4 py-2 border border-solid border-borde-campo rounded-md bg-superficie text-texto text-base placeholder:text-placeholder focus:outline-none focus:border-foco focus:shadow-foco" id="email" name="email" type="email" autocomplete="email" required>
+            <p class="campo__error">Revisad el email: tiene que llevar @ y un dominio, como nombre@correo.com.</p>
           </div>
           <div class="campo">
             <label class="text-sm font-medium text-texto" for="telefono">Teléfono <span class="opcional">(opcional)</span></label>
@@ -310,6 +312,7 @@
           <div class="campo">
             <label class="text-sm font-medium text-texto" for="fecha">Fecha de la boda <span aria-hidden="true">*</span></label>
             <input class="w-full min-h-tactil px-4 py-2 border border-solid border-borde-campo rounded-md bg-superficie text-texto text-base placeholder:text-placeholder focus:outline-none focus:border-foco focus:shadow-foco" id="fecha" name="fecha" type="date" required>
+            <p class="campo__error">Indicad la fecha de la boda.</p>
           </div>
           <div class="campo campo--ancho">
             <label class="text-sm font-medium text-texto" for="lugar">Lugar</label>
@@ -318,6 +321,7 @@
           <div class="check campo--ancho">
             <input class="check__input shrink-0 w-5 h-5 m-0 accent-primario cursor-pointer focus-visible:outline-none focus-visible:shadow-foco" type="checkbox" id="privacidad" name="privacidad" required>
             <label class="cursor-pointer" for="privacidad">Acepto que Invitalier use estos datos para preparar mi pedido. <span aria-hidden="true">*</span></label>
+            <p class="campo__error">Necesitamos vuestro permiso para preparar el pedido.</p>
           </div>
         </div>
         <div class="paso__nav">

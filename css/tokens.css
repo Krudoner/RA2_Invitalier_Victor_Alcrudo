@@ -141,5 +141,9 @@
   --duracion-rapida: 150ms;
   --duracion-media:  250ms;
   --duracion-lenta:  400ms;
-  --curva-salida:    cubic-bezier(0.2, 0.7, 0.3, 1);
+  --curva-salida:    cubic-bezier(0.2, 0.7, 0.3, 1); /* arranca rápido y frena: responde al instante */
+  --escalon:         80ms;  /* retraso entre cards en la entrada escalonada */
+  --elevacion-hover: -0.25rem; /* cuánto sube una card al pasar el ratón */
+  --grosor-foco:     2px;
+  --separacion-foco: 3px;
 }
