@@ -55,9 +55,11 @@ Comparación entre `/mcp-export` y el código final.
 | 5 | Imágenes | `src="https://www.figma.com/api/mcp/asset/…"` | Son URLs temporales: al caducar, la web se queda sin imágenes | Imágenes descargadas a `/img` en `.webp` |
 | 6 | Color / contraste | Dorado `#c5a880` usado como texto sobre crema, y `#86693d` sobre fondo negro | Contraste de 2,2:1 y 2,7:1, por debajo del mínimo de 4,5:1 (WCAG AA) | Tokens separados: `--color-acento` (solo fondos) y `--color-acento-texto` / `--color-acento-texto-inverso` |
 | 7 | Formularios | Placeholder `#c4c4c4` | Contraste de 1,7:1: casi invisible | `--color-placeholder` = `#6e6e6e` (4,9:1) |
-| 8 | Layout | Unas 280 veces `absolute` y medidas fijas (`w-[115px]`, `left-[4px]`) | Se rompe en cualquier ancho distinto del frame | _(Fase 2)_ |
-| 9 | Semántica | Logo, botones y enlaces hechos con `<div>` y `<p>` | No se pueden usar con teclado ni con lector de pantalla | _(Fase 2)_ |
-| 10 | Responsive | Un componente distinto para desktop y otro para móvil | No hay adaptación entre medias: dos diseños fijos | _(Fase 3)_ |
+| 8 | Layout (`home-desktop.jsx`, `colecciones-desktop.jsx`) | Unas 280 veces `absolute` y medidas fijas (`w-[115px]`, `left-[4px]`, `w-[350px]`) | Se rompe en cualquier ancho distinto del frame de 1440 o 390 px | Grid con `grid-template-areas` para las secciones y Flexbox para los componentes. Los anchos salen del contenido y de `fr`, no de píxeles |
+| 9 | Semántica (`LogoModoOscuro`, `Boton`) | El logo es un `<div>` con un `<p>`, y el componente `Boton` es un `<div>` con un `<p>` dentro | No se pueden enfocar con Tab ni activar con Enter. Un lector de pantalla no los anuncia como enlace o botón | El logo es un `<a href="index.html">`, los botones que navegan son `<a class="boton">` y los que envían son `<button>` |
+| 10 | Jerarquía | Todos los títulos son `<p>` con `text-[36px]` | No hay estructura de títulos: un lector de pantalla no puede saltar entre secciones | Un solo `<h1>` por página, `<h2>` por sección y `<h3>` en las cards, sin saltos de nivel |
+| 11 | Configurador | 16 frames distintos (8 pasos × desktop/móvil), con las opciones hechas con `<div>` | Para hacerlo funcionar haría falta JavaScript y 8 páginas, y las opciones no son campos de formulario | Un solo `<form>` con un `<fieldset>` y un `<legend>` por paso, radios y checkboxes reales, y el precio del pedido actualizado con `:has()` sin JavaScript |
+| 12 | Responsive | Un componente distinto para desktop y otro para móvil | No hay adaptación entre medias: dos diseños fijos | _(Fase 3)_ |
 
 ---
 
@@ -139,10 +141,72 @@ Estos tres se reescriben en `styles.css`, en el apartado 5.
 ---
 
 ## 5. Arquitectura HTML y CSS
-_(Fase 2)_
+
+### Esquema de zonas
+Las tres páginas comparten la misma cabecera (`header` > `nav`) y el mismo pie (`footer`), y tienen un enlace oculto "Saltar al contenido" que aparece al recibir el foco.
+
+```
+index.html                     colecciones.html                configurador.html
+┌──────────────────────────┐   ┌──────────────────────────┐   ┌────────────────────┬────────┐
+│ header > nav             │   │ header > nav             │   │ header > nav                │
+├──────────────────────────┤   ├──────────────────────────┤   ├────────────────────┬────────┤
+│ main                     │   │ main                     │   │ main.configurador  │        │
+│  section.hero      (h1)  │   │  section intro     (h1)  │   │  header      (h1)  │ aside  │
+│  section#ventajas  (h2)  │   │   nav índice (5 enlaces) │   │  nav.pasos (ol)    │.pedido │
+│   article ×3       (h3)  │   │  section#clasica   (h2)  │   │  form              │ (h2)   │
+│  section#colecciones(h2) │   │  section#editorial (h2)  │   │   fieldset ×7      │        │
+│  section#test      (h2)  │   │  … ×5 colecciones        │   │   (legend)         │        │
+│  section#precios   (h2)  │   │  section#packs     (h2)  │   │                    │        │
+│   article ×3       (h3)  │   │   article ×3       (h3)  │   │                    │        │
+│  section#testimonios(h2) │   │  section incluido  (h2)  │   │                    │        │
+│   figure>blockquote      │   │   aside            (h3)  │   │                    │        │
+│  section#preguntas (h2)  │   │  section cierre    (h2)  │   │                    │        │
+│   details ×6             │   │                          │   │                    │        │
+│  section#contacto  (h2)  │   │                          │   │                    │        │
+│   form + aside     (h3)  │   │                          │   │                    │        │
+├──────────────────────────┤   ├──────────────────────────┤   ├────────────────────┴────────┤
+│ footer                   │   │ footer                   │   │ footer                      │
+└──────────────────────────┘   └──────────────────────────┘   └─────────────────────────────┘
+```
+
+Criterios que he seguido:
+- **`section`** para cada bloque temático con su título, y **`article`** para lo que tiene sentido por sí solo fuera de la página: cada ventaja, cada plan de precio.
+- **`figure` + `blockquote` + `figcaption`** para los testimonios: la cita y quién la dice.
+- **`details` / `summary`** para las preguntas frecuentes. Se abren y cierran con teclado sin escribir JavaScript.
+- **`fieldset` + `legend`** para cada paso del configurador. El lector de pantalla anuncia el paso al entrar en cualquiera de sus campos.
+- **`dl`** para las líneas del pedido (concepto → valor).
+
+### Organización de los archivos
+- `css/tokens.css`: solo custom properties.
+- `css/styles.css`, por bloques numerados: 1. fuentes · 2. base · 3. utilidades de layout · 4. componentes · 5. ajustes de Bootstrap · 6. Home · 7. escritorio de la Home · 8. Colecciones · 9. Configurador. Cada página lleva su `@media` al final de su bloque, para tener juntas las reglas de un mismo componente.
+
+### Convención de nombres
+Uso un BEM sencillo en castellano: bloque (`.plan`), elemento (`.plan__precio`) y modificador (`.plan--destacado`). Los nombres describen qué es la pieza, no cómo se ve: `.boton--primario`, no `.boton-negro`.
+
+### Uso de Bootstrap
+| Qué uso | Por qué |
+|---|---|
+| `collapse` + `bootstrap.bundle.js` | Abrir y cerrar el menú móvil, con `aria-expanded` gestionado automáticamente. Así no escribo JavaScript propio |
+| `form-control`, `form-select`, `form-label` | Estilo base coherente de los campos en todos los navegadores (`date`, `select`…) |
+| `form-check`, `form-switch` | Checkboxes, radios e interruptores accesibles, con el foco y el estado ya resueltos |
+
+**No uso** su rejilla (`row`/`col`), ni `.container`, ni `.btn`, ni `.card`. El layout y los componentes son míos, como pide la práctica. Bootstrap está tematizado con mis tokens (ver el apartado 4).
 
 ## 6. Decisiones de layout
-_(Fase 2)_
+
+| Dónde | Herramienta | Por qué |
+|---|---|---|
+| Hero (Home) | **Grid** con áreas `intro / moviles / garantias` | Es bidimensional: en escritorio los móviles ocupan dos filas a la derecha mientras el texto y las garantías se apilan a la izquierda |
+| Contacto (Home) | **Grid** con áreas `intro / form / directo` | El bloque de contacto directo ocupa toda la altura a la derecha |
+| Cada colección (Colecciones) | **Grid** con áreas `titulo / moviles / detalle`, alternando lado con `.coleccion--invertida` | Recrea el zigzag de Figma sin duplicar HTML: solo cambian las áreas |
+| Configurador (página entera) | **Grid** con áreas `cabecera / pasos / form / pedido` | El pedido es una columna que ocupa todas las filas. Es el caso más claro de layout en dos dimensiones |
+| Tarjeta de pack | **Grid** con áreas | La nota "Cómo funciona" se coloca a la derecha ocupando cuatro filas |
+| Galería de colecciones (Home) e índice (Colecciones) | **Grid** `repeat(auto-fit, minmax(min(100%, 9rem), 1fr))` | El número de columnas se adapta solo al ancho, sin media queries. `min(100%, …)` evita el desbordamiento en pantallas muy estrechas |
+| Ventajas, precios, testimonios | **Grid** de columnas iguales | Las tarjetas tienen que medir lo mismo y alinearse en filas |
+| Cabecera, nav, botones, eyebrow, listas, campos de formulario, pie | **Flexbox** | Son disposiciones en una sola dimensión (una fila o una columna) |
+| Abanico de móviles | **Flexbox** + `margin` negativo y `rotate` | Tres elementos en fila que se solapan. Antes eran `position: absolute` con coordenadas fijas |
+
+La regla que he seguido: si el elemento se organiza en filas **y** columnas a la vez, uso Grid. Si solo va en una dirección, Flexbox.
 
 ## 7. Decisiones responsive
 _(Fase 3)_
@@ -157,6 +221,12 @@ _(Fase 4)_
 - Escala tipográfica reducida de 20 a 9 tamaños, y mínimo de 12 px.
 - Nuevo color de error y nuevo borde de campos, por accesibilidad.
 - Texto dorado oscurecido donde el contraste no llegaba.
+- **Pestañas de colecciones de la Home → galería de 5 tarjetas.** Las pestañas necesitaban JavaScript y escondían 4 de las 5 colecciones. La galería las muestra todas y enlaza a su sección en Colecciones.
+- **Test de estilo:** de 3 preguntas a una, con enlaces directos a la colección recomendada. Funciona sin JavaScript.
+- **Configurador:** de 8 pantallas a un solo formulario con 7 bloques y una navegación por pasos que los enlaza. El resumen del pedido acompaña siempre a la derecha.
+- **Selector ES/EN eliminado.** La web no tiene versión en inglés, así que el botón no haría nada.
+- **Botones "Ver demo en vivo" eliminados.** Todavía no existen las demos, y un enlace a `#` confunde al usuario.
+- **Placeholders con datos de ejemplo eliminados** en el configurador ("Lucía y Martín"). Parecían campos ya rellenados.
 
 ## 11. Autocrítica
 _(Al final)_
