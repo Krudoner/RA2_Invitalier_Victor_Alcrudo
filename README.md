@@ -1,0 +1,162 @@
+# Invitalier — Memoria de diseño (RA2)
+
+**Autor:** Victor Alcrudo
+**Web publicada:** https://krudoner.github.io/RA2_Invitalier_Victor_Alcrudo/
+**Figma:** _(pegar enlace al archivo)_
+**Exportación original del MCP:** [`/mcp-export`](mcp-export/), sin modificar desde el primer commit.
+
+### Cómo verlo en local
+No hace falta instalar nada ni compilar. Basta con abrir `index.html` en el navegador o usar la extensión *Live Server* de VS Code. Bootstrap se carga desde su CDN.
+
+### Estructura del repositorio
+```
+index.html            Home
+colecciones.html      Catálogo de colecciones
+configurador.html     Formulario para configurar la invitación
+css/tokens.css        Solo custom properties (sistema de diseño)
+css/styles.css        Fuentes, base, componentes y layout
+js/                   Solo el menú móvil, si hace falta
+img/  fonts/          Recursos locales
+mcp-export/           Salida original del Figma MCP (no se toca)
+docs/captures/        Imágenes de esta memoria
+docs/referencia-ia/   Versiones HTML intermedias generadas con Gemini
+```
+
+---
+
+## 1. Usuario y contexto
+_(Revisar y completar.)_ Invitalier vende invitaciones de boda digitales. Los usuarios son parejas que preparan su boda. La mayoría llega desde el **móvil**, a menudo desde un enlace compartido o una red social, y en ratos cortos. Lo primero que necesitan encontrar es:
+1. Qué es el producto y cuánto cuesta.
+2. Las colecciones, para ver si el estilo les encaja.
+3. Un camino claro para empezar: el configurador.
+
+---
+
+## 2. Uso de herramientas de IA
+| Paso | Herramienta | Qué hizo | Qué se aprovechó |
+|---|---|---|---|
+| 1 | **Claude + Figma MCP** | Leyó los frames de Figma y generó componentes **React + Tailwind** (`.jsx`), uno por frame y tamaño. | Guardado sin tocar en `/mcp-export`. Es la base del informe de revisión. |
+| 2 | **Gemini** | Convirtió esos `.jsx` en dos páginas HTML, todavía con Tailwind por CDN. | Guardadas en `docs/referencia-ia/` como referencia de contenido y estructura. **No forman parte de la web final.** |
+| 3 | **Claude** | Apoyo para extraer los valores reales del diseño (tamaños, espaciados, colores), comprobar el contraste y revisar el código. | Los tokens y las correcciones se documentan en esta memoria. |
+
+La web final está escrita a mano en HTML y CSS sin Tailwind, porque la práctica pide no usar frameworks ni procesos de compilación.
+
+---
+
+## 3. Informe de revisión del código del MCP
+Comparación entre `/mcp-export` y el código final.
+
+| # | Dónde | Qué generó el MCP | Consecuencia para el usuario | Cómo se ha corregido y por qué |
+|---|---|---|---|---|
+| 1 | Todos los `.jsx` | Componentes **React + Tailwind**, que necesitan compilación | No funciona en GitHub Pages como web estática | Reescrito en HTML + CSS propio, que es lo que pide la práctica |
+| 2 | Todos los `.jsx` | Colores escritos en cada clase: `text-[color:var(--texto-principal-\/-negro-carbón,#2d2d2d)]`, más de 1.200 veces | Cambiar un color obliga a tocar cientos de líneas, y es fácil dejar inconsistencias | Tokens por rol en `tokens.css` (`--color-texto`, `--color-acento`…) |
+| 3 | Tipografía | **20 tamaños distintos** (10, 11, 12, 13, 14, 15, 16, 18, 20, 22…) | Jerarquía visual poco clara. Los textos de 10–11 px se leen mal en móvil | Escala de 9 pasos `--text-xs`…`--text-5xl`, con mínimo de 12 px |
+| 4 | Espaciado | Valores sueltos: `gap-[9px]`, `p-[15.13px]`, `gap-[41px]`, `py-[185px]`… | Ritmo vertical irregular | Escala `--space-1`…`--space-11` en base 4 px, en `rem` |
+| 5 | Imágenes | `src="https://www.figma.com/api/mcp/asset/…"` | Son URLs temporales: al caducar, la web se queda sin imágenes | Imágenes descargadas a `/img` en `.webp` |
+| 6 | Color / contraste | Dorado `#c5a880` usado como texto sobre crema, y `#86693d` sobre fondo negro | Contraste de 2,2:1 y 2,7:1, por debajo del mínimo de 4,5:1 (WCAG AA) | Tokens separados: `--color-acento` (solo fondos) y `--color-acento-texto` / `--color-acento-texto-inverso` |
+| 7 | Formularios | Placeholder `#c4c4c4` | Contraste de 1,7:1: casi invisible | `--color-placeholder` = `#6e6e6e` (4,9:1) |
+| 8 | Layout | Unas 280 veces `absolute` y medidas fijas (`w-[115px]`, `left-[4px]`) | Se rompe en cualquier ancho distinto del frame | _(Fase 2)_ |
+| 9 | Semántica | Logo, botones y enlaces hechos con `<div>` y `<p>` | No se pueden usar con teclado ni con lector de pantalla | _(Fase 2)_ |
+| 10 | Responsive | Un componente distinto para desktop y otro para móvil | No hay adaptación entre medias: dos diseños fijos | _(Fase 3)_ |
+
+---
+
+## 4. Sistema de diseño
+Los tokens están en `css/tokens.css`. Cada color tiene dos capas:
+- **Paleta** (`--paleta-*`): el valor, que corresponde a la variable de Figma.
+- **Rol** (`--color-*`): lo que usa el CSS.
+
+Si un color cambia, se toca una sola línea, y el nombre del rol sigue teniendo sentido.
+
+### Color
+| Token (rol) | Valor | Variable de Figma | Uso | Contraste |
+|---|---|---|---|---|
+| `--color-fondo` | `#fdfaf6` | Fondo principal / Crema claro | Fondo de página | — |
+| `--color-fondo-alt` | `#f8f4ee` | Fondo secciones / Crema medio | Secciones alternas | — |
+| `--color-superficie` | `#ffffff` | Blanco puro | Cards, campos | — |
+| `--color-superficie-alt` | `#f0e8d8` | Fondo tarjetas / Crema oscuro | Cards destacadas | — |
+| `--color-fondo-oscuro` | `#2d2d2d` | Negro carbón | Sección "Test de estilo", pie | — |
+| `--color-texto` | `#2d2d2d` | Texto principal / Negro carbón | Títulos, texto fuerte | 13,2:1 |
+| `--color-texto-titulos` | `#3d3d3d` | Texto títulos / Carbón oscuro | Subtítulos | 10,4:1 |
+| `--color-texto-cuerpo` | `#5a5a5a` | Texto cuerpo / Carbón medio | Párrafos | 6,6:1 |
+| `--color-texto-suave` | `#6e6e6e` | Texto secundario / Gris oscuro | Etiquetas, notas | 4,9:1 |
+| `--color-texto-inverso` | `#f8f4ee` | Crema medio | Texto sobre oscuro | 12,6:1 |
+| `--color-primario` | `#2d2d2d` | Negro carbón | Botón principal | — |
+| `--color-acento` | `#c5a880` | Acento dorado / Oro base | **Solo** fondos, líneas y botón dorado | 2,2:1 (no apto para texto) |
+| `--color-acento-texto` | `#86693d` | Dorado oscuro / Logo y acentos | Texto dorado sobre claro | 4,9:1 |
+| `--color-acento-texto-inverso` | `#d9c4a2` | Dorado claro / Hover y fondos | Texto dorado sobre oscuro | 8,1:1 |
+| `--color-secundario` | `#4a5d4e` | Verde salvia / Base | Detalles, éxito | 6,8:1 |
+| `--color-borde` | `#a8a8a8` | Bordes y líneas / Gris medio | Separadores decorativos | — |
+| `--color-borde-campo` | `#8a8a8a` | _(nuevo)_ | Borde de inputs | 3,4:1 (mínimo 3:1 para controles) |
+| `--color-error` | `#9b2c2c` | _(nuevo, no existía en Figma)_ | Mensajes y campos con error | 7,2:1 |
+
+**Cómo se ha comprobado el contraste:** con la fórmula de luminancia relativa de las WCAG 2.1, calculada para cada pareja texto/fondo y verificada con el inspector de contraste de Chrome DevTools. Los valores son sobre `#fdfaf6`, salvo el texto inverso (sobre `#2d2d2d`).
+
+### Tipografía
+Fuentes: **Playfair Display** (títulos) y **Montserrat** (cuerpo e interfaz), servidas en local desde `/fonts` en `.woff2`.
+
+| Token | rem | px | Uso | Tamaños de Figma que agrupa |
+|---|---|---|---|---|
+| `--text-xs` | 0.75 | 12 | Eyebrows, etiquetas | 10, 11, 12 |
+| `--text-sm` | 0.875 | 14 | Botones, texto secundario | 13, 14 |
+| `--text-base` | 1 | 16 | Cuerpo | 15, 16 |
+| `--text-lg` | 1.25 | 20 | Subtítulos | 18, 20 |
+| `--text-xl` | 1.5 | 24 | h3 | 22, 24 |
+| `--text-2xl` | 1.75 | 28 | h2 en móvil, logo | 26, 28 |
+| `--text-3xl` | 2.25 | 36 | h1 en móvil, cifras | 32, 36 |
+| `--text-4xl` | 3 | 48 | h1 en tablet | 40, 48 |
+| `--text-5xl` | 4 | 64 | h1 en escritorio | 52, 64 |
+
+Interlineados: `--leading-tight` 1.1 (titulares), `--leading-snug` 1.25 (h2/h3), `--leading-normal` 1.5 (interfaz), `--leading-relaxed` 1.62 (párrafos). Son los cuatro que más usa el diseño.
+
+### Espaciado
+**Base 4 px.** En el diseño, los valores más usados son 8, 12, 16, 20 y 24. Con base 8 se perderían el 12 y el 20, que se usan más de 300 veces dentro de los componentes. Los valores fuera de escala (6, 10, 14, 28…) se redondean al paso más cercano. Se usa `rem` en lugar de `px` para que el espaciado crezca si el usuario aumenta el tamaño de letra del navegador.
+
+| Token | rem | px |
+|---|---|---|
+| `--space-1` | 0.25 | 4 |
+| `--space-2` | 0.5 | 8 |
+| `--space-3` | 0.75 | 12 |
+| `--space-4` | 1 | 16 |
+| `--space-5` | 1.25 | 20 |
+| `--space-6` | 1.5 | 24 |
+| `--space-7` | 2 | 32 |
+| `--space-8` | 3 | 48 |
+| `--space-9` | 4 | 64 |
+| `--space-10` | 5 | 80 |
+| `--space-11` | 6 | 96 |
+
+### Bootstrap tematizado
+Bootstrap 5.3 se enlaza desde CDN **antes** de `tokens.css`. Así, las variables `--bs-*` que redefinimos ganan por orden de carga. Se redefinen el color primario, el texto, el fondo, la tipografía, los radios y los colores de validación.
+
+Algunos componentes no cambian solo con `--bs-primary`, porque Bootstrap compila su color dentro del propio componente:
+- `.btn-primary` usa sus propias variables `--bs-btn-*`.
+- El foco de `.form-control` lleva un `box-shadow` azul fijo.
+- `.form-check-input:checked` lleva el fondo azul compilado.
+
+Estos tres se reescriben en `styles.css`, en el apartado 5.
+
+---
+
+## 5. Arquitectura HTML y CSS
+_(Fase 2)_
+
+## 6. Decisiones de layout
+_(Fase 2)_
+
+## 7. Decisiones responsive
+_(Fase 3)_
+
+## 8. Estados e interacción
+_(Fase 4)_
+
+## 9. Accesibilidad
+_(Fase 4)_
+
+## 10. Cambios respecto a Figma
+- Escala tipográfica reducida de 20 a 9 tamaños, y mínimo de 12 px.
+- Nuevo color de error y nuevo borde de campos, por accesibilidad.
+- Texto dorado oscurecido donde el contraste no llegaba.
+
+## 11. Autocrítica
+_(Al final)_
