@@ -921,3 +921,216 @@ a {
 
   .pie__copy { margin-left: auto; }
 }
+
+/* =========================================================
+   8. COLECCIONES
+   ========================================================= */
+.encabezado--sin-margen { margin-bottom: 0; }
+
+.datos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-texto-suave);
+  font-size: var(--text-sm);
+}
+
+.datos li + li::before {
+  content: "·";
+  margin-right: var(--space-5);
+  color: var(--color-acento-texto);
+}
+
+/* Índice: misma técnica auto-fit que la galería de la Home */
+.indice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-suave);
+  list-style: none;
+}
+
+.indice__enlace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: var(--area-tactil);
+  padding: var(--space-3);
+  border-radius: var(--radio-md);
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.indice__num {
+  color: var(--color-acento-texto);
+  font-size: var(--text-xs);
+}
+
+.indice__nombre {
+  font-family: var(--font-titulo);
+  font-size: var(--text-lg);
+  font-weight: var(--peso-semibold);
+}
+
+.indice__lema {
+  color: var(--color-texto-suave);
+  font-size: var(--text-xs);
+}
+
+/* Cada colección: Grid con tres áreas (título, móviles, detalle) */
+.coleccion__grid {
+  display: grid;
+  grid-template-areas:
+    "titulo"
+    "moviles"
+    "detalle";
+  gap: var(--space-6);
+}
+
+.coleccion__titulo  { grid-area: titulo; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2) var(--space-4); }
+.coleccion__moviles { grid-area: moviles; }
+.coleccion__detalle { grid-area: detalle; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+
+.coleccion__num {
+  color: var(--color-acento);
+  font-family: var(--font-titulo);
+  font-size: var(--text-5xl);
+  line-height: 1;
+}
+
+.coleccion__lema {
+  flex-basis: 100%;
+  color: var(--color-acento-texto);
+  font-size: var(--text-base);
+  font-weight: var(--peso-medium);
+}
+
+.coleccion__listas {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.coleccion__detalle h3 {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-cuerpo);
+  font-size: var(--text-sm);
+  font-weight: var(--peso-semibold);
+}
+
+.lista-flecha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.lista-flecha li::before {
+  content: "→ ";
+  color: var(--color-acento-texto);
+}
+
+.paletas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paletas li {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-borde-suave);
+  border-radius: var(--radio-pill);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: var(--text-xs);
+}
+
+/* Packs sobre fondo oscuro */
+.planes--oscuro .plan {
+  border-color: rgb(255 255 255 / 0.1);
+  background-color: rgb(255 255 255 / 0.05);
+  color: var(--color-texto-inverso);
+}
+
+.planes--oscuro .plan h3,
+.planes--oscuro .plan__precio,
+.planes--oscuro .plan__precio small,
+.planes--oscuro .lista-check li::before { color: var(--color-texto-inverso); }
+
+.planes--oscuro .boton--secundario {
+  border-color: var(--color-texto-inverso);
+  color: var(--color-texto-inverso);
+}
+
+.planes--oscuro .plan--destacado {
+  background-color: var(--paleta-tostado);
+}
+
+/* Incluido + aviso */
+.incluido {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.incluido__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.lista-check--columnas {
+  display: grid;
+  gap: var(--space-3) var(--space-7);
+}
+
+.aviso {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radio-lg);
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-elevada);
+}
+
+@media (min-width: 64em) {
+  /* Móviles a un lado; título y detalle apilados al otro */
+  .coleccion__grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "moviles titulo"
+      "moviles detalle";
+    align-items: center;
+    column-gap: var(--space-10);
+  }
+
+  /* Las colecciones pares invierten el lado de los móviles (como en Figma) */
+  .coleccion--invertida .coleccion__grid {
+    grid-template-areas:
+      "titulo  moviles"
+      "detalle moviles";
+  }
+
+  .coleccion__listas { grid-template-columns: 1fr 1fr; }
+
+  .incluido {
+    grid-template-columns: 2fr 1fr;
+    align-items: center;
+  }
+
+  .lista-check--columnas { grid-template-columns: 1fr 1fr; }
+}
