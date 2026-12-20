@@ -3,7 +3,6 @@
    Solo custom properties. Cada token se nombra por su ROL,
    no por su color: si mañana el dorado pasa a ser verde,
    --color-acento sigue teniendo sentido.
-   Se carga DESPUÉS de Bootstrap para que nuestros valores ganen.
    ========================================================= */
 
 :root {
@@ -55,6 +54,7 @@
   --color-borde-campo:      var(--paleta-gris-campo);    /* inputs: mínimo 3:1 */
   --color-placeholder:      var(--paleta-gris-oscuro);   /* Figma usaba #c4c4c4 (1,7:1) */
   --color-foco:             var(--paleta-oro-oscuro);
+  --anillo-foco:            0 0 0 var(--space-1) rgb(134 105 61 / 0.35);
   --color-error:            var(--paleta-rojo);
   --color-exito:            var(--paleta-salvia);
 
@@ -134,28 +134,4 @@
   --duracion-media:  250ms;
   --duracion-lenta:  400ms;
   --curva-salida:    cubic-bezier(0.2, 0.7, 0.3, 1);
-
-  /* ---------- BOOTSTRAP TEMATIZADO ---------- */
-  /* Bootstrap lee estas variables en tiempo de ejecución. */
-  --bs-body-bg:          var(--color-fondo);
-  --bs-body-color:       var(--color-texto-cuerpo);
-  --bs-body-font-family: var(--font-cuerpo);
-  --bs-body-font-size:   var(--text-base);
-  --bs-body-line-height: var(--leading-normal);
-  --bs-heading-color:    var(--color-texto);
-  --bs-primary:          var(--color-primario);
-  --bs-primary-rgb:      45, 45, 45;
-  --bs-secondary:        var(--color-secundario);
-  --bs-link-color:       var(--color-acento-texto);
-  --bs-link-color-rgb:   134, 105, 61;
-  --bs-link-hover-color: var(--color-texto);
-  --bs-border-color:     var(--color-borde-campo);
-  --bs-border-radius:    var(--radio-md);
-  --bs-border-radius-lg: var(--radio-lg);
-  --bs-border-radius-pill: var(--radio-pill);
-  --bs-focus-ring-color: rgb(134 105 61 / 0.35);
-  --bs-form-invalid-color:        var(--color-error);
-  --bs-form-invalid-border-color: var(--color-error);
-  --bs-form-valid-color:          var(--color-exito);
-  --bs-form-valid-border-color:   var(--color-exito);
 }
