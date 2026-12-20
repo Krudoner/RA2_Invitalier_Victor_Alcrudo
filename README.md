@@ -294,12 +294,92 @@ En móvil se llega desde un enlace, con una mano y con poco tiempo (apartado 1).
 ---
 
 ## 8. Estados e interacción
-_(Fase 4)_
+
+### Qué había en Figma
+El componente `Botón` de Figma tenía variantes de **tipo** (Primario, Secundario, Dorado) y de **icono**, pero **ninguna de estado**. En el prototipo solo había clics y una animación de los móviles. Lo que sí dejé definido fue la variable **"Dorado claro / Hover y fondos"** (`#d9c4a2`), y es la que uso para el hover del botón dorado. Las variantes de estado en Figma: _(ver la nota al final de este apartado)_.
+
+### Estados programados
+Ningún estado depende **solo del color**: siempre cambia también la forma, el borde o la posición.
+
+| Componente | Hover | Focus (`:focus-visible`) | Active | Disabled / Error |
+|---|---|---|---|---|
+| **Botón** (primario, secundario, dorado) | Sube 2 px, sombra suave, color más claro. La flecha avanza 4 px | Anillo dorado de 2 px con separación de 3 px (claro sobre fondo oscuro) | Se hunde (`scale(0.97)`) y pierde la sombra | `:disabled`: borde discontinuo, texto gris, cursor `not-allowed` |
+| **Enlace de la navbar** | Color dorado y subrayado que crece desde la izquierda | Anillo de foco | Vuelve al color del texto | La página actual (`aria-current="page"`) lleva el subrayado fijo |
+| **Card enlace** (galería de colecciones, índice, opciones del test) | Sube 4 px, sombra más grande, la imagen hace un zoom del 3 % y el nombre se vuelve dorado | Anillo de foco alrededor de toda la card | `scale(0.98)` | — |
+| **Tarjeta de pack / chip** del configurador | Borde dorado claro | El anillo rodea **toda la tarjeta**, no solo la casilla pequeña (`:has(:focus-visible)`) | — | Elegido: borde dorado doble + fondo crema (`:has(:checked)`) |
+| **Campo de formulario** | Borde más oscuro | Borde dorado + anillo (Tailwind `focus:`) | — | **Error** (`:user-invalid`): borde rojo **más grueso**, etiqueta en rojo, mensaje con **icono "!"** y texto que explica cómo arreglarlo |
+| **Selector de idioma** | — | Anillo de foco en ES | — | **EN `:disabled`**: borde discontinuo + cursor + "Próximamente" |
+| **Pregunta frecuente** | Borde dorado | Anillo de foco | — | Abierta: el **+** gira 45° y se convierte en **×** |
+
+Las **cards que no son enlace** (ventajas, planes, testimonios) no reaccionan al ratón a propósito: si se movieran, parecería que se pueden pulsar.
+
+**`:user-invalid` en lugar de `:invalid`.** Con `:invalid`, el formulario aparecería lleno de errores nada más cargar la página, antes de que el usuario haya escrito nada. `:user-invalid` espera a que el usuario toque el campo o intente enviar. Además he quitado `novalidate` de los formularios: así el navegador bloquea el envío y lleva el foco al primer campo con error.
+
+### Movimiento
+Cada animación tiene una función. Si la única razón era que "queda bien", la he quitado.
+
+| Animación | Duración | Curva | Función |
+|---|---|---|---|
+| Cambios de estado (color, borde, sombra) | 150 ms (`--duracion-rapida`) | `--curva-salida` `cubic-bezier(0.2, 0.7, 0.3, 1)`: arranca rápido y frena | Confirmar al instante que el elemento ha reaccionado, sin hacer esperar |
+| Elevación de botones y cards | 150–250 ms | `--curva-salida` | Decir "esto se puede pulsar" antes de hacer clic |
+| Entrada escalonada de las cards (`@keyframes aparecer`) | 400 ms (`--duracion-lenta`) + 80 ms entre cada card (`--escalon`) | `--curva-salida` | Guiar la vista en orden (01 → 02 → 03) y mostrar que forman un grupo. Donde el navegador lo soporta (`animation-timeline: view()`), se dispara **al llegar a la sección haciendo scroll** y no al cargar, cuando aún no se ve |
+| Apertura del menú móvil (`@keyframes desplegar`) | 250 ms (`--duracion-media`) | `--curva-salida` | El menú baja desde la cabecera: indica de dónde sale |
+| ☰ → × en el botón del menú | 250 ms | `--curva-salida` | El mismo botón que abre es el que cierra |
+| + → × en las preguntas | 250 ms | `--curva-salida` | Indicar que la pregunta está abierta y cómo cerrarla |
+| Mensaje de error | 150 ms | `--curva-salida` | Que el error aparezca sin "saltar" de golpe |
+
+En las animaciones de entrada animo la propiedad `translate` y no `transform`. En la primera versión, al terminar la animación, el plan destacado perdía su elevación (`transform: translateY(-1rem)`), porque los dos usaban `transform`.
+
+**No implementada a propósito:** la animación de Figma que va cambiando los 3 móviles del hero cada pocos segundos (Estado 1 → 2 → 3). Un movimiento automático e infinito necesita un botón para pausarlo (criterio WCAG 2.2.2), y eso requiere JavaScript, que la práctica limita al menú.
+
+### `prefers-reduced-motion`
+Si el usuario ha activado "reducir movimiento" en su sistema:
+- Las animaciones duran 0,01 ms.
+- Las cards aparecen directamente, sin entrada.
+- Se quitan todos los desplazamientos (elevaciones, zoom, flecha).
+- **Se mantienen los cambios de color.** No mueven nada y siguen indicando el estado.
+
+Para probarlo:
+- **Windows:** Configuración → Accesibilidad → Efectos visuales → Efectos de animación (desactivado).
+- **Chrome DevTools:** Ctrl+Shift+P → "Emulate CSS prefers-reduced-motion".
+
+> **Variantes en Figma:** _(pendiente: añadir en el componente `Botón`, el enlace de la navbar, la card y el campo las variantes Default / Hover / Focus / Active / Disabled, y Error en el campo)._
 
 ---
 
 ## 9. Accesibilidad
-_(Fase 4)_
+
+### Teclado
+He recorrido las tres páginas **solo con el teclado**:
+- **Orden lógico:** saltar al contenido → logo → menú → contenido → pie.
+- **Siempre se ve el foco:** regla global `:focus-visible` con un anillo de 2 px. Usa el dorado oscuro sobre fondo claro y el dorado claro sobre fondo oscuro, para que contraste en los dos.
+- **"Saltar al contenido":** es el primer elemento de cada página. Está oculto y aparece al recibir el foco.
+- **Menú móvil:** se abre con Enter o Espacio y se cierra con Escape, que además devuelve el foco al botón. `aria-expanded` cambia de `false` a `true`.
+- **Configurador:** el Tab solo pasa por el paso visible, porque los pasos ocultos tienen `visibility: hidden`. Las tarjetas de pack se eligen con las flechas, como cualquier grupo de radios.
+- **Preguntas frecuentes:** son `<details>` y se abren con Enter sin JavaScript.
+
+Todos los elementos interactivos son **elementos interactivos de HTML** (`<a>`, `<button>`, `<input>`, `<summary>`). En el MCP eran `<div>`, que no reciben el foco.
+
+### Formularios
+- Cada campo tiene su `<label for="…">`. Los obligatorios llevan `required` y un `*`; los opcionales, "(opcional)".
+- Los errores se muestran **con texto + icono + borde más grueso + etiqueta en rojo**, no solo con color. El texto dice cómo arreglarlo ("tiene que llevar @ y un dominio, como nombre@correo.com"), no solo "campo no válido".
+- Sobre el fondo oscuro del contacto, el mensaje va dentro de una etiqueta clara, porque el rojo sobre negro no se leía.
+- Al intentar enviar, el navegador lleva el foco al primer campo con error y lo anuncia con su mensaje nativo.
+- Los campos tienen 16 px de letra, para que iOS no haga zoom al tocarlos, y 44 px de alto.
+
+### Textos alternativos
+- **Capturas de invitaciones dentro de los móviles:** describen colección y paleta ("Invitación de la colección Nocturna, paleta Borgoña").
+- **Imágenes de la galería de colecciones:** `alt=""`. El nombre de la colección ya es el texto del enlace; repetirlo en el `alt` haría que el lector lo dijera dos veces.
+- **Icono de WhatsApp (SVG):** `aria-hidden="true"`, y el enlace lleva `aria-label="Escribidnos por WhatsApp"`.
+- **Flechas "→" de los botones:** `aria-hidden="true"`, para que no se lea "flecha a la derecha".
+
+### Contraste
+Todas las parejas texto/fondo pasan **WCAG AA** (4,5:1 en texto normal). Los valores están en la tabla de color del apartado 4, y para conseguirlo creé tokens separados para el dorado de texto y el de fondo. Los bordes de los campos tienen 3,4:1 (el mínimo para controles es 3:1).
+
+### Otros
+- `lang="es"` en cada página, y `lang="en"` en el botón EN.
+- `aria-current="page"` en el enlace de la página actual.
+- EN desactivado con `aria-describedby="idioma-pronto"`: el lector dice "EN, desactivado, Próximamente".
 
 ---
 
@@ -311,6 +391,7 @@ _(Fase 4)_
 - **Test de estilo:** de 3 preguntas a una, con enlaces directos a la colección recomendada. Funciona sin JavaScript.
 - **Configurador:** 7 pasos en vez de 8. El paso "Resumen" de Figma ya está siempre a la vista en la columna "Vuestro pedido" (o en la barra inferior, en móvil). Los pasos se recorren uno a uno como en Figma, con "Continuar" y "Atrás".
 - **Total del pedido calculado:** en Figma el total estaba escrito (`119 €`). Aquí suma los extras, los idiomas y las secciones de más.
+- **Animación automática de los móviles del hero (Estado 1 → 2 → 3) no implementada:** necesitaría un botón de pausa (WCAG 2.2.2), y eso requiere JavaScript.
 - **Selector ES/EN: EN desactivado y marcado como "Próximamente".** La web todavía no tiene versión en inglés. En lugar de quitar el selector de Figma o dejar un botón que no hace nada, EN es un `<button disabled>` real, con borde discontinuo, cursor "no permitido" y el texto "Próximamente" asociado con `aria-describedby`, para que el lector de pantalla también lo anuncie.
 - **Botones "Ver demo en vivo" eliminados.** Todavía no existen las demos, y un enlace a `#` confunde al usuario.
 - **Placeholders con datos de ejemplo eliminados** en el configurador ("Lucía y Martín"). Parecían campos ya rellenados.
