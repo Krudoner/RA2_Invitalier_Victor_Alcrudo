@@ -70,8 +70,8 @@ Comparación entre `/mcp-export` y el código final.
 | 8 | Layout (`home-desktop.jsx`, `colecciones-desktop.jsx`) | Unas 280 veces `absolute` y medidas fijas (`w-[115px]`, `left-[4px]`, `w-[350px]`) | Se rompe en cualquier ancho distinto del frame de 1440 o 390 px | Grid con `grid-template-areas` para las secciones y Flexbox para los componentes. Los anchos salen del contenido y de `fr`, no de píxeles |
 | 9 | Semántica (`LogoModoOscuro`, `Boton`) | El logo es un `<div>` con un `<p>`, y el componente `Boton` es un `<div>` con un `<p>` dentro | No se pueden enfocar con Tab ni activar con Enter. Un lector de pantalla no los anuncia como enlace o botón | El logo es un `<a href="index.html">`, los botones que navegan son `<a class="boton">` y los que envían son `<button>` |
 | 10 | Jerarquía | Todos los títulos son `<p>` con `text-[36px]` | No hay estructura de títulos: un lector de pantalla no puede saltar entre secciones | Un solo `<h1>` por página, `<h2>` por sección y `<h3>` en las cards, sin saltos de nivel |
-| 11 | Configurador | 16 frames distintos (8 pasos × desktop/móvil), con las opciones hechas con `<div>` | Para hacerlo funcionar haría falta JavaScript y 8 páginas, y las opciones no son campos de formulario | Un solo `<form>` con un `<fieldset>` y un `<legend>` por paso, radios y checkboxes reales, y el precio del pedido actualizado con `:has()` sin JavaScript |
-| 12 | Responsive | Un componente distinto para desktop y otro para móvil | No hay adaptación entre medias: dos diseños fijos | _(Fase 3)_ |
+| 11 | Configurador | 16 frames distintos (8 pasos × desktop/móvil), con las opciones hechas con `<div>` y el total escrito a mano (`119 €`) | No se puede rellenar ni enviar, y el precio no cambia al elegir | Un solo `<form>` con un `<fieldset>` por paso y radios y checkboxes reales. Los pasos se muestran de uno en uno con `:target`, y el total se calcula con contadores CSS (ver el apartado 6) |
+| 12 | Responsive | Un componente distinto para escritorio (`home-desktop.jsx`) y otro para móvil (`home-mobile.jsx`), los dos con anchos fijos | Entre 390 y 1440 px no hay diseño: en una tablet se ve uno de los dos, roto | Un solo HTML mobile-first con dos puntos de corte (40em y 64em) y `grid-template-areas` que se reorganizan (ver el apartado 7) |
 
 ---
 
@@ -214,6 +214,7 @@ Uso un BEM sencillo en castellano: bloque (`.plan`), elemento (`.plan__precio`) 
 | Contacto (Home) | **Grid** con áreas `intro / form / directo` | El bloque de contacto directo ocupa toda la altura a la derecha |
 | Cada colección (Colecciones) | **Grid** con áreas `titulo / moviles / detalle`, alternando lado con `.coleccion--invertida` | Recrea el zigzag de Figma sin duplicar HTML: solo cambian las áreas |
 | Configurador (página entera) | **Grid** con áreas `cabecera / pasos / form / pedido` | El pedido es una columna que ocupa todas las filas. Es el caso más claro de layout en dos dimensiones |
+| Secciones del configurador | **Grid** con `grid-auto-flow: column` y 6 filas | Las 9 casillas y los 2 títulos son hermanos en el HTML (hace falta para calcular el precio), pero se ven en dos columnas: "Antes" y "Durante" |
 | Tarjeta de pack | **Grid** con áreas | La nota "Cómo funciona" se coloca a la derecha ocupando cuatro filas |
 | Galería de colecciones (Home) e índice (Colecciones) | **Grid** `repeat(auto-fit, minmax(min(100%, 9rem), 1fr))` | El número de columnas se adapta solo al ancho, sin media queries. `min(100%, …)` evita el desbordamiento en pantallas muy estrechas |
 | Ventajas, precios, testimonios | **Grid** de columnas iguales | Las tarjetas tienen que medir lo mismo y alinearse en filas |
@@ -222,10 +223,72 @@ Uso un BEM sencillo en castellano: bloque (`.plan`), elemento (`.plan__precio`) 
 
 La regla que he seguido: si el elemento se organiza en filas **y** columnas a la vez, uso Grid. Si solo va en una dirección, Flexbox.
 
+### Configurador: pasos y precio sin JavaScript
+La práctica limita el JavaScript al menú móvil, así que el configurador funciona solo con HTML y CSS:
+
+**Un paso cada vez, como en Figma (`:target`).** Cada botón "Continuar" y "Atrás" es un enlace a otro paso (`href="#paso-estetica"`). El CSS oculta todos los pasos menos el que coincide con la URL (`.paso:target`), y si la URL no tiene ancla muestra el primero. Ventajas: el botón "Atrás" del navegador funciona, se puede enlazar a un paso concreto, y los pasos ocultos no reciben el foco del teclado. Los oculto con `visibility: hidden` y no con `display: none`, porque los elementos con `display: none` no suman en los contadores del precio.
+
+**Precio calculado con contadores CSS.** `counter-reset: total` en la página. Cada casilla marcada suma su importe con `counter-increment`, y el pedido, que va después en el HTML, lo muestra con `content: counter(total) " €"`.
+
+| Qué | Regla |
+|---|---|
+| Pack | `#pack-gala:checked { counter-increment: total 379; }` |
+| Extras | `+19 €` cada uno, con cualquier pack |
+| Idiomas (solo Promesa) | Los 2 primeros están incluidos. El selector `.check:has(:checked) ~ .check:has(:checked) ~ .check:has(:checked)` encuentra la 3.ª casilla marcada y las siguientes, y cada una suma 19 € |
+| Secciones (solo Promesa) | La misma cadena con 6 eslabones: a partir de la 6.ª, +9 € cada una |
+
+La primera versión anidaba `:has()` dentro de otro `:has()` para descontar lo incluido. CSS no lo permite y el total salía mal (137 € en vez de 119 €). Lo cambié por la cadena de hermanos `~`, que además se entiende mejor: "la tercera casilla marcada paga".
+
+Lo he comprobado con 9 combinaciones, por ejemplo Promesa con 3 idiomas y 2 extras = 176 €, y Gala con 2 extras = 417 €.
+
 ---
 
 ## 7. Decisiones responsive
-_(Fase 3)_
+
+### Puntos de corte
+Escribo el CSS **mobile-first**: los estilos base son los del móvil, y los `@media (min-width: …)` van añadiendo cosas. Los dos puntos de corte salen de dónde fallaba el contenido al ensanchar la ventana poco a poco, no de tamaños de dispositivo:
+
+| Punto de corte | Qué fallaba justo antes | Qué cambia |
+|---|---|---|
+| **40em (640 px)** | Con una sola columna, los textos de las cards de ventajas pasaban de **70 caracteres por línea** (89 a 800 px) y costaba seguirlos. Las dos listas de cada colección se cortaban en líneas de dos palabras | Card de ventaja en dos columnas (cifra · explicación), formulario en 2 columnas, testimonios lado a lado, garantías del hero visibles, tarjeta de pack con "Cómo funciona" al lado |
+| **64em (1024 px)** | Por debajo, el menú (5 enlaces + botón) no cabe en una línea junto al logo, y el hero en dos columnas deja el titular en líneas de 2 palabras | Menú horizontal sin botón ☰, hero en 2 columnas, precios en 3 columnas, zigzag de colecciones, configurador con la columna del pedido a la derecha |
+
+Al ensanchar encontré también un fallo **justo en 1024 px**: el tercer móvil del abanico del hero, al girarse, sobresalía 5 px y provocaba scroll horizontal. Lo arreglé haciendo fluido el tamaño de los móviles: `--movil-ancho: clamp(7.5rem, 13vw, 11rem)`.
+
+### Qué ve el usuario en móvil (prioridades)
+En móvil se llega desde un enlace, con una mano y con poco tiempo (apartado 1). Lo que no ayuda a decidir, baja o se pliega:
+
+| Página / zona | Escritorio | Móvil | Por qué |
+|---|---|---|---|
+| Hero | `"intro moviles" / "garantias moviles"` | `"intro" / "moviles"`, garantías **ocultas** | Sin scroll se ve el titular, el botón y la invitación. Las garantías vuelven desde 40em (igual que en Figma móvil) |
+| Ventajas | Cifra + subtítulo + explicación | Solo la **cifra** ("Al instante", "desde 119 €", "3 días") | La cifra es el mensaje; el párrafo es detalle |
+| Precios | Promesa · **Brindis** · Gala | **Brindis primero** (`order: -1`) | Es el recomendado: así se ve sin pasar por los otros dos |
+| Contacto | `"intro directo" / "form directo"` | `"intro" / "directo" / "form"` | En el móvil, un toque en WhatsApp es más rápido que escribir en un formulario |
+| WhatsApp | En la navegación y el pie | **Botón flotante** abajo a la derecha (56 px), como en Figma móvil | Está en la zona del pulgar |
+| Colección (cada una) | `"moviles titulo" / "moviles detalle"` | `"titulo" / "moviles" / "detalle"` | El nombre va antes que la imagen, para saber qué estás mirando |
+| Configurador: tarjeta de pack | Lista y "Cómo funciona" visibles | Nombre y precio. **La lista solo se despliega en el pack elegido** (`:has(:checked)`) | Tres tarjetas caben en una pantalla, como en Figma móvil |
+| Configurador: pedido | Columna oscura a la derecha | **Barra fija abajo** con el total | El precio se ve siempre mientras se eligen opciones |
+
+### Menú móvil con una mano
+- Botón ☰ de 44×44 px y enlaces del menú de 44 px de alto.
+- "Crear mi invitación" a todo el ancho, al final del menú.
+- Escape cierra el menú, y también se cierra al pulsar un enlace.
+
+### Comprobaciones
+- **Sin scroll horizontal** en 360, 390, 640, 800, 1024 y 1440 px, en las tres páginas: medido con `document.documentElement.scrollWidth`.
+- **Áreas táctiles de 44×44 px o más**: botones, enlaces del menú y del pie, preguntas, campos y casillas. En las casillas del configurador lo que se pulsa es toda la fila o la tarjeta (`<label>`), que mide al menos 44 px.
+- **Móvil real:** _(probar en el móvil y anotar aquí el modelo y lo que se vio)._
+
+### Figma ↔ navegador
+| | Figma | Navegador |
+|---|---|---|
+| Home · escritorio | ![Figma Home escritorio](docs/captures/figma-home-escritorio.webp) | ![Web Home escritorio](docs/captures/web-home-escritorio.webp) |
+| Home · móvil | ![Figma Home móvil](docs/captures/figma-home-movil.webp) | ![Web Home móvil](docs/captures/web-home-movil.webp) |
+| Configurador · escritorio | ![Figma Configurador escritorio](docs/captures/figma-configurador-escritorio.webp) | ![Web Configurador escritorio](docs/captures/web-configurador-escritorio.webp) |
+| Configurador · móvil | ![Figma Configurador móvil](docs/captures/figma-configurador-movil.webp) | ![Web Configurador móvil](docs/captures/web-configurador-movil.webp) |
+| Colecciones · escritorio | ![Figma Colecciones escritorio](docs/captures/figma-colecciones-escritorio.webp) | ![Web Colecciones escritorio](docs/captures/web-colecciones-escritorio.webp) |
+
+**Qué cambia entre Figma y la web en móvil:** la Home móvil de Figma no tenía la galería de colecciones; la he mantenido en 2 columnas porque ver los estilos es lo segundo que busca el usuario. El test de estilo móvil de Figma era solo un botón; aquí las 3 opciones son el propio test.
 
 ---
 
@@ -245,7 +308,8 @@ _(Fase 4)_
 - Texto dorado oscurecido donde el contraste no llegaba.
 - **Pestañas de colecciones de la Home → galería de 5 tarjetas.** Las pestañas necesitaban JavaScript y escondían 4 de las 5 colecciones. La galería las muestra todas y enlaza a su sección en Colecciones.
 - **Test de estilo:** de 3 preguntas a una, con enlaces directos a la colección recomendada. Funciona sin JavaScript.
-- **Configurador:** de 8 pantallas a un solo formulario con 7 bloques y una navegación por pasos que los enlaza. El resumen del pedido acompaña siempre a la derecha.
+- **Configurador:** 7 pasos en vez de 8. El paso "Resumen" de Figma ya está siempre a la vista en la columna "Vuestro pedido" (o en la barra inferior, en móvil). Los pasos se recorren uno a uno como en Figma, con "Continuar" y "Atrás".
+- **Total del pedido calculado:** en Figma el total estaba escrito (`119 €`). Aquí suma los extras, los idiomas y las secciones de más.
 - **Selector ES/EN eliminado.** La web no tiene versión en inglés, así que el botón no haría nada.
 - **Botones "Ver demo en vivo" eliminados.** Todavía no existen las demos, y un enlace a `#` confunde al usuario.
 - **Placeholders con datos de ejemplo eliminados** en el configurador ("Lucía y Martín"). Parecían campos ya rellenados.
@@ -253,7 +317,9 @@ _(Fase 4)_
 ---
 
 ## 11. Autocrítica
-_(Al final.)_ Una de las mejoras ya identificadas: Tailwind avisa de que su CDN es para desarrollo, no para producción, porque genera el CSS en el navegador de cada visitante. En un proyecto real lo compilaría una vez y serviría un `.css` estático, o lo quitaría del todo, ya que solo estila los campos del formulario.
+_(Al final.)_ Mejoras ya identificadas:
+- **El total del configurador no lo leen los lectores de pantalla.** Es contenido generado por CSS (`content: counter(total)`), y el árbol de accesibilidad de Chrome no lo expone. He añadido un texto oculto que explica cómo se calcula, pero lo correcto sería un `<output>` con `aria-live` actualizado con JavaScript, y la práctica limita el JavaScript al menú.
+- Tailwind avisa de que su CDN es para desarrollo, no para producción, porque genera el CSS en el navegador de cada visitante. En un proyecto real lo compilaría una vez y serviría un `.css` estático, o lo quitaría del todo, ya que solo estila los campos del formulario.
 
 ---
 
